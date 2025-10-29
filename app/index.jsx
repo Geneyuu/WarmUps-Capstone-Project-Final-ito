@@ -34,10 +34,10 @@ const Index = () => {
                     style={styles.footerLogo}
                 />
                 <Text
-                    className="text-gray-500 text-sm"
+                    className="text-gray-500 text-sm font-norwester"
                     style={styles.footerText}
                 >
-                    © 2025 Cavite State University
+                    Cavite State University
                 </Text>
             </View>
         </View>
@@ -55,12 +55,12 @@ const styles = StyleSheet.create({
         fontSize: wp(9),
         lineHeight: wp(9),
         textShadowColor: 'rgba(0,0,0,0.12)',
-        textShadowOffset: { width: 2, height: 2 },
+        textShadowOffset: { width: 2, height: 4 },
         textShadowRadius: 1,
     },
     footerLogo: {
-        width: wp(25),
-        height: wp(20),
+        width: wp(20),
+        height: wp(15),
     },
     footerText: {
         fontSize: wp(3.2),
