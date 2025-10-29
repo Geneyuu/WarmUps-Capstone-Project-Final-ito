@@ -27,7 +27,7 @@ const Index = () => {
             </View>
 
             {/* Footer */}
-            <View className="absolute bottom-20 left-0 right-0 items-center gap-4">
+            <View className="absolute bottom-20 left-0 right-0 items-center gap-2">
                 <Image
                     source={require('../assets/images/logo/cvsulogo.png')}
                     resizeMode="contain"
