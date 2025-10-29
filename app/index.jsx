@@ -1,0 +1,65 @@
+import { Image, StyleSheet, Text, View } from 'react-native';
+import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
+import { useLoadFonts } from '../hooks/useLoadFonts';
+
+const Index = () => {
+    const fontsLoaded = useLoadFonts();
+
+    if (!fontsLoaded) return null;
+
+    return (
+        <View className="flex-1 bg-white">
+            {/* Main content */}
+            <View className="flex-1 justify-center items-center mb-28">
+                <View className="items-center gap-10">
+                    <Image
+                        source={require('../assets/images/logo/applogo_modified.png')}
+                        resizeMode="contain"
+                        style={styles.mainLogo}
+                    />
+                    <Text
+                        className="text-4xl leading-tight w-80 text-black font-norwester text-center px-4 py-2 rounded-lg"
+                        style={styles.titleText}
+                    >
+                        BASKETBALL WARMUPS
+                    </Text>
+                </View>
+            </View>
+
+            {/* Footer */}
+            <View className="absolute bottom-20 left-0 right-0 items-center gap-4">
+                <Image
+                    source={require('../assets/images/logo/cvsulogo.png')}
+                    resizeMode="contain"
+                    style={styles.footerLogo}
+                />
+                <Text
+                    className="text-gray-500 text-sm"
+                    style={styles.footerText}
+                >
+                    © 2025 Cavite State University
+                </Text>
+            </View>
+        </View>
+    );
+};
+
+export default Index;
+
+const styles = StyleSheet.create({
+    mainLogo: {
+        width: wp(40),
+        height: wp(40),
+    },
+    titleText: {
+        fontSize: wp(8),
+        lineHeight: wp(9),
+    },
+    footerLogo: {
+        width: wp(25),
+        height: wp(20),
+    },
+    footerText: {
+        fontSize: wp(3.2),
+    },
+});
