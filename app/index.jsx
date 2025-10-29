@@ -11,14 +11,14 @@ const Index = () => {
         <View className="flex-1 bg-white">
             {/* Main content */}
             <View className="flex-1 justify-center items-center mb-28">
-                <View className="items-center gap-10">
+                <View className="items-center gap-5">
                     <Image
                         source={require('../assets/images/logo/applogo_modified.png')}
                         resizeMode="contain"
                         style={styles.mainLogo}
                     />
                     <Text
-                        className="text-4xl leading-tight w-80 text-black font-norwester text-center px-4 py-2 rounded-lg"
+                        className="leading-tight w-64 tracking-tighter text-black font-norwester text-center px-4 py-2 rounded-lg"
                         style={styles.titleText}
                     >
                         BASKETBALL WARMUPS
@@ -52,8 +52,11 @@ const styles = StyleSheet.create({
         height: wp(40),
     },
     titleText: {
-        fontSize: wp(8),
+        fontSize: wp(9),
         lineHeight: wp(9),
+        textShadowColor: 'rgba(0,0,0,0.12)',
+        textShadowOffset: { width: 2, height: 2 },
+        textShadowRadius: 1,
     },
     footerLogo: {
         width: wp(25),
