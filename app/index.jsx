@@ -1,16 +1,29 @@
+import { useRouter } from 'expo-router';
+import { useEffect } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLoadFonts } from '../hooks/useLoadFonts';
 
 const Index = () => {
+    const router = useRouter();
     const fontsLoaded = useLoadFonts();
+
+    useEffect(() => {
+        // Splash screen timer
+        const bootUpScreenTimer = setTimeout(() => {
+            router.push('/Onboarding');
+        }, 3000);
+
+        return () => clearTimeout(bootUpScreenTimer); // cleanup
+    }, []);
 
     if (!fontsLoaded) return null;
 
     return (
-        <View className="flex-1 bg-white">
+        <SafeAreaView className="flex-1 bg-white">
             {/* Main content */}
-            <View className="flex-1 justify-center items-center mb-28">
+            <View className="flex-1 justify-center items-center">
                 <View className="items-center gap-5">
                     <Image
                         source={require('../assets/images/logo/applogo_modified.png')}
@@ -27,7 +40,7 @@ const Index = () => {
             </View>
 
             {/* Footer */}
-            <View className="absolute bottom-20 left-0 right-0 items-center gap-2">
+            <View className="items-center gap-2 pb-5">
                 <Image
                     source={require('../assets/images/logo/cvsulogo.png')}
                     resizeMode="contain"
@@ -40,7 +53,7 @@ const Index = () => {
                     Cavite State University
                 </Text>
             </View>
-        </View>
+        </SafeAreaView>
     );
 };
 

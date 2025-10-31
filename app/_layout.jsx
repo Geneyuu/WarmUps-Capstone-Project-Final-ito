@@ -5,6 +5,7 @@ export default function RootLayout() {
         <Stack>
             {/* Specific Screen stack config para maadjust */}
             <Stack.Screen name="index" options={{ headerShown: false }} />
+            <Stack.Screen name="Onboarding" options={{ headerShown: false }} />
         </Stack>
     );
 }
