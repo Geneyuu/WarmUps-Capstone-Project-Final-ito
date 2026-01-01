@@ -12,7 +12,7 @@ const Index = () => {
     useEffect(() => {
         // Splash screen timer
         const bootUpScreenTimer = setTimeout(() => {
-            router.push('/Onboarding');
+            router.replace('/Onboarding');
         }, 3000);
 
         return () => clearTimeout(bootUpScreenTimer); // cleanup

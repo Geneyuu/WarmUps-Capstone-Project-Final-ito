@@ -79,7 +79,7 @@ const Onboarding = () => {
     );
 
     const handleSkip = () => {
-        sliderRef.current.goToSlide(slides.length - 1, true);
+        sliderRef.current.goToSlide(slides.length - 1);
     };
 
     return (
