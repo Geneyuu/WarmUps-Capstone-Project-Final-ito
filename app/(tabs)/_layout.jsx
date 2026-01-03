@@ -12,10 +12,9 @@ function renderTabIcon(props, activeIcon, inactiveIcon) {
                 <View
                     style={{
                         position: 'absolute',
-                        top: -12,
-                        width: 50,
+                        top: -11,
+                        width: 40,
                         height: 3,
-                        borderRadius: 2,
                         backgroundColor: '#000',
                     }}
                 />
@@ -46,9 +45,9 @@ export default function TabsLayout() {
                     },
 
                     tabBarStyle: {
-                        height: 70,
-                        paddingBottom: 8,
-                        paddingTop: 6,
+                        height: 75,
+                        paddingBottom: 0,
+                        paddingTop: 5,
                         backgroundColor: '#f2f2f2',
                     },
 
@@ -56,9 +55,9 @@ export default function TabsLayout() {
                         <TouchableOpacity {...props} activeOpacity={0.5} />
                     ),
 
-                    unmountOnBlur: false,
-                    lazy: true,
-                    detachInactiveScreens: false,
+                    // unmountOnBlur: false,
+                    // lazy: true,
+                    // detachInactiveScreens: false,
                 }}
             >
                 {/* HOME */}
@@ -76,7 +75,7 @@ export default function TabsLayout() {
                     name="Search"
                     options={{
                         title: 'Search',
-                        tabBarItemStyle: { marginRight: 20 },
+                        tabBarItemStyle: { marginRight: 30 },
                         tabBarIcon: props =>
                             renderTabIcon(props, 'search', 'search-outline'),
                     }}
@@ -87,7 +86,7 @@ export default function TabsLayout() {
                     name="About"
                     options={{
                         title: 'About-Us',
-                        tabBarItemStyle: { marginLeft: 20 },
+                        tabBarItemStyle: { marginLeft: 30 },
                         tabBarIcon: props =>
                             renderTabIcon(props, 'person', 'person-outline'),
                     }}
@@ -117,11 +116,7 @@ export default function TabsLayout() {
                     alignSelf: 'center',
                 }}
             >
-                <TouchableOpacity
-                    activeOpacity={0.85}
-                    onPress={() => {
-                        console.log('CENTER BALL PRESSED');
-                    }}
+                <View
                     style={{
                         width: 64,
                         height: 105,
@@ -133,8 +128,19 @@ export default function TabsLayout() {
                         elevation: 5,
                     }}
                 >
-                    <Ionicons name="basketball-sharp" size={65} color="white" />
-                </TouchableOpacity>
+                    <TouchableOpacity
+                        activeOpacity={0.7}
+                        onPress={() => {
+                            console.log('CENTER BALL PRESSED');
+                        }}
+                    >
+                        <Ionicons
+                            name="basketball-sharp"
+                            size={65}
+                            color="white"
+                        />
+                    </TouchableOpacity>
+                </View>
             </View>
         </>
     );

@@ -15,7 +15,7 @@ const Index = () => {
             router.replace('/Onboarding');
         }, 3000);
 
-        return () => clearTimeout(bootUpScreenTimer); // cleanup
+        return () => clearTimeout(bootUpScreenTimer);
     }, []);
 
     if (!fontsLoaded) return null;
