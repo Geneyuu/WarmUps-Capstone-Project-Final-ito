@@ -1,85 +1,141 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { TouchableOpacity } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
+
+function renderTabIcon(props, activeIcon, inactiveIcon) {
+    const { focused, color, size } = props;
+
+    return (
+        <View style={{ width: '100%', alignItems: 'center' }}>
+            {focused && (
+                <View
+                    style={{
+                        position: 'absolute',
+                        top: -12,
+                        width: 50,
+                        height: 3,
+                        borderRadius: 2,
+                        backgroundColor: '#000',
+                    }}
+                />
+            )}
+            <Ionicons
+                name={focused ? activeIcon : inactiveIcon}
+                color={color}
+                size={size}
+            />
+        </View>
+    );
+}
 
 export default function TabsLayout() {
     return (
         <>
-            {/* 👇 STATUS BAR CONTROL */}
-            <StatusBar
-                style="dark" // black icons
-                backgroundColor="white" // white background (Android)
-            />
+            <StatusBar style="dark" backgroundColor="white" />
 
             <Tabs
                 screenOptions={{
                     headerShown: false,
                     tabBarActiveTintColor: '#000',
+                    tabBarInactiveTintColor: '#000',
 
-                    // KEEP touchable feel
+                    tabBarLabelStyle: {
+                        fontFamily: 'Norwester',
+                        fontSize: 12,
+                    },
+
+                    tabBarStyle: {
+                        height: 70,
+                        paddingBottom: 8,
+                        paddingTop: 6,
+                        backgroundColor: '#f2f2f2',
+                    },
+
                     tabBarButton: props => (
-                        <TouchableOpacity {...props} activeOpacity={0.4} />
+                        <TouchableOpacity {...props} activeOpacity={0.5} />
                     ),
 
-                    // PREVENT RELOAD / REMOUNT
                     unmountOnBlur: false,
                     lazy: true,
                     detachInactiveScreens: false,
                 }}
             >
+                {/* HOME */}
                 <Tabs.Screen
                     name="Home"
                     options={{
                         title: 'Home',
-                        tabBarIcon: ({ color, size }) => (
-                            <Ionicons name="home" color={color} size={size} />
-                        ),
+                        tabBarIcon: props =>
+                            renderTabIcon(props, 'home', 'home-outline'),
                     }}
                 />
 
+                {/* SEARCH */}
                 <Tabs.Screen
                     name="Search"
                     options={{
                         title: 'Search',
-                        tabBarIcon: ({ color, size }) => (
-                            <Ionicons
-                                name="search-outline"
-                                color={color}
-                                size={size}
-                            />
-                        ),
+                        tabBarItemStyle: { marginRight: 20 },
+                        tabBarIcon: props =>
+                            renderTabIcon(props, 'search', 'search-outline'),
                     }}
                 />
 
+                {/* ABOUT */}
                 <Tabs.Screen
                     name="About"
                     options={{
-                        title: 'About',
-                        tabBarIcon: ({ color, size }) => (
-                            <Ionicons
-                                name="person-outline"
-                                color={color}
-                                size={size}
-                            />
-                        ),
+                        title: 'About-Us',
+                        tabBarItemStyle: { marginLeft: 20 },
+                        tabBarIcon: props =>
+                            renderTabIcon(props, 'person', 'person-outline'),
                     }}
                 />
 
+                {/* SETTINGS */}
                 <Tabs.Screen
                     name="Settings"
                     options={{
                         title: 'Settings',
-                        tabBarIcon: ({ color, size }) => (
-                            <Ionicons
-                                name="settings-outline"
-                                color={color}
-                                size={size}
-                            />
-                        ),
+                        tabBarIcon: props =>
+                            renderTabIcon(
+                                props,
+                                'settings',
+                                'settings-outline',
+                            ),
                     }}
                 />
             </Tabs>
+
+            {/*  */}
+            <View
+                pointerEvents="box-none"
+                style={{
+                    position: 'absolute',
+                    bottom: 0,
+                    alignSelf: 'center',
+                }}
+            >
+                <TouchableOpacity
+                    activeOpacity={0.85}
+                    onPress={() => {
+                        console.log('CENTER BALL PRESSED');
+                    }}
+                    style={{
+                        width: 64,
+                        height: 105,
+                        borderTopLeftRadius: 32,
+                        borderTopRightRadius: 32,
+                        backgroundColor: 'black',
+                        justifyContent: 'flex-start',
+                        alignItems: 'center',
+                        elevation: 5,
+                    }}
+                >
+                    <Ionicons name="basketball-sharp" size={65} color="white" />
+                </TouchableOpacity>
+            </View>
         </>
     );
 }
