@@ -11,10 +11,6 @@ const LayoutHome = () => {
     );
 };
 
-const styles = StyleSheet.create({
-    safeArea: {
-        flex: 1,
-    },
-});
+const styles = StyleSheet.create({});
 
 export default LayoutHome;
