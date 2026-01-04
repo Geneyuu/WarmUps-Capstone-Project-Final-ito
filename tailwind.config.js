@@ -9,6 +9,8 @@ module.exports = {
         extend: {
             fontFamily: {
                 norwester: ['Norwester'],
+                oswald: ['Oswald-Bold'],
+                'karla-regular': ['Karla-Regular'],
             },
         },
     },

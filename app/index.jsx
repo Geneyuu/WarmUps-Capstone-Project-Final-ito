@@ -14,7 +14,7 @@ const Index = () => {
     const dispatch = useDispatch();
 
     const exercisesState = useSelector(state => state.exercisesData.exercises);
-    console.log('Exercises State:', exercisesState);
+    // console.log('Exercises State:', exercisesState);
 
     useEffect(() => {
         const initExercises = async () => {

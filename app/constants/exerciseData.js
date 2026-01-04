@@ -3,8 +3,6 @@ export const exercises = [
     id: "head-turns",
     name: "Head Turns",
     category: ["upper"],
-    video: require("../../assets/videos/head-turns.mp4"),
-    image: require("../../assets/images/exercises/Head Turn.jpg"),
     description:
       "Slowly turn your head from side to side to improve neck flexibility and mobility. This exercise helps relieve tension in the neck muscles and prepares them for physical activity.",
     intensity: {
@@ -35,8 +33,7 @@ export const exercises = [
     id: "overhead-stretch",
     name: "Overhead Stretch",
     category: ["upper"],
-    video: require("../../assets/videos/overhead-stretches.mp4"),
-    image: require("../../assets/images/exercises/Overhead Stretch.jpg"),
+
     description:
       "Reach both arms overhead and stretch upward to elongate your spine and engage your core muscles. This stretch improves posture and helps relieve tension in your upper back and shoulders.",
     intensity: {

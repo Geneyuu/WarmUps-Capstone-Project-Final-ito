@@ -1,11 +1,59 @@
-import { StyleSheet } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
+import {
+    heightPercentageToDP as hp,
+    widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import FirstTimeModal from '../../components/FirstTimeModal';
 
 const HomeIndex = () => {
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeAreaView className="flex-1">
             <FirstTimeModal />
+
+            <View className="flex-row items-center justify-between px-5 my-4">
+                {/* LEFT */}
+                <View>
+                    <View className="relative self-start">
+                        <Text style={styles.appName}>WarmUps</Text>
+
+                        <Image
+                            source={require('../../../assets/images/logo/cvsulogo.png')}
+                            style={styles.overlayLogo}
+                        />
+                    </View>
+
+                    <Text
+                        className="text-gray-600 text-[11px]"
+                        style={styles.subtitle}
+                    >
+                        Cavite State University
+                    </Text>
+
+                    <Text
+                        className="text-gray-600 text-[11px]"
+                        style={styles.subtitle}
+                    >
+                        Basketball WarmUp Exercises
+                    </Text>
+                </View>
+
+                {/* RIGHT */}
+                <View className="flex-row items-center">
+                    <View className="items-end mr-2 mt-1">
+                        <Text style={styles.greetingText}>
+                            Hey, <Text style={styles.userName}>User</Text>
+                        </Text>
+
+                        <Text style={styles.welcomeText}>Welcome Back</Text>
+                    </View>
+
+                    <Image
+                        source={require('../../../assets/images/logo/applogo_modified.png')}
+                        style={styles.profileImage}
+                    />
+                </View>
+            </View>
         </SafeAreaView>
     );
 };
@@ -13,8 +61,58 @@ const HomeIndex = () => {
 export default HomeIndex;
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center',
+    /* TITLE */
+    appName: {
+        fontFamily: 'Oswald-Bold',
+        fontSize: wp(11),
+        letterSpacing: -1.5,
+        color: '#000',
+        textShadowColor: 'rgba(0,0,0,0.1)',
+        textShadowOffset: { width: 1, height: 1 },
+        textShadowRadius: 3,
+    },
+
+    overlayLogo: {
+        position: 'absolute',
+        width: 45,
+        height: 40,
+        top: -hp(1.5),
+        left: wp(7),
+        resizeMode: 'contain',
+    },
+
+    subtitle: {
+        fontFamily: 'Karla-Regular',
+    },
+
+    /* RIGHT */
+    greetingText: {
+        fontFamily: 'Norwester',
+        fontSize: wp(3.2),
+        letterSpacing: -1,
+        color: '#888',
+    },
+
+    userName: {
+        fontFamily: 'Norwester',
+        fontSize: wp(4.5),
+        color: '#FF8C42',
+        textShadowColor: 'rgba(0,0,0,0.2)',
+        textShadowOffset: { width: 1, height: 0 },
+        textShadowRadius: 2,
+    },
+
+    welcomeText: {
+        fontFamily: 'Norwester',
+        fontSize: wp(2.6),
+        letterSpacing: -1,
+        color: '#666',
+    },
+
+    profileImage: {
+        width: wp(16),
+        height: wp(16),
+        borderRadius: wp(8),
+        resizeMode: 'cover',
     },
 });
