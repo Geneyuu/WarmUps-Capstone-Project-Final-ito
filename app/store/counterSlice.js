@@ -17,3 +17,4 @@ const counterSlice = createSlice({
 
 export const { increment, decrement } = counterSlice.actions
 export default counterSlice.reducer
+// Reducer = rules kung paano nagbabago ang state kapag may action
