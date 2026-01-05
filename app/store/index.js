@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import counterReducer from './counterSlice';
 import exercisesDataReducer from './exercisesDataSlice';
+import profileDataReducer from './profileSlice';
 
 const store = configureStore({
   // “Store, eto ang mga state ko
@@ -9,6 +10,7 @@ const store = configureStore({
   reducer: {
     counter: counterReducer,
     exercisesData: exercisesDataReducer,
+    profileData: profileDataReducer,
   },
 })
 

@@ -1,7 +1,6 @@
 {
   "expo": {
     "jsEngine": "hermes",
-
     "name": "WarmUps-Capstone-Project-Final",
     "slug": "WarmUps-Capstone-Project-Final",
     "version": "1.0.0",
@@ -10,11 +9,9 @@
     "scheme": "warmupscapstoneprojectfinal",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-
     "ios": {
       "supportsTablet": true
     },
-
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -23,15 +20,14 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.escario13.WarmUpsCapstoneProjectFinal"
     },
-
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png",
       "bundler": "metro"
     },
-
     "plugins": [
       "expo-router",
       [
@@ -47,12 +43,18 @@
         }
       ],
       "expo-video",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-web-browser"
     ],
-
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "0c484e1b-2334-47f3-b736-ab81620ca696"
+      }
     }
   }
 }

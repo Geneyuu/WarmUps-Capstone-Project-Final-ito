@@ -60,7 +60,12 @@ const FirstTimeModal = () => {
     };
 
     return (
-        <Modal transparent animationType="fade" visible={modalVisible}>
+        <Modal
+            transparent
+            animationType="fade"
+            visible={modalVisible}
+            statusBarTranslucent
+        >
             <StatusBar
                 barStyle="dark-content"
                 backgroundColor="rgba(0,0,0,0.5)"
@@ -70,7 +75,7 @@ const FirstTimeModal = () => {
             <View className="flex-1 bg-black/50 justify-center items-center">
                 {/* Modal Card */}
                 <View className="w-[80%] bg-white rounded-xl p-6 items-center">
-                    <Text className="text-2xl font-norwester font-bold tracking-tight mb-3 text-center">
+                    <Text className="text-2xl font-norwester tracking-tight mb-3 text-center">
                         Let’s Get Started
                     </Text>
 

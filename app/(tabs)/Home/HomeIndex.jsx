@@ -1,16 +1,24 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import {
     heightPercentageToDP as hp,
     widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import useProfile from '../../../hooks/useProfile';
 import FirstTimeModal from '../../components/FirstTimeModal';
+import ProfileModal from '../../components/ProfileModal';
 
 const HomeIndex = () => {
+    const { userName } = useProfile();
+    const [showProfileModal, setShowProfileModal] = useState(false);
+
     return (
         <SafeAreaView className="flex-1">
             <FirstTimeModal />
 
+            {/* HEADER */}
             <View className="flex-row items-center justify-between px-5 my-4">
                 {/* LEFT */}
                 <View>
@@ -42,18 +50,31 @@ const HomeIndex = () => {
                 <View className="flex-row items-center">
                     <View className="items-end mr-2 mt-1">
                         <Text style={styles.greetingText}>
-                            Hey, <Text style={styles.userName}>User</Text>
+                            Hey, <Text style={styles.userName}>{userName}</Text>
                         </Text>
 
                         <Text style={styles.welcomeText}>Welcome Back</Text>
                     </View>
 
-                    <Image
-                        source={require('../../../assets/images/logo/applogo_modified.png')}
-                        style={styles.profileImage}
-                    />
+                    {/* PROFILE ICON */}
+                    <TouchableOpacity
+                        activeOpacity={0.8}
+                        onPress={() => setShowProfileModal(true)}
+                    >
+                        <Image
+                            source={require('../../../assets/images/logo/applogo_modified.png')}
+                            style={styles.profileImage}
+                        />
+                    </TouchableOpacity>
                 </View>
             </View>
+
+            {/* PROFILE MODAL */}
+            <ProfileModal
+                visible={showProfileModal}
+                onClose={() => setShowProfileModal(false)}
+                userName={userName}
+            />
         </SafeAreaView>
     );
 };
@@ -96,7 +117,7 @@ const styles = StyleSheet.create({
     userName: {
         fontFamily: 'Norwester',
         fontSize: wp(4.5),
-        color: '#FF8C42',
+        color: 'black',
         textShadowColor: 'rgba(0,0,0,0.2)',
         textShadowOffset: { width: 1, height: 0 },
         textShadowRadius: 2,

@@ -3,38 +3,16 @@ import { useEffect } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useDispatch, useSelector } from 'react-redux';
+import useExerciseData from '../hooks/useExerciseData';
 import { useLoadFonts } from '../hooks/useLoadFonts';
-import { setExercises } from './store/exercisesDataSlice';
-import { loadExercises, saveExercises } from './utils/exerciseStorage';
 
 const Index = () => {
     const router = useRouter();
     const fontsLoaded = useLoadFonts();
-    const dispatch = useDispatch();
 
-    const exercisesState = useSelector(state => state.exercisesData.exercises);
-    // console.log('Exercises State:', exercisesState);
+    useExerciseData(); // hook to para mag-load ng exercise data
 
     useEffect(() => {
-        const initExercises = async () => {
-            const stored = await loadExercises();
-
-            console.log('Loaded from AsyncStorage:', stored);
-
-            if (stored && stored.length > 0) {
-                dispatch(setExercises(stored));
-            } else {
-                await saveExercises(exercisesState);
-                // console.log('Saved to AsyncStorage:', exercisesState);
-            }
-        };
-
-        initExercises();
-    }, []);
-
-    useEffect(() => {
-        // Splash screen timer
         const bootUpScreenTimer = setTimeout(() => {
             router.replace('/Onboarding');
         }, 3000);
