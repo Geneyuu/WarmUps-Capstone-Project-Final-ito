@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setName } from '../app/store/profileSlice';
+import { setName } from '../app/store/slices/profileSlice';
 import { loadProfile, saveProfile } from '../app/utils/profileStorage';
 
 const useProfile = () => {

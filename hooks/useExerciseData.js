@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setExercises } from '../app/store/exercisesDataSlice';
+import { setExercises } from '../app/store/slices/exercisesDataSlice';
 import { loadExercises, saveExercises } from '../app/utils/exerciseStorage';
 
 const useExerciseData = () => {
@@ -27,5 +27,3 @@ const useExerciseData = () => {
 }
 
 export default useExerciseData
-
-    

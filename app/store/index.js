@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
-import counterReducer from './counterSlice';
-import exercisesDataReducer from './exercisesDataSlice';
-import profileDataReducer from './profileSlice';
+import counterReducer from './slices/counterSlice';
+import exercisesDataReducer from './slices/exercisesDataSlice';
+import profileDataReducer from './slices/profileSlice';
 
 const store = configureStore({
   // “Store, eto ang mga state ko

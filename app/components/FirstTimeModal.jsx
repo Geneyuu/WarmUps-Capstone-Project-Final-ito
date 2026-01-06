@@ -9,10 +9,15 @@ import {
     View,
 } from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
+import { useDispatch } from 'react-redux';
+import useIntensityData from '../../hooks/useIntensityData';
+import { saveIntensityValue } from '../store/thunks/intensityAction';
 
-const STORAGE_KEY = 'intensityValue';
+const STORAGE_KEY = 'INTENSITY_VALUE';
 
 const FirstTimeModal = () => {
+    const dispatch = useDispatch();
+
     const [modalVisible, setModalVisible] = useState(false);
     const [difficulty, setDifficulty] = useState('beginner');
     const [open, setOpen] = useState(false);
@@ -23,40 +28,31 @@ const FirstTimeModal = () => {
         { label: 'Advanced', value: 'advanced' },
     ];
 
-    useEffect(() => {
-        AsyncStorage.removeItem('intensityValue');
-    }, []);
+    useIntensityData();
 
-    // LOAD FROM ASYNCSTORAGE ON APP START
     useEffect(() => {
-        const loadIntensity = async () => {
+        const checkFirstLaunch = async () => {
             try {
                 const stored = await AsyncStorage.getItem(STORAGE_KEY);
 
-                if (stored) {
+                if (stored === null) {
+                    setModalVisible(true);
+                } else {
                     setDifficulty(JSON.parse(stored));
                     setModalVisible(false);
-                } else {
-                    // first time user
-                    setModalVisible(true);
                 }
             } catch (e) {
-                console.log('Load error:', e);
+                console.log('AsyncStorage error:', e);
                 setModalVisible(true);
             }
         };
 
-        loadIntensity();
+        checkFirstLaunch();
     }, []);
 
-    //  SAVE TO ASYNCSTORAGE
-    const handleSave = async () => {
-        try {
-            await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(difficulty));
-            setModalVisible(false);
-        } catch (e) {
-            console.log('Save error:', e);
-        }
+    const handleSave = () => {
+        dispatch(saveIntensityValue(difficulty)); // thunk action ito  para massave both Redux and AsyncStorage lol para diko malimutan
+        setModalVisible(false);
     };
 
     return (
@@ -71,11 +67,9 @@ const FirstTimeModal = () => {
                 backgroundColor="rgba(0,0,0,0.5)"
             />
 
-            {/* Overlay */}
             <View className="flex-1 bg-black/50 justify-center items-center">
-                {/* Modal Card */}
                 <View className="w-[80%] bg-white rounded-xl p-6 items-center">
-                    <Text className="text-2xl font-norwester tracking-tight mb-3 text-center">
+                    <Text className="text-2xl font-norwester mb-3 text-center">
                         Let’s Get Started
                     </Text>
 
@@ -84,7 +78,6 @@ const FirstTimeModal = () => {
                         Basketball Warm-Up Exercise:
                     </Text>
 
-                    {/* Dropdown */}
                     <View className="w-full z-50 mb-5">
                         <DropDownPicker
                             open={open}
@@ -104,15 +97,13 @@ const FirstTimeModal = () => {
                                             {
                                                 text: 'Cancel',
                                                 style: 'cancel',
-                                                onPress: () => {
-                                                    setDifficulty('beginner');
-                                                },
+                                                onPress: () =>
+                                                    setDifficulty('beginner'),
                                             },
                                             {
                                                 text: 'Proceed',
-                                                onPress: () => {
-                                                    setDifficulty(value);
-                                                },
+                                                onPress: () =>
+                                                    setDifficulty(value),
                                             },
                                         ],
                                     );
@@ -145,7 +136,6 @@ const FirstTimeModal = () => {
                         />
                     </View>
 
-                    {/* Save Button */}
                     <TouchableOpacity
                         className="bg-black px-8 py-3 rounded-md mt-2"
                         onPress={handleSave}
@@ -155,7 +145,7 @@ const FirstTimeModal = () => {
                         </Text>
                     </TouchableOpacity>
 
-                    <Text className="text-[10px] font-norwester text-gray-500 text-center mt-6 mb-6 mx-5">
+                    <Text className="text-[10px] font-norwester text-gray-500 text-center mt-6">
                         Note: You can later change the Warmup Intensity Level
                         anytime in the settings.
                     </Text>

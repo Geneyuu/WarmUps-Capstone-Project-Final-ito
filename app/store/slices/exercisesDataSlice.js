@@ -1,9 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { exercises } from "../constants/exerciseData";
+import { exercises } from "../../constants/exerciseData";
 
 const exercisesDataSlice = createSlice({
   name: "exercisesData",
   initialState: {
+    intensityValue: null,
     exercises,
   },
   reducers: {
@@ -11,7 +12,7 @@ const exercisesDataSlice = createSlice({
       state.exercises = action.payload;
     },
 
-    // // ✅ MANUAL EDIT ACTION
+    // MANUAL EDIT ACTION
     // updateExerciseName: (state, action) => {
     //   const { id, name } = action.payload;
     //   const exercise = state.exercises.find(e => e.id === id);
@@ -19,9 +20,12 @@ const exercisesDataSlice = createSlice({
     //     exercise.name = name;
     //   }
     // },
+    setIntensityValue: (state, action) => {
+      state.intensityValue = action.payload;
+    }
   },
 });
 
-export const { setExercises } = exercisesDataSlice.actions;
+export const { setExercises, setIntensityValue } = exercisesDataSlice.actions;
 
 export default exercisesDataSlice.reducer;
