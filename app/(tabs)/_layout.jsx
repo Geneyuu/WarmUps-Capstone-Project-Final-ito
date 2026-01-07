@@ -51,9 +51,9 @@ export default function TabsLayout() {
                         backgroundColor: '#f2f2f2',
                     },
 
-                    tabBarButton: props => (
-                        <TouchableOpacity {...props} activeOpacity={0.5} />
-                    ),
+                    // tabBarButton: props => (
+                    //     <TouchableOpacity {...props} activeOpacity={0.5} />
+                    // ),
 
                     // unmountOnBlur: false,
                     // lazy: true,
