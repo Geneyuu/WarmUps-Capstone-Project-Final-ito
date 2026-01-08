@@ -13,7 +13,8 @@ import {
     widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import { useDispatch, useSelector } from 'react-redux';
-import { saveIntensityValue } from '../../store/thunks/intensityAction'; // adjust path
+import { exercises as exercisesConstant } from '../../constants/exerciseData';
+import { saveIntensityValue } from '../../store/thunks/intensityAction';
 import { saveExerciseSettings } from '../../store/thunks/saveExerciseSettings';
 
 const SettingsIndex = () => {
@@ -21,7 +22,6 @@ const SettingsIndex = () => {
 
     const [exerciseOpen, setExerciseOpen] = useState(false);
     const [exerciseValue, setExerciseValue] = useState(null);
-
     const [intensityOpen, setIntensityOpen] = useState(false);
 
     const [durationValue, setDurationValue] = useState('');
@@ -33,24 +33,39 @@ const SettingsIndex = () => {
     );
 
     const showExercisesValues = (exerciseId, intensity) => {
-        if (!exerciseId) {
+        if (!exerciseId || !intensity) {
             setDurationValue('');
             setRepsValue('');
             setRestValue('');
             return;
         }
 
-        if (!intensity) return;
+        const reduxExercise = exercises.find(e => e.id === exerciseId);
+        if (!reduxExercise) return;
 
-        const exercise = exercises.find(e => e.id === exerciseId);
-        if (!exercise) return;
+        const reduxData = reduxExercise.intensity[intensity];
+        if (!reduxData) return;
 
-        const data = exercise.intensity[intensity];
-        if (!data) return;
+        setDurationValue(`${reduxData.duration.min}`);
+        setRepsValue(`${reduxData.repetitions.min}`);
+        setRestValue(`${reduxData.restDuration.min}`);
+    };
 
-        setDurationValue(`${data.duration.min}`);
-        setRepsValue(`${data.repetitions.min}`);
-        setRestValue(`${data.restDuration.min}`);
+    const getRange = field => {
+        if (!exerciseValue || !intensityValue) return null;
+
+        const exercise = exercisesConstant.find(e => e.id === exerciseValue);
+        if (!exercise) return null;
+
+        return exercise.intensity[intensityValue]?.[field] ?? null;
+    };
+
+    const isOutOfRange = (value, field) => {
+        const range = getRange(field);
+        if (!range || value === '') return false;
+
+        const num = Number(value);
+        return num < range.min || num > range.max;
     };
 
     const handleSaveValue = (field, value) => {
@@ -162,25 +177,38 @@ const SettingsIndex = () => {
                         <TextInput
                             value={durationValue}
                             onChangeText={setDurationValue}
-                            placeholder="Enter Duration"
                             keyboardType="numeric"
                             className="bg-white border border-gray-300 rounded-lg font-norwester"
                             style={styles.input}
                         />
 
                         <Text
-                            className="text-gray-700 font-norwester mt-1"
-                            style={styles.reco}
+                            className="font-norwester mt-1"
+                            style={[
+                                styles.reco,
+                                isOutOfRange(durationValue, 'duration') && {
+                                    color: 'red',
+                                },
+                            ]}
                         >
-                            Recommended Range: 20–40 seconds
+                            Recommended Range:{' '}
+                            {getRange('duration')
+                                ? `${getRange('duration').min}–${getRange('duration').max} seconds`
+                                : '—'}
                         </Text>
 
                         <TouchableOpacity
+                            disabled={isOutOfRange(durationValue, 'duration')}
                             className="bg-gray-800 rounded-lg items-center mt-2"
-                            style={styles.saveBtn}
-                            onPress={() => {
-                                handleSaveValue('duration', durationValue);
-                            }}
+                            style={[
+                                styles.saveBtn,
+                                isOutOfRange(durationValue, 'duration') && {
+                                    opacity: 0.5,
+                                },
+                            ]}
+                            onPress={() =>
+                                handleSaveValue('duration', durationValue)
+                            }
                         >
                             <Text
                                 className="text-white font-norwester"
@@ -203,25 +231,38 @@ const SettingsIndex = () => {
                         <TextInput
                             value={repsValue}
                             onChangeText={setRepsValue}
-                            placeholder="Enter Reps"
                             keyboardType="numeric"
                             className="bg-white border border-gray-300 rounded-lg font-norwester"
                             style={styles.input}
                         />
 
                         <Text
-                            className="text-gray-700 font-norwester mt-1"
-                            style={styles.reco}
+                            className="font-norwester mt-1"
+                            style={[
+                                styles.reco,
+                                isOutOfRange(repsValue, 'repetitions') && {
+                                    color: 'red',
+                                },
+                            ]}
                         >
-                            Recommended Range: 10–20 reps
+                            Recommended Range:{' '}
+                            {getRange('repetitions')
+                                ? `${getRange('repetitions').min}–${getRange('repetitions').max} reps`
+                                : '—'}
                         </Text>
 
                         <TouchableOpacity
+                            disabled={isOutOfRange(repsValue, 'repetitions')}
                             className="bg-gray-800 rounded-lg items-center mt-2"
-                            style={styles.saveBtn}
-                            onPress={() => {
-                                handleSaveValue('repetitions', repsValue);
-                            }}
+                            style={[
+                                styles.saveBtn,
+                                isOutOfRange(repsValue, 'repetitions') && {
+                                    opacity: 0.5,
+                                },
+                            ]}
+                            onPress={() =>
+                                handleSaveValue('repetitions', repsValue)
+                            }
                         >
                             <Text
                                 className="text-white font-norwester"
@@ -241,25 +282,36 @@ const SettingsIndex = () => {
                 <TextInput
                     value={restValue}
                     onChangeText={setRestValue}
-                    placeholder="Enter Rest Duration"
                     keyboardType="numeric"
                     className="bg-white border border-gray-300 rounded-lg font-norwester"
                     style={styles.input}
                 />
 
                 <Text
-                    className="text-gray-700 font-norwester mt-1"
-                    style={styles.reco}
+                    className="font-norwester mt-1"
+                    style={[
+                        styles.reco,
+                        isOutOfRange(restValue, 'restDuration') && {
+                            color: 'red',
+                        },
+                    ]}
                 >
-                    Recommended Range: 10–30 seconds
+                    Recommended Range:{' '}
+                    {getRange('restDuration')
+                        ? `${getRange('restDuration').min}–${getRange('restDuration').max} seconds`
+                        : '—'}
                 </Text>
 
                 <TouchableOpacity
+                    disabled={isOutOfRange(restValue, 'restDuration')}
                     className="bg-gray-800 rounded-lg items-center mt-2"
-                    style={styles.saveBtn}
-                    onPress={() => {
-                        handleSaveValue('restDuration', restValue);
-                    }}
+                    style={[
+                        styles.saveBtn,
+                        isOutOfRange(restValue, 'restDuration') && {
+                            opacity: 0.5,
+                        },
+                    ]}
+                    onPress={() => handleSaveValue('restDuration', restValue)}
                 >
                     <Text
                         className="text-white font-norwester"
