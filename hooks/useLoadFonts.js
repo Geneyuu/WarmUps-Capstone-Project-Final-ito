@@ -2,10 +2,10 @@ import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useRef } from "react";
 
-// keep splash visible while loading
-SplashScreen.preventAutoHideAsync().catch(() => {
-  /* ignore if already prevented */
-});
+// // keep splash visible while loading
+// SplashScreen.preventAutoHideAsync().catch(() => {
+//   /* ignore if already prevented */
+// });
 
 export const useLoadFonts = () => {
   const splashHidden = useRef(false);
