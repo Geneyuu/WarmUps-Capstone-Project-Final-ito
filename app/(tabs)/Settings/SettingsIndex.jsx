@@ -12,19 +12,66 @@ import {
     heightPercentageToDP as hp,
     widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import { useDispatch, useSelector } from 'react-redux';
+import { saveIntensityValue } from '../../store/thunks/intensityAction'; // adjust path
+import { saveExerciseSettings } from '../../store/thunks/saveExerciseSettings';
 
 const SettingsIndex = () => {
+    const dispatch = useDispatch();
+
     const [exerciseOpen, setExerciseOpen] = useState(false);
     const [exerciseValue, setExerciseValue] = useState(null);
 
     const [intensityOpen, setIntensityOpen] = useState(false);
-    const [intensityValue, setIntensityValue] = useState('beginner');
+
+    const [durationValue, setDurationValue] = useState('');
+    const [repsValue, setRepsValue] = useState('');
+    const [restValue, setRestValue] = useState('');
+
+    const { exercises, intensityValue } = useSelector(
+        state => state.exercisesData,
+    );
+
+    const showExercisesValues = (exerciseId, intensity) => {
+        if (!exerciseId) {
+            setDurationValue('');
+            setRepsValue('');
+            setRestValue('');
+            return;
+        }
+
+        if (!intensity) return;
+
+        const exercise = exercises.find(e => e.id === exerciseId);
+        if (!exercise) return;
+
+        const data = exercise.intensity[intensity];
+        if (!data) return;
+
+        setDurationValue(`${data.duration.min}`);
+        setRepsValue(`${data.repetitions.min}`);
+        setRestValue(`${data.restDuration.min}`);
+    };
+
+    const handleSaveValue = (field, value) => {
+        if (!exerciseValue || !intensityValue) return;
+
+        dispatch(
+            saveExerciseSettings({
+                id: exerciseValue,
+                intensity: intensityValue,
+                field,
+                value,
+            }),
+        );
+    };
 
     const exerciseItems = [
         { label: 'Select an exercise...', value: null },
-        { label: 'Jumping Jacks', value: 'jumping-jacks' },
-        { label: 'High Knees', value: 'high-knees' },
-        { label: 'Butt Kicks', value: 'butt-kicks' },
+        ...exercises.map(exercise => ({
+            label: exercise.name,
+            value: exercise.id,
+        })),
     ];
 
     const intensityItems = [
@@ -65,7 +112,11 @@ const SettingsIndex = () => {
                     value={exerciseValue}
                     items={exerciseItems}
                     setOpen={setExerciseOpen}
-                    setValue={setExerciseValue}
+                    setValue={callback => {
+                        const nextValue = callback(exerciseValue);
+                        setExerciseValue(nextValue);
+                        showExercisesValues(nextValue, intensityValue);
+                    }}
                     style={styles.dropdown}
                     textStyle={styles.dropdownText}
                     dropDownContainerStyle={styles.dropdownList}
@@ -83,7 +134,13 @@ const SettingsIndex = () => {
                     value={intensityValue}
                     items={intensityItems}
                     setOpen={setIntensityOpen}
-                    setValue={setIntensityValue}
+                    setValue={callback => {
+                        const nextValue = callback(intensityValue);
+                        if (nextValue !== intensityValue) {
+                            dispatch(saveIntensityValue(nextValue));
+                        }
+                        showExercisesValues(exerciseValue, nextValue);
+                    }}
                     style={styles.dropdown}
                     textStyle={styles.dropdownText}
                     dropDownContainerStyle={styles.dropdownList}
@@ -103,6 +160,8 @@ const SettingsIndex = () => {
                         </Text>
 
                         <TextInput
+                            value={durationValue}
+                            onChangeText={setDurationValue}
                             placeholder="Enter Duration"
                             keyboardType="numeric"
                             className="bg-white border border-gray-300 rounded-lg font-norwester"
@@ -119,6 +178,9 @@ const SettingsIndex = () => {
                         <TouchableOpacity
                             className="bg-gray-800 rounded-lg items-center mt-2"
                             style={styles.saveBtn}
+                            onPress={() => {
+                                handleSaveValue('duration', durationValue);
+                            }}
                         >
                             <Text
                                 className="text-white font-norwester"
@@ -139,6 +201,8 @@ const SettingsIndex = () => {
                         </Text>
 
                         <TextInput
+                            value={repsValue}
+                            onChangeText={setRepsValue}
                             placeholder="Enter Reps"
                             keyboardType="numeric"
                             className="bg-white border border-gray-300 rounded-lg font-norwester"
@@ -155,6 +219,9 @@ const SettingsIndex = () => {
                         <TouchableOpacity
                             className="bg-gray-800 rounded-lg items-center mt-2"
                             style={styles.saveBtn}
+                            onPress={() => {
+                                handleSaveValue('repetitions', repsValue);
+                            }}
                         >
                             <Text
                                 className="text-white font-norwester"
@@ -172,6 +239,8 @@ const SettingsIndex = () => {
                 </Text>
 
                 <TextInput
+                    value={restValue}
+                    onChangeText={setRestValue}
                     placeholder="Enter Rest Duration"
                     keyboardType="numeric"
                     className="bg-white border border-gray-300 rounded-lg font-norwester"
@@ -188,6 +257,9 @@ const SettingsIndex = () => {
                 <TouchableOpacity
                     className="bg-gray-800 rounded-lg items-center mt-2"
                     style={styles.saveBtn}
+                    onPress={() => {
+                        handleSaveValue('restDuration', restValue);
+                    }}
                 >
                     <Text
                         className="text-white font-norwester"
