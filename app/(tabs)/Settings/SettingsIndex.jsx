@@ -60,16 +60,23 @@ const SettingsIndex = () => {
         return exercise.intensity[intensityValue]?.[field] ?? null;
     };
 
-    const isOutOfRange = (value, field) => {
+    // ✅ FIXED VALIDATION (EMPTY = INVALID)
+    const isInvalidValue = (value, field) => {
+        if (value === '' || value === null) return true;
+
         const range = getRange(field);
-        if (!range || value === '') return false;
+        if (!range) return true;
 
         const num = Number(value);
+        if (isNaN(num)) return true;
+
         return num < range.min || num > range.max;
     };
 
+    // ✅ ANTI-BYPASS
     const handleSaveValue = (field, value) => {
         if (!exerciseValue || !intensityValue) return;
+        if (isInvalidValue(value, field)) return;
 
         dispatch(
             saveExerciseSettings({
@@ -186,7 +193,7 @@ const SettingsIndex = () => {
                             className="font-norwester mt-1"
                             style={[
                                 styles.reco,
-                                isOutOfRange(durationValue, 'duration') && {
+                                isInvalidValue(durationValue, 'duration') && {
                                     color: 'red',
                                 },
                             ]}
@@ -198,11 +205,11 @@ const SettingsIndex = () => {
                         </Text>
 
                         <TouchableOpacity
-                            disabled={isOutOfRange(durationValue, 'duration')}
+                            disabled={isInvalidValue(durationValue, 'duration')}
                             className="bg-gray-800 rounded-lg items-center mt-2"
                             style={[
                                 styles.saveBtn,
-                                isOutOfRange(durationValue, 'duration') && {
+                                isInvalidValue(durationValue, 'duration') && {
                                     opacity: 0.5,
                                 },
                             ]}
@@ -240,7 +247,7 @@ const SettingsIndex = () => {
                             className="font-norwester mt-1"
                             style={[
                                 styles.reco,
-                                isOutOfRange(repsValue, 'repetitions') && {
+                                isInvalidValue(repsValue, 'repetitions') && {
                                     color: 'red',
                                 },
                             ]}
@@ -252,11 +259,11 @@ const SettingsIndex = () => {
                         </Text>
 
                         <TouchableOpacity
-                            disabled={isOutOfRange(repsValue, 'repetitions')}
+                            disabled={isInvalidValue(repsValue, 'repetitions')}
                             className="bg-gray-800 rounded-lg items-center mt-2"
                             style={[
                                 styles.saveBtn,
-                                isOutOfRange(repsValue, 'repetitions') && {
+                                isInvalidValue(repsValue, 'repetitions') && {
                                     opacity: 0.5,
                                 },
                             ]}
@@ -291,7 +298,7 @@ const SettingsIndex = () => {
                     className="font-norwester mt-1"
                     style={[
                         styles.reco,
-                        isOutOfRange(restValue, 'restDuration') && {
+                        isInvalidValue(restValue, 'restDuration') && {
                             color: 'red',
                         },
                     ]}
@@ -303,11 +310,11 @@ const SettingsIndex = () => {
                 </Text>
 
                 <TouchableOpacity
-                    disabled={isOutOfRange(restValue, 'restDuration')}
+                    disabled={isInvalidValue(restValue, 'restDuration')}
                     className="bg-gray-800 rounded-lg items-center mt-2"
                     style={[
                         styles.saveBtn,
-                        isOutOfRange(restValue, 'restDuration') && {
+                        isInvalidValue(restValue, 'restDuration') && {
                             opacity: 0.5,
                         },
                     ]}
