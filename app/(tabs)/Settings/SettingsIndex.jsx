@@ -60,7 +60,6 @@ const SettingsIndex = () => {
         return exercise.intensity[intensityValue]?.[field] ?? null;
     };
 
-    // ✅ FIXED VALIDATION (EMPTY = INVALID)
     const isInvalidValue = (value, field) => {
         if (value === '' || value === null) return true;
 
@@ -73,7 +72,6 @@ const SettingsIndex = () => {
         return num < range.min || num > range.max;
     };
 
-    // ✅ ANTI-BYPASS
     const handleSaveValue = (field, value) => {
         if (!exerciseValue || !intensityValue) return;
         if (isInvalidValue(value, field)) return;
