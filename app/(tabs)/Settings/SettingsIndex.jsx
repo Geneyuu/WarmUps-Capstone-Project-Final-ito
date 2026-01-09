@@ -14,10 +14,12 @@ import {
     widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import { useDispatch, useSelector } from 'react-redux';
+
 import { exercises as exercisesConstant } from '../../constants/exerciseData';
 import { saveIntensityValue } from '../../store/thunks/intensityAction';
 import { resetExercisesDataToDefault } from '../../store/thunks/resetExercisesDataToDefault';
 import { saveExerciseSettings } from '../../store/thunks/saveExerciseSettings';
+
 const SettingsIndex = () => {
     const dispatch = useDispatch();
 
@@ -32,6 +34,8 @@ const SettingsIndex = () => {
     const { exercises, intensityValue } = useSelector(
         state => state.exercisesData,
     );
+
+    /* ---------------- HELPERS ---------------- */
 
     const showExercisesValues = (exerciseId, intensity) => {
         if (!exerciseId || !intensity) {
@@ -87,6 +91,65 @@ const SettingsIndex = () => {
         );
     };
 
+    /* ---------------- ALERT HELPERS ---------------- */
+
+    const confirmSave = (label, field, value) => {
+        Alert.alert(
+            `Save ${label}`,
+            `Are you sure you want to save this ${label.toLowerCase()} value?`,
+            [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                    text: 'Save',
+                    onPress: () => handleSaveValue(field, value),
+                },
+            ],
+            { cancelable: true },
+        );
+    };
+
+    const confirmIntensityChange = nextValue => {
+        let title = '';
+        let message = '';
+
+        if (nextValue === 'intermediate') {
+            title = 'Switching to Intermediate';
+            message =
+                "You're about to move to the Intermediate level.\n\n" +
+                'Please make sure you already have a basic understanding of proper form and techniques. ' +
+                'This level includes moderately challenging basketball warm-up exercises. ' +
+                'Do you want to proceed?';
+        }
+
+        if (nextValue === 'advanced') {
+            title = 'Switching to Advanced ‼';
+            message =
+                "You're about to switch to the Advanced level.\n\n" +
+                'This level is for users who already feel confident and familiar with basketball warm-up exercises. ' +
+                'Exercises here are more intense and require good control and understanding of movements. ' +
+                "If you're comfortable with that, you're good to go!";
+        }
+
+        Alert.alert(
+            title,
+            message,
+            [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                    text: 'Proceed',
+                    style: 'destructive',
+                    onPress: () => {
+                        dispatch(saveIntensityValue(nextValue));
+                        showExercisesValues(exerciseValue, nextValue);
+                    },
+                },
+            ],
+            { cancelable: true },
+        );
+    };
+
+    /* ---------------- DROPDOWN DATA ---------------- */
+
     const exerciseItems = [
         { label: 'Select an exercise...', value: null },
         ...exercises.map(exercise => ({
@@ -101,9 +164,11 @@ const SettingsIndex = () => {
         { label: 'Advanced', value: 'advanced' },
     ];
 
+    /* ---------------- UI ---------------- */
+
     return (
         <View className="flex-1 bg-gray-100" style={styles.container}>
-            {/* Header */}
+            {/* HEADER */}
             <View
                 className="flex-row items-center justify-between"
                 style={styles.header}
@@ -115,21 +180,17 @@ const SettingsIndex = () => {
                 <TouchableOpacity
                     className="border border-black rounded-lg"
                     style={styles.resetBtn}
-                    onPress={() => {
+                    onPress={() =>
                         Alert.alert(
                             'Reset to Default',
                             'This action cannot be undone. Are you sure you want to reset all exercise settings?',
                             [
-                                {
-                                    text: 'Cancel',
-                                    style: 'cancel',
-                                },
+                                { text: 'Cancel', style: 'cancel' },
                                 {
                                     text: 'Reset',
                                     style: 'destructive',
                                     onPress: () => {
                                         dispatch(resetExercisesDataToDefault());
-
                                         setExerciseValue(null);
                                         setDurationValue('');
                                         setRepsValue('');
@@ -138,16 +199,8 @@ const SettingsIndex = () => {
                                 },
                             ],
                             { cancelable: true },
-                        );
-                    }}
-                    // onPress={() => {
-                    //     dispatch(resetExercisesDataToDefault());
-
-                    //     setExerciseValue(null);
-                    //     setDurationValue('');
-                    //     setRepsValue('');
-                    //     setRestValue('');
-                    // }}
+                        )
+                    }
                 >
                     <Text className="font-norwester" style={styles.resetText}>
                         Reset to Default
@@ -155,7 +208,7 @@ const SettingsIndex = () => {
                 </TouchableOpacity>
             </View>
 
-            {/* Exercise Dropdown */}
+            {/* EXERCISE DROPDOWN */}
             <View className="mb-4 z-50">
                 <Text className="font-norwester mb-2" style={styles.label}>
                     Select an Exercise
@@ -174,10 +227,11 @@ const SettingsIndex = () => {
                     style={styles.dropdown}
                     textStyle={styles.dropdownText}
                     dropDownContainerStyle={styles.dropdownList}
+                    listMode="SCROLLVIEW"
                 />
             </View>
 
-            {/* Intensity Dropdown */}
+            {/* INTENSITY DROPDOWN */}
             <View className="mb-4 z-40">
                 <Text className="font-norwester mb-2" style={styles.label}>
                     Warm-Up Intensity
@@ -190,21 +244,27 @@ const SettingsIndex = () => {
                     setOpen={setIntensityOpen}
                     setValue={callback => {
                         const nextValue = callback(intensityValue);
-                        if (nextValue !== intensityValue) {
+                        if (!nextValue || nextValue === intensityValue) return;
+
+                        if (nextValue === 'beginner') {
                             dispatch(saveIntensityValue(nextValue));
+                            showExercisesValues(exerciseValue, nextValue);
+                            return;
                         }
-                        showExercisesValues(exerciseValue, nextValue);
+
+                        confirmIntensityChange(nextValue);
                     }}
                     style={styles.dropdown}
                     textStyle={styles.dropdownText}
                     dropDownContainerStyle={styles.dropdownList}
+                    listMode="SCROLLVIEW"
                 />
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false}>
-                {/* Duration & Reps */}
+                {/* DURATION & REPS */}
                 <View className="flex-row justify-between" style={styles.row}>
-                    {/* Duration */}
+                    {/* DURATION */}
                     <View style={styles.half}>
                         <Text
                             className="font-norwester mb-2"
@@ -246,7 +306,11 @@ const SettingsIndex = () => {
                                 },
                             ]}
                             onPress={() =>
-                                handleSaveValue('duration', durationValue)
+                                confirmSave(
+                                    'Duration',
+                                    'duration',
+                                    durationValue,
+                                )
                             }
                         >
                             <Text
@@ -258,7 +322,7 @@ const SettingsIndex = () => {
                         </TouchableOpacity>
                     </View>
 
-                    {/* Reps */}
+                    {/* REPS */}
                     <View style={styles.half}>
                         <Text
                             className="font-norwester mb-2"
@@ -300,7 +364,11 @@ const SettingsIndex = () => {
                                 },
                             ]}
                             onPress={() =>
-                                handleSaveValue('repetitions', repsValue)
+                                confirmSave(
+                                    'Repetitions',
+                                    'repetitions',
+                                    repsValue,
+                                )
                             }
                         >
                             <Text
@@ -313,7 +381,7 @@ const SettingsIndex = () => {
                     </View>
                 </View>
 
-                {/* Rest Timer */}
+                {/* REST TIMER */}
                 <Text className="font-norwester mb-2" style={styles.inputLabel}>
                     Rest Timer:
                 </Text>
@@ -350,7 +418,9 @@ const SettingsIndex = () => {
                             opacity: 0.5,
                         },
                     ]}
-                    onPress={() => handleSaveValue('restDuration', restValue)}
+                    onPress={() =>
+                        confirmSave('Rest Timer', 'restDuration', restValue)
+                    }
                 >
                     <Text
                         className="text-white font-norwester"
