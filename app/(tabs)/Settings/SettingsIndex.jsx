@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+    Alert,
     ScrollView,
     StyleSheet,
     Text,
@@ -17,7 +18,6 @@ import { exercises as exercisesConstant } from '../../constants/exerciseData';
 import { saveIntensityValue } from '../../store/thunks/intensityAction';
 import { resetExercisesDataToDefault } from '../../store/thunks/resetExercisesDataToDefault';
 import { saveExerciseSettings } from '../../store/thunks/saveExerciseSettings';
-
 const SettingsIndex = () => {
     const dispatch = useDispatch();
 
@@ -115,40 +115,39 @@ const SettingsIndex = () => {
                 <TouchableOpacity
                     className="border border-black rounded-lg"
                     style={styles.resetBtn}
-                    //      onPress={() => {
-                    //         Alert.alert(
-                    //             'Reset to Default',
-                    //             'This action cannot be undone. Are you sure you want to reset all exercise settings?',
-                    //             [
-                    //                 {
-                    //                     text: 'Cancel',
-                    //                     style: 'cancel',
-                    //                 },
-                    //                 {
-                    //                     text: 'Reset',
-                    //                     style: 'destructive',
-                    //                     onPress: () => {
-                    //                         dispatch(resetExercisesDataToDefault());
-
-                    //                         setExerciseValue(null);
-                    //                         setDurationValue('');
-                    //                         setRepsValue('');
-                    //                         setRestValue('');
-                    //                     },
-                    //                 },
-                    //             ],
-                    //             { cancelable: true },
-                    //         );
-                    //     }}
-                    // >
                     onPress={() => {
-                        dispatch(resetExercisesDataToDefault());
+                        Alert.alert(
+                            'Reset to Default',
+                            'This action cannot be undone. Are you sure you want to reset all exercise settings?',
+                            [
+                                {
+                                    text: 'Cancel',
+                                    style: 'cancel',
+                                },
+                                {
+                                    text: 'Reset',
+                                    style: 'destructive',
+                                    onPress: () => {
+                                        dispatch(resetExercisesDataToDefault());
 
-                        setExerciseValue(null);
-                        setDurationValue('');
-                        setRepsValue('');
-                        setRestValue('');
+                                        setExerciseValue(null);
+                                        setDurationValue('');
+                                        setRepsValue('');
+                                        setRestValue('');
+                                    },
+                                },
+                            ],
+                            { cancelable: true },
+                        );
                     }}
+                    // onPress={() => {
+                    //     dispatch(resetExercisesDataToDefault());
+
+                    //     setExerciseValue(null);
+                    //     setDurationValue('');
+                    //     setRepsValue('');
+                    //     setRestValue('');
+                    // }}
                 >
                     <Text className="font-norwester" style={styles.resetText}>
                         Reset to Default

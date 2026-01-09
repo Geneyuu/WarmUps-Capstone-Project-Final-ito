@@ -7,6 +7,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import useProfile from '../../../hooks/useProfile';
+import FeaturedExercises from '../../components/FeaturedExercises';
 import FirstTimeModal from '../../components/FirstTimeModal';
 import ProfileModal from '../../components/ProfileModal';
 
@@ -56,7 +57,6 @@ const HomeIndex = () => {
                         <Text style={styles.welcomeText}>Welcome Back</Text>
                     </View>
 
-                    {/* PROFILE ICON */}
                     <TouchableOpacity
                         activeOpacity={0.8}
                         onPress={() => setShowProfileModal(true)}
@@ -68,6 +68,9 @@ const HomeIndex = () => {
                     </TouchableOpacity>
                 </View>
             </View>
+
+            {/* FEATURED EXERCISES */}
+            <FeaturedExercises />
 
             {/* PROFILE MODAL */}
             <ProfileModal
