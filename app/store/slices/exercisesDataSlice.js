@@ -13,11 +13,9 @@ const exercisesDataSlice = createSlice({
         setExercises: (state, action) => {
             state.exercises = action.payload;
         },
-
         setIntensityValue: (state, action) => {
             state.intensityValue = action.payload;
         },
-
         updateExerciseIntensityValue: (state, action) => {
             const { id, intensity, field, value } = action.payload;
 
@@ -27,7 +25,6 @@ const exercisesDataSlice = createSlice({
 
             exercise.intensity[intensity][field].min = Number(value);
         },
-
         resetExercisesData: (state) => {
             state.exercises = initialState.exercises;
         },
