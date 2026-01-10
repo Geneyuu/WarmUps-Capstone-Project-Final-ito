@@ -7,6 +7,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import useProfile from '../../../hooks/useProfile';
+import Categories from '../../components/Categories';
 import FeaturedExercises from '../../components/FeaturedExercises';
 import FirstTimeModal from '../../components/FirstTimeModal';
 import ProfileModal from '../../components/ProfileModal';
@@ -71,6 +72,7 @@ const HomeIndex = () => {
 
             {/* FEATURED EXERCISES */}
             <FeaturedExercises />
+            <Categories />
 
             {/* PROFILE MODAL */}
             <ProfileModal
