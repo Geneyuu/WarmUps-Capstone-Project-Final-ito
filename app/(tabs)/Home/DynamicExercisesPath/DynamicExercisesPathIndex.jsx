@@ -16,3 +16,4 @@ const DynamicExercisesPathIndex = () => {
 };
 
 export default DynamicExercisesPathIndex;
+//tetst
