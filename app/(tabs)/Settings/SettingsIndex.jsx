@@ -35,8 +35,6 @@ const SettingsIndex = () => {
         state => state.exercisesData,
     );
 
-    /* ---------------- HELPERS ---------------- */
-
     const showExercisesValues = (exerciseId, intensity) => {
         if (!exerciseId || !intensity) {
             setDurationValue('');
@@ -90,8 +88,6 @@ const SettingsIndex = () => {
             }),
         );
     };
-
-    /* ---------------- ALERT HELPERS ---------------- */
 
     const confirmSave = (label, field, value) => {
         Alert.alert(
@@ -147,8 +143,6 @@ const SettingsIndex = () => {
             { cancelable: true },
         );
     };
-
-    /* ---------------- DROPDOWN DATA ---------------- */
 
     const exerciseItems = [
         { label: 'Select an exercise...', value: null },
