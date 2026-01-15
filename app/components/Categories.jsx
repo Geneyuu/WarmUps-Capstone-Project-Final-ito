@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import {
     ImageBackground,
     ScrollView,
@@ -16,30 +17,47 @@ const categoryData = [
         title: 'Whole Body Exercises',
         exercises: '18 exercises',
         imageUri: require('../../assets/images/exercises/Head Turn.jpg'),
+        navigationPath: 'Home/WholeBody/WholeBodyIndex',
     },
     {
         title: 'Upper Body Activation',
         exercises: '6 exercises',
         imageUri: require('../../assets/images/exercises/Defensive Slides.jpg'),
+        navigationPath: 'Home/UpperBody/UpperBodyIndex',
     },
     {
         title: 'Lower Body Activation',
         exercises: '5 exercises',
         imageUri: require('../../assets/images/exercises/Side Stretch.jpg'),
+        navigationPath: 'Home/LowerBody/LowerBodyIndex',
     },
     {
         title: 'Dynamic Exercises',
         exercises: '7 exercises',
         imageUri: require('../../assets/images/exercises/Squat.jpg'),
+        navigationPath: 'Home/Dynamic/DynamicIndex',
     },
 ];
 
-const CategoryCard = ({ title, exercises, imageUri, isRecommended }) => {
+const CategoryCard = ({
+    title,
+    exercises,
+    imageUri,
+    isRecommended,
+    navigationPath,
+}) => {
+    const router = useRouter();
+
+    const handlePress = () => {
+        router.push(navigationPath);
+    };
+
     return (
         <TouchableOpacity
             activeOpacity={0.85}
             style={styles.cardContainer}
             className="mb-3"
+            onPress={handlePress}
         >
             <ImageBackground
                 source={imageUri}
@@ -87,6 +105,7 @@ const Categories = () => {
                             exercises={item.exercises}
                             imageUri={item.imageUri}
                             isRecommended={index === 0}
+                            navigationPath={item.navigationPath}
                         />
                     ))}
                 </View>
@@ -115,8 +134,7 @@ const styles = StyleSheet.create({
     cardImage: {
         width: '100%',
         height: '100%',
-        justifyContent: 'flex-end',
-        padding: wp('3%'),
+        justifyContent: 'flex-start',
     },
 
     imageStyle: {
@@ -125,8 +143,7 @@ const styles = StyleSheet.create({
 
     overlay: {
         ...StyleSheet.absoluteFillObject,
-        backgroundColor: 'rgba(71, 45, 3, 0.1)',
-        zIndex: 1,
+        backgroundColor: 'rgba(71, 45, 3, 0.098)',
     },
 
     textWrapper: {
