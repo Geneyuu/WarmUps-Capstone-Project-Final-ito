@@ -1,3 +1,4 @@
+// app/_layout.tsx
 import { Stack } from 'expo-router';
 import { StatusBar } from 'react-native';
 
@@ -11,7 +12,7 @@ const Layout = () => {
             />
             <Stack
                 screenOptions={{
-                    headerShown: false,
+                    headerShown: true,
                 }}
             />
         </>
