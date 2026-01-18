@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import {
     ImageBackground,
     ScrollView,
@@ -48,8 +49,17 @@ const CategoryCard = ({
 }) => {
     const router = useRouter();
 
+    const [isClicked, setIsClicked] = useState(false);
+
     const handlePress = () => {
+        if (isClicked) return;
+
+        setIsClicked(true);
         router.push(navigationPath);
+
+        setTimeout(() => {
+            setIsClicked(false);
+        }, 1000);
     };
 
     return (
@@ -58,6 +68,7 @@ const CategoryCard = ({
             style={styles.cardContainer}
             className="mb-3"
             onPress={handlePress}
+            disabled={isClicked}
         >
             <ImageBackground
                 source={imageUri}
