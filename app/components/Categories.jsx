@@ -8,10 +8,6 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
-import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
 
 const categoryData = [
     {
@@ -48,51 +44,38 @@ const CategoryCard = ({
     navigationPath,
 }) => {
     const router = useRouter();
-
-    const [isClicked, setIsClicked] = useState(false);
+    const [disabled, setDisabled] = useState(false);
 
     const handlePress = () => {
-        if (isClicked) return;
-
-        setIsClicked(true);
+        if (disabled) return;
+        setDisabled(true);
         router.push(navigationPath);
-
-        setTimeout(() => {
-            setIsClicked(false);
-        }, 1000);
+        setTimeout(() => setDisabled(false), 600);
     };
 
     return (
         <TouchableOpacity
+            style={styles.cardWrapper}
             activeOpacity={0.85}
-            style={styles.cardContainer}
-            className="mb-3"
             onPress={handlePress}
-            disabled={isClicked}
+            disabled={disabled}
         >
             <ImageBackground
                 source={imageUri}
-                resizeMode="cover"
-                style={styles.cardImage}
-                imageStyle={styles.imageStyle}
+                style={styles.card}
+                imageStyle={styles.image}
             >
-                {/* overlay */}
                 <View style={styles.overlay} />
 
-                {/* badge */}
                 {isRecommended && (
-                    <View style={styles.recommendedBadge}>
-                        <Text style={styles.recommendedText}>Most Popular</Text>
+                    <View style={styles.badge}>
+                        <Text style={styles.badgeText}>Most Popular</Text>
                     </View>
                 )}
 
-                {/* text */}
-                <View
-                    className="absolute left-3 bottom-3"
-                    style={styles.textWrapper}
-                >
-                    <Text style={styles.cardTitle}>{title}</Text>
-                    <Text style={styles.cardSub}>{exercises}</Text>
+                <View style={styles.textBox}>
+                    <Text style={styles.title}>{title}</Text>
+                    <Text style={styles.sub}>{exercises}</Text>
                 </View>
             </ImageBackground>
         </TouchableOpacity>
@@ -101,14 +84,11 @@ const CategoryCard = ({
 
 const Categories = () => {
     return (
-        <View className="flex-1 px-5">
+        <View style={styles.container}>
             <Text style={styles.sectionTitle}>Discover</Text>
 
-            <ScrollView
-                showsVerticalScrollIndicator={false}
-                contentContainerClassName="pb-6"
-            >
-                <View className="flex-row flex-wrap justify-between">
+            <ScrollView showsVerticalScrollIndicator={false}>
+                <View style={styles.grid}>
                     {categoryData.map((item, index) => (
                         <CategoryCard
                             key={index}
@@ -128,73 +108,73 @@ const Categories = () => {
 export default Categories;
 
 const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        paddingHorizontal: 16,
+    },
+
     sectionTitle: {
-        fontFamily: 'Norwester',
-        fontSize: hp('2%'),
-        color: '#000',
-        marginBottom: hp('1.2%'),
+        fontSize: 18,
+        fontWeight: '700',
+        marginBottom: 12,
     },
 
-    cardContainer: {
-        width: wp('43%'),
-        height: hp('16%'),
-        borderRadius: wp('4%'),
+    grid: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+    },
+
+    cardWrapper: {
+        width: '50%',
+        padding: 6,
+    },
+
+    card: {
+        height: 150,
+        borderRadius: 16,
         overflow: 'hidden',
+        justifyContent: 'flex-end',
     },
 
-    cardImage: {
+    image: {
+        borderRadius: 16,
         width: '100%',
         height: '100%',
         justifyContent: 'flex-start',
     },
 
-    imageStyle: {
-        borderRadius: wp('4%'),
+    textBox: {
+        padding: 10,
     },
 
-    overlay: {
-        ...StyleSheet.absoluteFillObject,
-        backgroundColor: 'rgba(71, 45, 3, 0.098)',
-    },
-
-    textWrapper: {
-        zIndex: 2,
-    },
-
-    cardTitle: {
+    title: {
         color: '#fff',
-        fontSize: hp('1.7%'),
+        fontSize: 14,
         fontFamily: 'Norwester',
         textShadowColor: 'rgba(0,0,0,0.8)',
         textShadowOffset: { width: 1, height: 1 },
         textShadowRadius: 3,
     },
 
-    cardSub: {
+    sub: {
         color: '#fff',
-        fontSize: hp('1.4%'),
-        marginTop: hp('0.3%'),
-        textShadowColor: 'rgba(0,0,0,0.5)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
+        fontSize: 12,
+        marginTop: 2,
     },
 
-    recommendedBadge: {
+    badge: {
         position: 'absolute',
-        top: hp('1%'),
-        right: wp('2%'),
+        top: 8,
+        right: 8,
         backgroundColor: '#FFD700',
-        paddingHorizontal: wp('2%'),
-        paddingVertical: hp('0.3%'),
-        borderRadius: wp('2%'),
-        zIndex: 2,
+        paddingHorizontal: 8,
+        paddingVertical: 4,
+        borderRadius: 10,
     },
 
-    recommendedText: {
-        fontSize: hp('1.1%'),
+    badgeText: {
+        fontSize: 10,
         fontWeight: '700',
         color: '#000',
     },
 });
-//test
-//test

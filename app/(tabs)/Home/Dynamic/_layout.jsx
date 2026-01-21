@@ -12,7 +12,7 @@ const Layout = () => {
             />
             <Stack
                 screenOptions={{
-                    headerShown: true,
+                    headerShown: false,
                 }}
             />
         </>

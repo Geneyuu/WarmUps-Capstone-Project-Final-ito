@@ -5,6 +5,7 @@ import {
     Image,
     Platform,
     StatusBar,
+    StyleSheet,
     Text,
     TouchableOpacity,
     View,
@@ -14,6 +15,7 @@ import {
     heightPercentageToDP as hp,
     widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+
 import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
 
 const ExerciseDynamicCategory = ({
@@ -40,12 +42,7 @@ const ExerciseDynamicCategory = ({
                 <Image
                     source={exerciseAsset?.image}
                     resizeMode="cover"
-                    style={{
-                        width: wp(25),
-                        height: wp(25),
-                        borderRadius: 8,
-                        marginRight: wp(3),
-                    }}
+                    style={styles.exerciseImage}
                 />
 
                 <Text
@@ -70,22 +67,14 @@ const ExerciseDynamicCategory = ({
             <Image
                 source={image}
                 resizeMode="cover"
-                style={{
-                    width: '100%',
-                    height: hp(45),
-                }}
+                style={styles.headerImage}
             />
 
             {/* BACK BUTTON */}
             <TouchableOpacity
                 onPress={() => router.back()}
                 className="absolute left-5 bg-black/40 p-2 rounded-full z-10"
-                style={{
-                    top:
-                        Platform.OS === 'android'
-                            ? StatusBar.currentHeight + hp(1)
-                            : hp(6),
-                }}
+                style={styles.backButton}
             >
                 <Ionicons name="chevron-back-outline" size={28} color="white" />
             </TouchableOpacity>
@@ -93,34 +82,25 @@ const ExerciseDynamicCategory = ({
             {/* CONTENT */}
             <View
                 className="flex-1 bg-[#f2f2f2] rounded-t-[30px]"
-                style={{
-                    marginTop: -hp(4),
-                    paddingHorizontal: wp(8),
-                }}
+                style={styles.contentContainer}
             >
                 <Text
                     className="mt-8 text-[30px] text-[#161616]"
-                    style={{
-                        fontFamily: 'Norwester',
-                        letterSpacing: -1.5,
-                    }}
+                    style={styles.title}
                 >
                     {title}
                 </Text>
 
                 <Text
                     className="mt-4 text-[#161616]"
-                    style={{
-                        fontFamily: 'Roboto-Regular',
-                        lineHeight: 22,
-                    }}
+                    style={styles.description}
                 >
                     {description}
                 </Text>
 
                 <Text
                     className="mt-6 mb-3 text-[16px] text-[#333]"
-                    style={{ fontFamily: 'Norwester' }}
+                    style={styles.sectionTitle}
                 >
                     Included exercises:
                 </Text>
@@ -142,3 +122,41 @@ const ExerciseDynamicCategory = ({
 };
 
 export default ExerciseDynamicCategory;
+
+const styles = StyleSheet.create({
+    headerImage: {
+        width: '100%',
+        height: hp(45),
+    },
+
+    backButton: {
+        top:
+            Platform.OS === 'android' ? StatusBar.currentHeight + hp(1) : hp(6),
+    },
+
+    contentContainer: {
+        marginTop: -hp(4),
+        paddingHorizontal: wp(8),
+    },
+
+    exerciseImage: {
+        width: wp(25),
+        height: wp(25),
+        borderRadius: 8,
+        marginRight: wp(3),
+    },
+
+    title: {
+        fontFamily: 'Norwester',
+        letterSpacing: -1.5,
+    },
+
+    description: {
+        fontFamily: 'Roboto-Regular',
+        lineHeight: 22,
+    },
+
+    sectionTitle: {
+        fontFamily: 'Norwester',
+    },
+});
