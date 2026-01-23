@@ -12,13 +12,26 @@ import {
     heightPercentageToDP as hp,
     widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import { useDispatch, useSelector } from 'react-redux';
+import { saveProfile } from '../store/thunks/saveProfile';
 
-const ProfileModal = ({ visible, onClose, userName }) => {
-    const [name, setName] = useState(userName || '');
+const ProfileModal = ({ visible, onClose }) => {
+    const dispatch = useDispatch();
+
+    const userName = useSelector(state => state.profileData.userName);
+
+    const [tempName, setTempName] = useState(userName);
 
     useEffect(() => {
-        setName(userName || '');
-    }, [userName, visible]);
+        if (visible) {
+            setTempName(userName);
+        }
+    }, [visible, userName]);
+
+    const handleSave = () => {
+        dispatch(saveProfile(tempName));
+        onClose();
+    };
 
     return (
         <Modal
@@ -48,8 +61,6 @@ const ProfileModal = ({ visible, onClose, userName }) => {
                             source={require('../../assets/images/logo/applogo_modified.png')}
                             style={styles.profileImage}
                         />
-
-                        {/* CAMERA ICON (UI only) */}
                         <View className="absolute bottom-1 right-1 bg-white rounded-full p-1 shadow">
                             <Text className="text-xs">📷</Text>
                         </View>
@@ -64,19 +75,21 @@ const ProfileModal = ({ visible, onClose, userName }) => {
 
                     {/* NAME INPUT */}
                     <TextInput
-                        value={name}
-                        onChangeText={setName}
+                        value={tempName}
+                        onChangeText={setTempName}
+                        maxLength={12}
                         placeholder="Enter your name"
                         placeholderTextColor="#999"
                         className="text-xl font-bold mb-4 text-center text-black"
                         style={styles.nameInput}
                     />
 
-                    {/* SAVE BUTTON (UI ONLY) */}
+                    {/* SAVE BUTTON */}
                     <TouchableOpacity
                         className="bg-gray-200 rounded-xl items-center"
                         style={styles.saveBtn}
                         activeOpacity={0.8}
+                        onPress={handleSave}
                     >
                         <Text className="font-bold text-gray-700 text-sm">
                             SAVE PROFILE
@@ -95,17 +108,14 @@ const styles = StyleSheet.create({
         width: wp(80),
         paddingVertical: hp(3),
     },
-
     profileImage: {
         width: wp(25),
         height: wp(25),
         borderRadius: wp(12.5),
     },
-
     nameInput: {
         width: wp(70),
     },
-
     saveBtn: {
         width: '85%',
         paddingVertical: hp(1.6),

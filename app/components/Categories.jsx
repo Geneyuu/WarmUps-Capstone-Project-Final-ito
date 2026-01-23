@@ -69,7 +69,7 @@ const CategoryCard = ({
 
                 {isRecommended && (
                     <View style={styles.badge}>
-                        <Text style={styles.badgeText}>Most Popular</Text>
+                        <Text style={styles.badgeText}>Recommended</Text>
                     </View>
                 )}
 

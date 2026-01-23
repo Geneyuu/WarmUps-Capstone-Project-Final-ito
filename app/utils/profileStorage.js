@@ -1,11 +1,12 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
-const Key = 'PROFILE_DATA'
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export const saveProfile = async (profile) => {
-    await AsyncStorage.setItem(Key, JSON.stringify(profile))
-}
+const KEY = 'PROFILE_DATA';
+
+export const saveProfile = async name => {
+    await AsyncStorage.setItem(KEY, JSON.stringify(name));
+};
 
 export const loadProfile = async () => {
-    const data = await AsyncStorage.getItem(Key);
+    const data = await AsyncStorage.getItem(KEY);
     return data ? JSON.parse(data) : null;
-}
+};

@@ -5,26 +5,23 @@ import { loadProfile, saveProfile } from '../app/utils/profileStorage';
 
 const useProfile = () => {
     const dispatch = useDispatch();
-    const { userName } = useSelector(state => state.profileData);
-
-    console.log("useProfile - userName from Redux:", userName)
+    const userName = useSelector(state => state.profileData.userName);
 
     useEffect(() => {
         const initProfile = async () => {
-            const storedProfile = await loadProfile();
+            const storedName = await loadProfile();
 
-            if (storedProfile?.userName) {
-                dispatch(setName(storedProfile.userName));
+            if (storedName) {
+                dispatch(setName(storedName));
             } else {
                 await saveProfile(userName);
             }
         };
 
         initProfile();
-    }, []);
+    }, [dispatch]);
 
     return { userName };
 };
 
 export default useProfile;
-
