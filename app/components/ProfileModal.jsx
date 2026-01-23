@@ -19,8 +19,10 @@ const ProfileModal = ({ visible, onClose }) => {
     const dispatch = useDispatch();
 
     const userName = useSelector(state => state.profileData.userName);
-
     const [tempName, setTempName] = useState(userName);
+
+    // 🔴 validation
+    const isTooLong = tempName.length > 10;
 
     useEffect(() => {
         if (visible) {
@@ -29,6 +31,7 @@ const ProfileModal = ({ visible, onClose }) => {
     }, [visible, userName]);
 
     const handleSave = () => {
+        if (isTooLong) return;
         dispatch(saveProfile(tempName));
         onClose();
     };
@@ -52,7 +55,7 @@ const ProfileModal = ({ visible, onClose }) => {
                         className="absolute top-3 right-3 z-10"
                         onPress={onClose}
                     >
-                        <Text className="text-lg text-gray-700">✕</Text>
+                        <Text style={styles.norwesterText}>✕</Text>
                     </TouchableOpacity>
 
                     {/* PROFILE IMAGE */}
@@ -62,36 +65,47 @@ const ProfileModal = ({ visible, onClose }) => {
                             style={styles.profileImage}
                         />
                         <View className="absolute bottom-1 right-1 bg-white rounded-full p-1 shadow">
-                            <Text className="text-xs">📷</Text>
+                            <Text style={styles.norwesterTextSmall}>📷</Text>
                         </View>
                     </View>
 
                     {/* ROLE BADGE */}
                     <View className="bg-amber-500 px-4 py-1.5 rounded-full mb-3">
-                        <Text className="text-[11px] font-bold text-white">
-                            APPLICATION OWNER
-                        </Text>
+                        <Text style={styles.roleText}>SET YOUR NICKNAME</Text>
                     </View>
 
                     {/* NAME INPUT */}
                     <TextInput
                         value={tempName}
                         onChangeText={setTempName}
-                        maxLength={12}
                         placeholder="Enter your name"
                         placeholderTextColor="#999"
-                        className="text-xl font-bold mb-4 text-center text-black"
                         style={styles.nameInput}
                     />
 
+                    {/* ERROR TEXT */}
+                    {isTooLong && (
+                        <Text style={styles.errorText}>
+                            Maximum of 10 characters only
+                        </Text>
+                    )}
+
                     {/* SAVE BUTTON */}
                     <TouchableOpacity
-                        className="bg-gray-200 rounded-xl items-center"
-                        style={styles.saveBtn}
+                        style={[
+                            styles.saveBtn,
+                            isTooLong && styles.saveBtnDisabled,
+                        ]}
                         activeOpacity={0.8}
                         onPress={handleSave}
+                        disabled={isTooLong}
                     >
-                        <Text className="font-bold text-gray-700 text-sm">
+                        <Text
+                            style={[
+                                styles.saveText,
+                                isTooLong && styles.saveTextDisabled,
+                            ]}
+                        >
                             SAVE PROFILE
                         </Text>
                     </TouchableOpacity>
@@ -108,16 +122,68 @@ const styles = StyleSheet.create({
         width: wp(80),
         paddingVertical: hp(3),
     },
+
     profileImage: {
         width: wp(25),
         height: wp(25),
         borderRadius: wp(12.5),
     },
+
     nameInput: {
         width: wp(70),
+        marginBottom: 4,
+        fontFamily: 'Norwester',
+        fontSize: 20,
+        textAlign: 'center',
+        color: '#000',
     },
+
+    // 🔤 TEXT STYLES (ALL NORWESTER)
+    norwesterText: {
+        fontFamily: 'Norwester',
+        fontSize: 18,
+        color: '#374151',
+    },
+
+    norwesterTextSmall: {
+        fontFamily: 'Norwester',
+        fontSize: 12,
+    },
+
+    roleText: {
+        fontFamily: 'Norwester',
+        fontSize: 11,
+        color: '#fff',
+        letterSpacing: 1,
+    },
+
+    errorText: {
+        fontFamily: 'Norwester',
+        color: 'red',
+        fontSize: 12,
+        marginBottom: 8,
+    },
+
     saveBtn: {
         width: '85%',
         paddingVertical: hp(1.6),
+        marginTop: hp(1),
+        backgroundColor: '#E5E7EB',
+        borderRadius: 12,
+        alignItems: 'center',
+    },
+
+    saveBtnDisabled: {
+        backgroundColor: '#D1D5DB',
+    },
+
+    saveText: {
+        fontFamily: 'Norwester',
+        fontSize: 14,
+        color: '#374151',
+    },
+
+    saveTextDisabled: {
+        color: '#9CA3AF',
     },
 });
