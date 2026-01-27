@@ -39,3 +39,5 @@ export const {
 } = exercisesDataSlice.actions;
 
 export default exercisesDataSlice.reducer;
+
+//testing
