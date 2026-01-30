@@ -64,7 +64,6 @@ export const exercises = [
         id: 'shoulder-rolls',
         name: 'Shoulder Rolls',
         category: ['upper'],
-
         description:
             'Roll your shoulders in circular motions to loosen up the shoulder joints and improve range of motion. This exercise helps reduce stiffness and prepares your upper body for more intense movements.',
         intensity: {
@@ -299,6 +298,246 @@ export const exercises = [
                 duration: { min: 90, max: 180 },
                 repetitions: { min: 1, max: 1 },
                 restDuration: { min: 10, max: 15 },
+            },
+        },
+    },
+    {
+        id: 'lunges',
+        name: 'Lunges',
+        category: ['lower'],
+        description:
+            'Step forward and lower your hips until both knees are bent at about 90-degree angles to strengthen your legs and glutes. This compound exercise improves lower body strength, balance, and functional movement patterns.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 35 },
+                repetitions: { min: 10, max: 15 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 35, max: 40 },
+                repetitions: { min: 15, max: 20 },
+                restDuration: { min: 25, max: 30 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 40, max: 45 },
+                repetitions: { min: 20, max: 25 },
+                restDuration: { min: 15, max: 20 },
+            },
+        },
+    },
+    {
+        id: 'squat',
+        name: 'Squat',
+        category: ['lower'],
+        description:
+            'Lower your body by bending your knees and pushing your hips back as if sitting in a chair, then return to standing position. This fundamental exercise builds leg strength, improves mobility, and engages your core muscles for stability.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 35 },
+                repetitions: { min: 10, max: 15 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 35, max: 40 },
+                repetitions: { min: 15, max: 20 },
+                restDuration: { min: 25, max: 30 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 40, max: 45 },
+                repetitions: { min: 20, max: 25 },
+                restDuration: { min: 10, max: 20 },
+            },
+        },
+    },
+    {
+        id: 'toe-touches',
+        name: 'Toe Touches',
+        category: ['upper'],
+        description:
+            'Bend forward at the waist and reach toward your toes to stretch your hamstrings and lower back. This exercise improves flexibility in your posterior chain and helps prevent injuries.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 20, max: 25 },
+                repetitions: { min: 10, max: 12 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 25, max: 30 },
+                repetitions: { min: 12, max: 15 },
+                restDuration: { min: 25, max: 30 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 35 },
+                repetitions: { min: 15, max: 20 },
+                restDuration: { min: 10, max: 15 },
+            },
+        },
+    },
+    {
+        id: 'jumping-jacks',
+        name: 'Jumping Jacks',
+        category: ['dynamic'],
+        description:
+            'Jump while spreading your legs and raising your arms overhead, then return to starting position. This full-body exercise increases heart rate and improves coordination while warming up multiple muscle groups.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 25, max: 30 },
+                repetitions: { min: 20, max: 25 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 35 },
+                repetitions: { min: 25, max: 30 },
+                restDuration: { min: 25, max: 30 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 35, max: 45 },
+                repetitions: { min: 30, max: 40 },
+                restDuration: { min: 15, max: 25 },
+            },
+        },
+    },
+    {
+        id: 'defensive-slides',
+        name: 'Defensive Slides',
+        category: ['dynamic'],
+        description:
+            'Move laterally in a defensive stance, keeping your knees bent and weight low. This basketball-inspired exercise improves lateral quickness, leg strength, and defensive movement patterns.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 20, max: 25 },
+                repetitions: { min: 5, max: 8 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 25, max: 30 },
+                repetitions: { min: 8, max: 10 },
+                restDuration: { min: 20, max: 25 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 45 },
+                repetitions: { min: 10, max: 12 },
+                restDuration: { min: 15, max: 20 },
+            },
+        },
+    },
+    {
+        id: 'jump-squat',
+        name: 'Jump Squat',
+        category: ['dynamic'],
+        description:
+            'Perform a squat and then explosively jump upward, landing softly back into squat position. This plyometric exercise builds power in your lower body while improving cardiovascular endurance.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 20, max: 25 },
+                repetitions: { min: 8, max: 10 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 25, max: 30 },
+                repetitions: { min: 10, max: 15 },
+                restDuration: { min: 25, max: 30 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 35 },
+                repetitions: { min: 15, max: 20 },
+                restDuration: { min: 15, max: 25 },
+            },
+        },
+    },
+    {
+        id: 'walking-lunges',
+        name: 'Walking Lunges',
+        category: ['lower'],
+        description:
+            'Step forward into a lunge, then bring your back leg forward to lunge with the opposite leg, walking forward continuously. This dynamic variation of lunges improves balance, coordination, and leg strength.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 35 },
+                repetitions: { min: 10, max: 15 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 35, max: 40 },
+                repetitions: { min: 15, max: 20 },
+                restDuration: { min: 25, max: 30 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 40, max: 45 },
+                repetitions: { min: 20, max: 25 },
+                restDuration: { min: 10, max: 15 },
+            },
+        },
+    },
+    {
+        id: 'carioca',
+        name: 'Carioca',
+        category: ['dynamic'],
+        description:
+            'Move laterally by crossing one foot in front and then behind the other in a grapevine pattern. This agility drill improves hip mobility, coordination, and lateral movement skills.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 20, max: 25 },
+                repetitions: { min: 10, max: 12 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 25, max: 30 },
+                repetitions: { min: 15, max: 18 },
+                restDuration: { min: 25, max: 30 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 35 },
+                repetitions: { min: 18, max: 20 },
+                restDuration: { min: 15, max: 25 },
             },
         },
     },
