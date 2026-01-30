@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
     Alert,
+    Platform,
     ScrollView,
     StyleSheet,
     Text,
@@ -22,18 +23,23 @@ import { saveExerciseSettings } from '../../store/thunks/saveExerciseSettings';
 
 const SettingsIndex = () => {
     const dispatch = useDispatch();
+    const { exercises, intensityValue } = useSelector(
+        state => state.exercisesData,
+    );
 
     const [exerciseOpen, setExerciseOpen] = useState(false);
     const [exerciseValue, setExerciseValue] = useState(null);
     const [intensityOpen, setIntensityOpen] = useState(false);
 
+    const [localIntensity, setLocalIntensity] = useState(intensityValue);
+
+    useEffect(() => {
+        setLocalIntensity(intensityValue);
+    }, [intensityValue]);
+
     const [durationValue, setDurationValue] = useState('');
     const [repsValue, setRepsValue] = useState('');
     const [restValue, setRestValue] = useState('');
-
-    const { exercises, intensityValue } = useSelector(
-        state => state.exercisesData,
-    );
 
     const showExercisesValues = (exerciseId, intensity) => {
         if (!exerciseId || !intensity) {
@@ -104,7 +110,7 @@ const SettingsIndex = () => {
         );
     };
 
-    const confirmIntensityChange = nextValue => {
+    const confirmIntensityChange = async nextValue => {
         let title = '';
         let message = '';
 
@@ -112,36 +118,48 @@ const SettingsIndex = () => {
             title = 'Switching to Intermediate';
             message =
                 "You're about to move to the Intermediate level.\n\n" +
-                'Please make sure you already have a basic understanding of proper form and techniques. ' +
-                'This level includes moderately challenging basketball warm-up exercises. ' +
-                'Do you want to proceed?';
+                'Please make sure you already have a basic understanding of proper form and techniques.';
         }
 
         if (nextValue === 'advanced') {
             title = 'Switching to Advanced ‼';
             message =
                 "You're about to switch to the Advanced level.\n\n" +
-                'This level is for users who already feel confident and familiar with basketball warm-up exercises. ' +
-                'Exercises here are more intense and require good control and understanding of movements. ' +
-                "If you're comfortable with that, you're good to go!";
+                'This level is more intense and requires good control.';
         }
 
-        Alert.alert(
-            title,
-            message,
-            [
-                { text: 'Cancel', style: 'cancel' },
-                {
-                    text: 'Proceed',
-                    style: 'destructive',
-                    onPress: () => {
-                        dispatch(saveIntensityValue(nextValue));
-                        showExercisesValues(exerciseValue, nextValue);
+        if (Platform.OS === 'web') {
+            const confirmed = window.confirm(`${title}\n\n${message}`);
+            if (confirmed) {
+                setLocalIntensity(nextValue);
+                dispatch(saveIntensityValue(nextValue));
+                showExercisesValues(exerciseValue, nextValue);
+            } else {
+                setLocalIntensity(intensityValue);
+            }
+        } else {
+            Alert.alert(
+                title,
+                message,
+                [
+                    {
+                        text: 'Cancel',
+                        style: 'cancel',
+                        onPress: () => setLocalIntensity(intensityValue),
                     },
-                },
-            ],
-            { cancelable: true },
-        );
+                    {
+                        text: 'Proceed',
+                        style: 'destructive',
+                        onPress: () => {
+                            setLocalIntensity(nextValue);
+                            dispatch(saveIntensityValue(nextValue));
+                            showExercisesValues(exerciseValue, nextValue);
+                        },
+                    },
+                ],
+                { cancelable: true },
+            );
+        }
     };
 
     const exerciseItems = [
@@ -233,7 +251,7 @@ const SettingsIndex = () => {
 
                 <DropDownPicker
                     open={intensityOpen}
-                    value={intensityValue}
+                    value={localIntensity}
                     items={intensityItems}
                     setOpen={setIntensityOpen}
                     setValue={callback => {
@@ -246,6 +264,7 @@ const SettingsIndex = () => {
                             return;
                         }
 
+                        setLocalIntensity(nextValue);
                         confirmIntensityChange(nextValue);
                     }}
                     style={styles.dropdown}

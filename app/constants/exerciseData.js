@@ -92,7 +92,7 @@ export const exercises = [
         },
     },
     {
-        id: 'arm-cricles',
+        id: 'arm-circles',
         name: 'Arm Circles',
         category: ['upper'],
 
@@ -208,6 +208,96 @@ export const exercises = [
                 recommendedDuration: 'hold',
                 duration: { min: 30, max: 35 },
                 repetitions: { min: 15, max: 25 },
+                restDuration: { min: 10, max: 15 },
+            },
+        },
+    },
+    {
+        id: 'butt-kicks',
+        name: 'Butt Kicks',
+        category: ['dynamic'],
+        description:
+            'Jog in place while kicking your heels up toward your glutes to warm up your hamstrings and activate your leg muscles. This cardio exercise also helps improve your running form and leg coordination.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 20, max: 25 },
+                repetitions: { min: 1, max: 1 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 25, max: 30 },
+                repetitions: { min: 1, max: 1 },
+                restDuration: { min: 25, max: 30 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 45 },
+                repetitions: { min: 1, max: 1 },
+                restDuration: { min: 10, max: 15 },
+            },
+        },
+    },
+    {
+        id: 'walking-high-knees',
+        name: 'Walking High Knees',
+        category: ['dynamic'],
+        description:
+            'Walk forward while lifting your knees high to engage your hip flexors and core muscles. This exercise improves balance, coordination, and prepares your body for more intense lower body movements.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 20, max: 25 },
+                repetitions: { min: 10, max: 15 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 25, max: 30 },
+                repetitions: { min: 15, max: 20 },
+                restDuration: { min: 25, max: 30 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 35 },
+                repetitions: { min: 20, max: 25 },
+                restDuration: { min: 10, max: 15 },
+            },
+        },
+    },
+    {
+        id: 'jogging',
+        name: 'Jogging',
+        category: ['dynamic'],
+        description:
+            'Perform light jogging in place or around an area to elevate your heart rate and warm up your entire body. This cardiovascular exercise prepares your muscles and joints for more strenuous activity while improving circulation.',
+        intensity: {
+            beginner: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 30, max: 60 },
+                repetitions: { min: 1, max: 1 },
+                restDuration: { min: 40, max: 50 },
+            },
+            intermediate: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 60, max: 90 },
+                repetitions: { min: 1, max: 1 },
+                restDuration: { min: 25, max: 30 },
+            },
+            advanced: {
+                recommendedRepetition: '',
+                recommendedDuration: 'hold',
+                duration: { min: 90, max: 180 },
+                repetitions: { min: 1, max: 1 },
                 restDuration: { min: 10, max: 15 },
             },
         },
