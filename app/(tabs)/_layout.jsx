@@ -1,7 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
+
+import StartModal from '../components/StartModal';
 
 function renderTabIcon(props, activeIcon, inactiveIcon) {
     const { focused, color, size } = props;
@@ -29,10 +32,24 @@ function renderTabIcon(props, activeIcon, inactiveIcon) {
 }
 
 export default function TabsLayout() {
+    const [isModalVisible, setIsModalVisible] = useState(false);
+
+    const toggleModal = () => {
+        setIsModalVisible(prev => !prev);
+    };
+
     return (
         <>
+            {/* STATUS BAR */}
             <StatusBar style="dark" backgroundColor="white" />
 
+            {/* 🔥 START MODAL */}
+            <StartModal
+                isModalVisible={isModalVisible}
+                toggleModal={toggleModal}
+            />
+
+            {/* TABS */}
             <Tabs
                 screenOptions={{
                     headerShown: false,
@@ -51,13 +68,13 @@ export default function TabsLayout() {
                         backgroundColor: '#f2f2f2',
                     },
 
-                    // tabBarButton: props => (
-                    //     <TouchableOpacity {...props} activeOpacity={0.5} />
-                    // ),
+                    tabBarButton: props => (
+                        <TouchableOpacity {...props} activeOpacity={0.5} />
+                    ),
 
-                    // unmountOnBlur: false,
-                    // lazy: true,
-                    // detachInactiveScreens: false,
+                    unmountOnBlur: false,
+                    lazy: true,
+                    detachInactiveScreens: false,
                 }}
             >
                 {/* HOME */}
@@ -107,7 +124,7 @@ export default function TabsLayout() {
                 />
             </Tabs>
 
-            {/*  */}
+            {/* 🏀 CENTER BASKETBALL BUTTON */}
             <View
                 pointerEvents="box-none"
                 style={{
@@ -130,9 +147,7 @@ export default function TabsLayout() {
                 >
                     <TouchableOpacity
                         activeOpacity={0.7}
-                        onPress={() => {
-                            console.log('CENTER BALL PRESSED');
-                        }}
+                        onPress={() => setIsModalVisible(true)}
                     >
                         <Ionicons
                             name="basketball-sharp"
