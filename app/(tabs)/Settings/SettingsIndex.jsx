@@ -24,7 +24,7 @@ import { saveExerciseSettings } from '../../store/thunks/saveExerciseSettings';
 const SettingsIndex = () => {
     const dispatch = useDispatch();
     const { exercises, intensityValue } = useSelector(
-        state => state.exercisesData,
+        (state) => state.exercisesData,
     );
 
     const [exerciseOpen, setExerciseOpen] = useState(false);
@@ -47,7 +47,7 @@ const SettingsIndex = () => {
             setRestValue('');
             return;
         }
-        const reduxExercise = exercises.find(e => e.id === exerciseId);
+        const reduxExercise = exercises.find((e) => e.id === exerciseId);
         if (!reduxExercise) return;
         const reduxData = reduxExercise.intensity[intensity];
         if (!reduxData) return;
@@ -56,9 +56,9 @@ const SettingsIndex = () => {
         setRestValue(`${reduxData.restDuration.min}`);
     };
 
-    const getRange = field => {
+    const getRange = (field) => {
         if (!exerciseValue || !intensityValue) return null;
-        const exercise = exercisesConstant.find(e => e.id === exerciseValue);
+        const exercise = exercisesConstant.find((e) => e.id === exerciseValue);
         if (!exercise) return null;
         return exercise.intensity[intensityValue]?.[field] ?? null;
     };
@@ -97,7 +97,7 @@ const SettingsIndex = () => {
         );
     };
 
-    const confirmIntensityChange = async nextValue => {
+    const confirmIntensityChange = async (nextValue) => {
         let title = '';
         let message = '';
 
@@ -148,7 +148,7 @@ const SettingsIndex = () => {
 
     const exerciseItems = [
         { label: 'Select an exercise...', value: null },
-        ...exercises.map(exercise => ({
+        ...exercises.map((exercise) => ({
             label: exercise.name,
             value: exercise.id,
         })),
@@ -210,7 +210,7 @@ const SettingsIndex = () => {
                     value={exerciseValue}
                     items={exerciseItems}
                     setOpen={setExerciseOpen}
-                    setValue={callback => {
+                    setValue={(callback) => {
                         const nextValue = callback(exerciseValue);
                         setExerciseValue(nextValue);
                         showExercisesValues(nextValue, intensityValue);
@@ -232,7 +232,7 @@ const SettingsIndex = () => {
                     value={localIntensity}
                     items={intensityItems}
                     setOpen={setIntensityOpen}
-                    setValue={callback => {
+                    setValue={(callback) => {
                         const nextValue = callback(intensityValue);
                         if (!nextValue || nextValue === intensityValue) return;
                         if (nextValue === 'beginner') {

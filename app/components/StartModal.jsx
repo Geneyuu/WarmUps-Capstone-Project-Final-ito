@@ -67,12 +67,13 @@ export default function StartModal({ isModalVisible, toggleModal }) {
 
                                 <DraggableFlatList
                                     data={exerciseOrder}
-                                    keyExtractor={item => item.key}
+                                    keyExtractor={(item) => item.key}
                                     onDragEnd={({ data }) =>
                                         setExerciseOrder(data)
                                     }
                                     renderItem={({ item, drag, isActive }) => (
                                         <TouchableOpacity
+                                            delayLongPress={0}
                                             onLongPress={drag}
                                             activeOpacity={0.8}
                                             className={`flex-row items-center justify-between rounded-lg px-4 py-3 mb-2 ${
