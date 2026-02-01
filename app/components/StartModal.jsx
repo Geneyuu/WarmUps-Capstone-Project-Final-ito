@@ -1,6 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import {
+    Alert,
+    Modal,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
+} from 'react-native';
 import DraggableFlatList from 'react-native-draggable-flatlist';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
@@ -15,56 +23,86 @@ const INITIAL_EXERCISES = [
 ];
 
 export default function StartModal({ isModalVisible, toggleModal }) {
+    const router = useRouter();
+
     const [selected, setSelected] = useState('recommended');
     const [exerciseOrder, setExerciseOrder] = useState(INITIAL_EXERCISES);
     const [preferred, setPreferred] = useState(null);
 
+    const handleStart = () => {
+        let finalExercises = [];
+
+        if (selected === 'recommended') {
+            finalExercises = INITIAL_EXERCISES;
+        }
+
+        if (selected === 'custom') {
+            finalExercises = exerciseOrder;
+        }
+
+        if (selected === 'preferred') {
+            if (!preferred) {
+                Alert.alert('Please select a preferred exercise');
+                return;
+            }
+
+            finalExercises = INITIAL_EXERCISES.filter(
+                (item) => item.key === preferred,
+            );
+        }
+
+        toggleModal();
+
+        router.push({
+            pathname: '/StartExerciseScreen/ExerciseScreen',
+            params: {
+                type: selected,
+                exercises: JSON.stringify(finalExercises),
+            },
+        });
+    };
+
     return (
         <Modal visible={isModalVisible} transparent animationType="fade">
             <GestureHandlerRootView style={styles.flex}>
-                {/* Overlay */}
                 <View className="flex-1 bg-black/40 justify-center items-center">
-                    {/* Modal */}
                     <View
                         className="bg-white rounded-2xl px-5 py-6"
                         style={styles.modal}
                     >
-                        {/* Close */}
                         <TouchableOpacity
                             onPress={toggleModal}
-                            activeOpacity={0.6}
                             className="absolute right-3 top-2"
                         >
                             <Ionicons name="close" size={24} color="#000" />
                         </TouchableOpacity>
 
-                        {/* Title */}
                         <Text className="text-center my-5" style={styles.title}>
                             CHOOSE YOUR EXERCISE TYPE
                         </Text>
 
-                        {/* RECOMMENDED */}
                         <OptionCard
-                            title="RECOMMENDED (WHOLE BODY EXERCISE)"
-                            desc="This is a balanced routine for full-body activation."
+                            title="RECOMMENDED (WHOLE BODY)"
+                            desc="Balanced routine for full-body activation."
                             active={selected === 'recommended'}
-                            onPress={() => setSelected('recommended')}
+                            onPress={() => {
+                                setSelected('recommended');
+                                setPreferred(null);
+                            }}
                         />
 
-                        {/* CUSTOM */}
                         <OptionCard
                             title="CUSTOM EXERCISE"
-                            desc="You can rearrange the order of exercises as you prefer."
+                            desc="Rearrange the order of exercises."
                             active={selected === 'custom'}
-                            onPress={() => setSelected('custom')}
+                            onPress={() => {
+                                setSelected('custom');
+                                setPreferred(null);
+                            }}
                         />
 
                         {selected === 'custom' && (
-                            <View className="mt-3 mb-2">
-                                <Text style={styles.reorderLabel}>
-                                    Reorder your exercises (drag to move):
-                                </Text>
-
+                            <View className="mt-3">
                                 <DraggableFlatList
                                     data={exerciseOrder}
                                     keyExtractor={(item) => item.key}
@@ -73,10 +111,9 @@ export default function StartModal({ isModalVisible, toggleModal }) {
                                     }
                                     renderItem={({ item, drag, isActive }) => (
                                         <TouchableOpacity
-                                            delayLongPress={0}
                                             onLongPress={drag}
-                                            activeOpacity={0.8}
-                                            className={`flex-row items-center justify-between rounded-lg px-4 py-3 mb-2 ${
+                                            delayLongPress={0}
+                                            className={`flex-row justify-between items-center p-3 mb-2 rounded-lg ${
                                                 isActive
                                                     ? 'bg-neutral-200'
                                                     : 'bg-white border border-neutral-300'
@@ -96,37 +133,35 @@ export default function StartModal({ isModalVisible, toggleModal }) {
                             </View>
                         )}
 
-                        {/* PREFERRED */}
                         <OptionCard
                             title="PREFERRED ONLY"
-                            desc="Select only the body part category you want to perform."
+                            desc="Select one body part only."
                             active={selected === 'preferred'}
                             onPress={() => setSelected('preferred')}
                         />
 
                         {selected === 'preferred' && (
-                            <View className="mt-5 mb-2 ml-4">
+                            <View className="mt-4 ml-3">
                                 <RadioChoice
-                                    label="UPPER BODY ACTIVATION ONLY"
+                                    label="UPPER BODY"
                                     active={preferred === 'upper'}
                                     onPress={() => setPreferred('upper')}
                                 />
                                 <RadioChoice
-                                    label="LOWER BODY ACTIVATION ONLY"
+                                    label="LOWER BODY"
                                     active={preferred === 'lower'}
                                     onPress={() => setPreferred('lower')}
                                 />
                                 <RadioChoice
-                                    label="DYNAMIC EXERCISES ONLY"
+                                    label="DYNAMIC"
                                     active={preferred === 'dynamic'}
                                     onPress={() => setPreferred('dynamic')}
                                 />
                             </View>
                         )}
 
-                        {/* START */}
                         <TouchableOpacity
-                            activeOpacity={0.6}
+                            onPress={handleStart}
                             className="bg-black rounded-full items-center justify-center self-center mt-6"
                             style={styles.startBtn}
                         >
@@ -142,15 +177,13 @@ export default function StartModal({ isModalVisible, toggleModal }) {
 function OptionCard({ title, desc, active, onPress }) {
     return (
         <TouchableOpacity
-            activeOpacity={0.65}
             onPress={onPress}
-            className={`flex-row rounded-xl p-4 mb-3 ${
+            className={`flex-row p-4 mb-3 rounded-xl ${
                 active
                     ? 'border-2 border-black bg-neutral-100'
                     : 'border border-neutral-300'
             }`}
         >
-            {/* Radio */}
             <View className="mr-3 mt-1">
                 <View
                     className={`w-5 h-5 rounded-full border-2 items-center justify-center ${
@@ -163,7 +196,6 @@ function OptionCard({ title, desc, active, onPress }) {
                 </View>
             </View>
 
-            {/* Text */}
             <View className="flex-1">
                 <Text style={styles.optionTitle}>{title}</Text>
                 <Text style={styles.optionDesc}>{desc}</Text>
@@ -175,12 +207,11 @@ function OptionCard({ title, desc, active, onPress }) {
 function RadioChoice({ label, active, onPress }) {
     return (
         <TouchableOpacity
-            activeOpacity={0.7}
             onPress={onPress}
             className="flex-row items-center mb-3"
         >
             <View
-                className={`w-5 h-5 rounded-full border-2 items-center justify-center mr-3 my-1.5 ${
+                className={`w-5 h-5 rounded-full border-2 mr-3 items-center justify-center ${
                     active ? 'border-black' : 'border-neutral-400'
                 }`}
             >
@@ -188,7 +219,6 @@ function RadioChoice({ label, active, onPress }) {
                     <View className="w-2.5 h-2.5 rounded-full bg-black" />
                 )}
             </View>
-
             <Text style={styles.radioLabel}>{label}</Text>
         </TouchableOpacity>
     );
@@ -196,46 +226,17 @@ function RadioChoice({ label, active, onPress }) {
 
 const styles = StyleSheet.create({
     flex: { flex: 1 },
-
-    modal: {
-        width: wp(88),
-    },
-
-    title: {
-        fontFamily: 'Norwester',
-        fontSize: hp(2.2),
-    },
-
-    optionTitle: {
-        fontFamily: 'Norwester',
-        fontSize: hp(1.7),
-        marginBottom: hp(0.4),
-    },
+    modal: { width: wp(88) },
+    title: { fontFamily: 'Norwester', fontSize: hp(2.2) },
+    optionTitle: { fontFamily: 'Norwester', fontSize: hp(1.7) },
     optionDesc: {
         fontFamily: 'Norwester',
         fontSize: hp(1.45),
         color: '#6b7280',
     },
-
-    reorderLabel: {
-        fontFamily: 'Norwester',
-        fontSize: hp(1.5),
-        marginBottom: hp(0.8),
-    },
-    dragItemText: {
-        fontFamily: 'Norwester',
-        fontSize: hp(1.55),
-    },
-    radioLabel: {
-        fontFamily: 'Norwester',
-        fontSize: hp(1.7),
-    },
-
-    startBtn: {
-        width: wp(40),
-        height: hp(4.5),
-        elevation: 6,
-    },
+    dragItemText: { fontFamily: 'Norwester', fontSize: hp(1.55) },
+    radioLabel: { fontFamily: 'Norwester', fontSize: hp(1.7) },
+    startBtn: { width: wp(40), height: hp(4.5) },
     startText: {
         fontFamily: 'Norwester',
         fontSize: hp(1.9),
