@@ -43,6 +43,7 @@ export default function StartModal({ isModalVisible, toggleModal }) {
                 selectedIntensity:
                     ex.intensity[intensityValue] || ex.intensity['beginner'],
             }));
+            console.log('this is finalExercises data', finalExercises);
         }
 
         if (selected === 'custom') {

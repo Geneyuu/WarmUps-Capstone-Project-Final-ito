@@ -64,3 +64,5 @@ const styles = StyleSheet.create({
     intensityContainer: { marginTop: 6 },
     intensityText: { fontSize: 14, color: '#333' },
 });
+
+//test
