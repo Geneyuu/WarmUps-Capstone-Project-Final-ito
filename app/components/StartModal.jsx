@@ -81,6 +81,7 @@ export default function StartModal({ isModalVisible, toggleModal }) {
             params: {
                 type: selected,
                 exercises: JSON.stringify(finalExercises),
+                intensityValue,
             },
         });
     };

@@ -18,7 +18,7 @@ import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
 
 const ExerciseScreen = () => {
     const router = useRouter();
-    const { exercises } = useLocalSearchParams();
+    const { type, exercises, intensityValue } = useLocalSearchParams();
     const parsedExercises = exercises ? JSON.parse(exercises) : [];
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isVideoLoaded, setIsVideoLoaded] = useState(false);
@@ -74,6 +74,21 @@ const ExerciseScreen = () => {
                 ) : (
                     <Text style={styles.noVideoText}>No video available</Text>
                 )}
+
+                <View style={styles.overlayCategoryIntensity}>
+                    <Text style={styles.categoryText}>
+                        Category:{' '}
+                        <Text style={styles.categoryValueText}>
+                            {type.toUpperCase()}
+                        </Text>
+                    </Text>
+                    <Text style={styles.categoryText}>
+                        WarmUp Intensity:{' '}
+                        <Text style={styles.categoryValueText}>
+                            {intensityValue.toUpperCase()}
+                        </Text>
+                    </Text>
+                </View>
 
                 {/* Bottom Overlay */}
                 <View style={styles.bottomOverlay}>
@@ -222,5 +237,23 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         textAlign: 'center',
         marginTop: hp(3),
+    },
+
+    overlayCategoryIntensity: {
+        position: 'absolute',
+        bottom: hp(8),
+        left: wp(7.5),
+    },
+    categoryText: {
+        color: 'white',
+        fontFamily: 'Norwester',
+        fontSize: wp(3.7),
+        marginBottom: 2,
+        textShadowColor: 'rgba(0,0,0,0.8)',
+        textShadowOffset: { width: 2, height: 2 },
+        textShadowRadius: 3,
+    },
+    categoryValueText: {
+        color: 'orange',
     },
 });
