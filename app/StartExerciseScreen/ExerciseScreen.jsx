@@ -1,68 +1,226 @@
-import { useLocalSearchParams } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Video } from 'expo-av';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useRef, useState } from 'react';
+import {
+    Platform,
+    StatusBar,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+import {
+    heightPercentageToDP as hp,
+    widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
 
-export default function ExerciseScreen() {
-    const { type, exercises } = useLocalSearchParams();
+const ExerciseScreen = () => {
+    const router = useRouter();
+    const { exercises } = useLocalSearchParams();
     const parsedExercises = exercises ? JSON.parse(exercises) : [];
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+
+    const videoRef = useRef(null);
+    const currentExercise = parsedExercises[currentIndex];
+    const intensity = currentExercise?.selectedIntensity;
+
+    const videoSource = currentExercise
+        ? EXERCISE_ASSETS[currentExercise.id]?.video
+        : null;
+
+    if (!currentExercise) {
+        return (
+            <View style={styles.centered}>
+                <Text style={styles.noExerciseText}>No exercise found</Text>
+            </View>
+        );
+    }
 
     return (
-        <ScrollView style={styles.container}>
-            <Text style={styles.modeText}>Mode: {type.toUpperCase()}</Text>
+        <View style={styles.container}>
+            {/* Header */}
+            <View style={styles.headerRow}>
+                <TouchableOpacity
+                    style={styles.backButton}
+                    onPress={() => router.back()}
+                >
+                    <Ionicons
+                        name="chevron-back-outline"
+                        size={28}
+                        color="white"
+                    />
+                </TouchableOpacity>
+                <Text style={styles.progress}>
+                    Exercises: {currentIndex + 1} of {parsedExercises.length}
+                </Text>
+            </View>
 
-            {parsedExercises.map((item) => {
-                const intensity = item.selectedIntensity;
-                return (
-                    <View key={item.id} style={styles.exerciseCard}>
-                        <Text style={styles.exerciseName}>{item.name}</Text>
-                        <Text style={styles.exerciseDesc}>
-                            {item.description}
+            {/* Video Container */}
+            <View style={styles.videoContainer}>
+                {videoSource ? (
+                    <Video
+                        ref={videoRef}
+                        source={videoSource}
+                        useNativeControls
+                        resizeMode="cover"
+                        isLooping
+                        shouldPlay
+                        onLoad={() => setIsVideoLoaded(true)}
+                        style={styles.video}
+                    />
+                ) : (
+                    <Text style={styles.noVideoText}>No video available</Text>
+                )}
+
+                {/* Bottom Overlay */}
+                <View style={styles.bottomOverlay}>
+                    <View style={styles.overlayRow}>
+                        <Text style={styles.overlayLabel}>
+                            Duration:{' '}
+                            <Text style={styles.overlayValue}>
+                                {intensity?.duration?.min || 0} secs
+                            </Text>
                         </Text>
 
-                        {intensity && (
-                            <View style={styles.intensityContainer}>
-                                {intensity.duration && (
-                                    <Text style={styles.intensityText}>
-                                        Duration: {intensity.duration.min} -{' '}
-                                        {intensity.duration.max} sec
-                                    </Text>
-                                )}
+                        <Text style={styles.overlayLabel}>
+                            Repetitions:{' '}
+                            <Text style={styles.overlayValueBold}>0</Text>
+                        </Text>
 
-                                {intensity.repetitions && (
-                                    <Text style={styles.intensityText}>
-                                        Repetitions: {intensity.repetitions.min}{' '}
-                                        - {intensity.repetitions.max}{' '}
-                                        {intensity.recommendedRepetition}
-                                    </Text>
-                                )}
-
-                                {intensity.restDuration && (
-                                    <Text style={styles.intensityText}>
-                                        Rest: {intensity.restDuration.min} -{' '}
-                                        {intensity.restDuration.max} sec
-                                    </Text>
-                                )}
-                            </View>
-                        )}
+                        <Text style={styles.overlayLabel}>
+                            Rest:{' '}
+                            <Text style={styles.overlayValueBold}>0 secs</Text>
+                        </Text>
                     </View>
-                );
-            })}
-        </ScrollView>
+                </View>
+            </View>
+
+            {/* Exercise Name */}
+            <Text style={styles.exerciseName}>{currentExercise.name}</Text>
+        </View>
     );
-}
+};
+
+export default ExerciseScreen;
 
 const styles = StyleSheet.create({
-    container: { padding: 20 },
-    modeText: { fontSize: 18, marginBottom: 10, fontWeight: 'bold' },
-    exerciseCard: {
-        marginBottom: 16,
-        borderBottomWidth: 1,
-        borderBottomColor: '#ddd',
-        paddingBottom: 10,
+    container: {
+        flex: 1,
+        backgroundColor: 'white',
+        alignItems: 'center',
     },
-    exerciseName: { fontSize: 16, fontWeight: '600' },
-    exerciseDesc: { fontSize: 14, color: '#555', marginBottom: 6 },
-    intensityContainer: { marginTop: 6 },
-    intensityText: { fontSize: 14, color: '#333' },
-});
 
-//test
+    centered: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: wp(5),
+    },
+
+    noExerciseText: {
+        fontSize: wp(5),
+        fontWeight: 'bold',
+    },
+
+    headerRow: {
+        position: 'absolute',
+        top:
+            Platform.OS === 'android'
+                ? StatusBar.currentHeight + hp(2)
+                : hp(5.5),
+        left: wp(4),
+        right: wp(4),
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        zIndex: 10,
+    },
+
+    backButton: {
+        backgroundColor: 'rgba(0,0,0,0.5)',
+        padding: wp(2),
+        borderRadius: wp(6),
+    },
+
+    progress: {
+        fontFamily: 'Norwester',
+        fontSize: wp(3),
+        color: 'white',
+        textShadowColor: 'rgba(0,0,0,0.8)',
+        textShadowOffset: { width: 1, height: 1 },
+        textShadowRadius: 3,
+        backgroundColor: 'rgba(0,0,0,0.5)',
+        paddingHorizontal: wp(2),
+        paddingVertical: hp(0.5),
+        borderRadius: wp(2),
+    },
+
+    videoContainer: {
+        width: wp(100),
+        height: hp(52),
+        borderBottomLeftRadius: wp(3),
+        borderBottomRightRadius: wp(3),
+        overflow: 'hidden',
+        position: 'relative',
+        backgroundColor: '#000',
+    },
+
+    video: {
+        width: '100%',
+        height: '100%',
+    },
+
+    noVideoText: {
+        color: 'gray',
+        fontSize: wp(4),
+        marginTop: hp(2),
+        textAlign: 'center',
+    },
+
+    bottomOverlay: {
+        position: 'absolute',
+        bottom: hp(2),
+        left: wp(5),
+        right: wp(5),
+        backgroundColor: 'rgba(0,0,0,0.5)',
+        paddingVertical: hp(1),
+        paddingHorizontal: wp(3),
+        borderRadius: wp(3),
+    },
+
+    overlayRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+    overlayLabel: {
+        color: 'white',
+        fontFamily: 'Norwester',
+        fontSize: wp(3.7),
+        textShadowColor: 'rgba(0, 0, 0, 0.7)',
+        textShadowOffset: { width: 1, height: 1 },
+        textShadowRadius: 2,
+    },
+
+    overlayValue: {
+        color: '#FFB84D',
+        fontFamily: 'Norwester',
+        fontSize: wp(3.7),
+    },
+
+    overlayValueBold: {
+        color: '#FFB84D',
+        fontFamily: 'Norwester',
+        fontSize: wp(3.7),
+    },
+
+    exerciseName: {
+        fontSize: wp(6),
+        fontWeight: 'bold',
+        textAlign: 'center',
+        marginTop: hp(3),
+    },
+});
