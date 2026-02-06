@@ -107,7 +107,9 @@ const ExerciseScreen = () => {
 
                         <Text style={styles.overlayLabel}>
                             Rest:{' '}
-                            <Text style={styles.overlayValueBold}>0 secs</Text>
+                            <Text style={styles.overlayValueBold}>
+                                {intensity?.restDuration?.min || 0} secs
+                            </Text>
                         </Text>
                     </View>
                 </View>
@@ -125,7 +127,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: 'white',
-        alignItems: 'center',
+        alignItems: 'flex-start',
     },
 
     centered: {
@@ -233,15 +235,19 @@ const styles = StyleSheet.create({
     },
 
     exerciseName: {
-        fontSize: wp(6),
-        fontWeight: 'bold',
-        textAlign: 'center',
+        fontSize: wp(7),
+        textAlign: 'left',
         marginTop: hp(3),
+        marginLeft: wp(5),
+        fontFamily: 'Norwester',
+        textShadowColor: 'rgba(0,0,0,0.3)',
+        textShadowOffset: { width: 2, height: 2.5 },
+        textShadowRadius: 1,
     },
 
     overlayCategoryIntensity: {
         position: 'absolute',
-        bottom: hp(8),
+        bottom: hp(7),
         left: wp(7.5),
     },
     categoryText: {
