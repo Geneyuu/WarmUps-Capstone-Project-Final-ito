@@ -102,7 +102,9 @@ const ExerciseScreen = () => {
 
                         <Text style={styles.overlayLabel}>
                             Repetitions:{' '}
-                            <Text style={styles.overlayValueBold}>0</Text>
+                            <Text style={styles.overlayValueBold}>
+                                {intensity?.repetitions?.min || 0} secs
+                            </Text>
                         </Text>
 
                         <Text style={styles.overlayLabel}>
