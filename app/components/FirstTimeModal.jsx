@@ -85,7 +85,7 @@ const FirstTimeModal = () => {
                             items={difficultyItems}
                             setOpen={setOpen}
                             setValue={setDifficulty}
-                            onChangeValue={value => {
+                            onChangeValue={(value) => {
                                 if (
                                     value === 'intermediate' ||
                                     value === 'advanced'

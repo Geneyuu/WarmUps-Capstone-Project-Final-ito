@@ -28,7 +28,7 @@ const ExerciseDynamicCategory = ({
     const router = useRouter();
 
     const filteredExercises = category
-        ? exercises.filter(ex => ex.category.includes(category))
+        ? exercises.filter((ex) => ex.category.includes(category))
         : exercises;
 
     const renderExerciseItem = ({ item }) => {
@@ -108,7 +108,7 @@ const ExerciseDynamicCategory = ({
                 <FlatList
                     data={filteredExercises}
                     renderItem={renderExerciseItem}
-                    keyExtractor={item => item.id}
+                    keyExtractor={(item) => item.id}
                     showsVerticalScrollIndicator={false}
                     ListEmptyComponent={
                         <Text className="text-center mt-5 text-[#555]">

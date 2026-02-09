@@ -201,7 +201,7 @@ const SettingsIndex = () => {
             </View>
 
             {/* EXERCISE DROPDOWN */}
-            <View className="mb-4 z-50">
+            <View className="mb-4">
                 <Text className="font-norwester mb-2" style={styles.label}>
                     Select an Exercise
                 </Text>
@@ -210,6 +210,7 @@ const SettingsIndex = () => {
                     value={exerciseValue}
                     items={exerciseItems}
                     setOpen={setExerciseOpen}
+                    listMode="SCROLLVIEW"
                     setValue={(callback) => {
                         const nextValue = callback(exerciseValue);
                         setExerciseValue(nextValue);
@@ -218,7 +219,8 @@ const SettingsIndex = () => {
                     style={styles.dropdown}
                     textStyle={styles.dropdownText}
                     dropDownContainerStyle={styles.dropdownList}
-                    listMode="SCROLLVIEW"
+                    zIndex={5000}
+                    zIndexInverse={1000}
                 />
             </View>
 
@@ -232,6 +234,7 @@ const SettingsIndex = () => {
                     value={localIntensity}
                     items={intensityItems}
                     setOpen={setIntensityOpen}
+                    listMode="SCROLLVIEW"
                     setValue={(callback) => {
                         const nextValue = callback(intensityValue);
                         if (!nextValue || nextValue === intensityValue) return;
@@ -246,11 +249,13 @@ const SettingsIndex = () => {
                     style={styles.dropdown}
                     textStyle={styles.dropdownText}
                     dropDownContainerStyle={styles.dropdownList}
-                    listMode="SCROLLVIEW"
                 />
             </View>
 
-            <ScrollView showsVerticalScrollIndicator={false}>
+            <ScrollView
+                scrollEnabled={true}
+                showsVerticalScrollIndicator={true}
+            >
                 {/* DURATION & REPS */}
                 <View className="flex-row justify-between gap-4 mb-4">
                     <View className="flex-1">
