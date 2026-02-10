@@ -252,14 +252,18 @@ const styles = StyleSheet.create({
     mainContent: {
         textAlign: 'left',
         padding: 15,
-        marginTop: 10,
+        marginTop: 5,
     },
     description: {
         fontFamily: 'Karla-Regular',
-        fontSize: wp(3),
-        textAlign: 'justify',
-        marginTop: 3,
-        letterSpacing: -0.5,
+        fontSize: wp(3.5),
+        textAlign: 'left',
+        marginTop: 8,
+        lineHeight: hp(1.6),
+        textShadowColor: 'rgba(0,0,0,0.2)',
+        textShadowOffset: { width: 1, height: 1 },
+        textShadowRadius: 1,
+        letterSpacing: -0.3,
     },
     overlayCategoryIntensity: {
         position: 'absolute',
