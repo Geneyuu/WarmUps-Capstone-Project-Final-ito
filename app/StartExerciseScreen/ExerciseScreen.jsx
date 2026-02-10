@@ -118,7 +118,12 @@ const ExerciseScreen = () => {
             </View>
 
             {/* Exercise Name */}
-            <Text style={styles.exerciseName}>{currentExercise.name}</Text>
+            <View style={styles.mainContent}>
+                <Text style={styles.exerciseName}>{currentExercise.name}</Text>
+                <Text style={styles.description}>
+                    {currentExercise.description}
+                </Text>
+            </View>
         </View>
     );
 };
@@ -238,15 +243,24 @@ const styles = StyleSheet.create({
 
     exerciseName: {
         fontSize: wp(7),
-        textAlign: 'left',
-        marginTop: hp(3),
-        marginLeft: wp(5),
+
         fontFamily: 'Norwester',
         textShadowColor: 'rgba(0,0,0,0.3)',
         textShadowOffset: { width: 2, height: 2.5 },
         textShadowRadius: 1,
     },
-
+    mainContent: {
+        textAlign: 'left',
+        padding: 15,
+        marginTop: 10,
+    },
+    description: {
+        fontFamily: 'Karla-Regular',
+        fontSize: wp(3),
+        textAlign: 'justify',
+        marginTop: 3,
+        letterSpacing: -0.5,
+    },
     overlayCategoryIntensity: {
         position: 'absolute',
         bottom: hp(7),

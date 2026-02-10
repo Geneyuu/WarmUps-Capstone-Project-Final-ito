@@ -11,6 +11,7 @@ module.exports = {
                 norwester: ['Norwester'],
                 oswald: ['Oswald-Bold'],
                 'karla-regular': ['Karla-Regular'],
+                'karla-semibold': ['Karla-SemiBold'],
             },
         },
     },
