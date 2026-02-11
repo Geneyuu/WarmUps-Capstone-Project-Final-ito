@@ -35,7 +35,7 @@ export default function TabsLayout() {
     const [isModalVisible, setIsModalVisible] = useState(false);
 
     const toggleModal = () => {
-        setIsModalVisible(prev => !prev);
+        setIsModalVisible((prev) => !prev);
     };
 
     return (
@@ -62,13 +62,13 @@ export default function TabsLayout() {
                     },
 
                     tabBarStyle: {
-                        height: 75,
+                        height: 85,
                         paddingBottom: 0,
                         paddingTop: 5,
                         backgroundColor: '#f2f2f2',
                     },
 
-                    tabBarButton: props => (
+                    tabBarButton: (props) => (
                         <TouchableOpacity {...props} activeOpacity={0.5} />
                     ),
 
@@ -82,7 +82,7 @@ export default function TabsLayout() {
                     name="Home"
                     options={{
                         title: 'Home',
-                        tabBarIcon: props =>
+                        tabBarIcon: (props) =>
                             renderTabIcon(props, 'home', 'home-outline'),
                     }}
                 />
@@ -93,7 +93,7 @@ export default function TabsLayout() {
                     options={{
                         title: 'Search',
                         tabBarItemStyle: { marginRight: 30 },
-                        tabBarIcon: props =>
+                        tabBarIcon: (props) =>
                             renderTabIcon(props, 'search', 'search-outline'),
                     }}
                 />
@@ -104,7 +104,7 @@ export default function TabsLayout() {
                     options={{
                         title: 'About-Us',
                         tabBarItemStyle: { marginLeft: 30 },
-                        tabBarIcon: props =>
+                        tabBarIcon: (props) =>
                             renderTabIcon(props, 'person', 'person-outline'),
                     }}
                 />
@@ -114,7 +114,7 @@ export default function TabsLayout() {
                     name="Settings"
                     options={{
                         title: 'Settings',
-                        tabBarIcon: props =>
+                        tabBarIcon: (props) =>
                             renderTabIcon(
                                 props,
                                 'settings',

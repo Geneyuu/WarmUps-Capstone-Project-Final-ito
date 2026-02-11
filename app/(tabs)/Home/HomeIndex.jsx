@@ -6,6 +6,7 @@ import {
 } from 'react-native-responsive-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useSelector } from 'react-redux';
 import useProfile from '../../../hooks/useProfile';
 import Categories from '../../components/Categories';
 import FeaturedExercises from '../../components/FeaturedExercises';
@@ -15,7 +16,7 @@ import ProfileModal from '../../components/ProfileModal';
 const HomeIndex = () => {
     const { userName } = useProfile();
     const [showProfileModal, setShowProfileModal] = useState(false);
-
+    const profileImage = useSelector((state) => state.profileData.profileImage);
     return (
         <SafeAreaView className="flex-1">
             <FirstTimeModal />
@@ -63,7 +64,11 @@ const HomeIndex = () => {
                         onPress={() => setShowProfileModal(true)}
                     >
                         <Image
-                            source={require('../../../assets/images/logo/applogo_modified.png')}
+                            source={
+                                profileImage
+                                    ? { uri: profileImage }
+                                    : require('../../../assets/images/logo/applogo_modified.png')
+                            }
                             style={styles.profileImage}
                         />
                     </TouchableOpacity>

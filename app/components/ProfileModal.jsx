@@ -1,3 +1,5 @@
+import { Ionicons } from '@expo/vector-icons';
+import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useState } from 'react';
 import {
     Image,
@@ -14,25 +16,53 @@ import {
 } from 'react-native-responsive-screen';
 import { useDispatch, useSelector } from 'react-redux';
 import { saveProfile } from '../store/thunks/saveProfile';
+import { saveProfileImage } from '../store/thunks/saveProfileImage';
 
 const ProfileModal = ({ visible, onClose }) => {
     const dispatch = useDispatch();
 
-    const userName = useSelector(state => state.profileData.userName);
+    const userName = useSelector((state) => state.profileData.userName);
     const [tempName, setTempName] = useState(userName);
+    const profileImage = useSelector((state) => state.profileData.profileImage);
 
-    // 🔴 validation
-    const isTooLong = tempName.length > 10;
+    const [tempImage, setTempImage] = useState(profileImage);
+
+    const isTooLong = tempName.length > 15;
+
+    const pickImage = async () => {
+        const permission =
+            await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+        if (!permission.granted) return;
+
+        const result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 0.5,
+        });
+
+        if (!result.canceled) {
+            setTempImage(result.assets[0].uri);
+        }
+    };
 
     useEffect(() => {
         if (visible) {
             setTempName(userName);
+            setTempImage(profileImage);
         }
-    }, [visible, userName]);
+    }, [visible, userName, profileImage]);
 
     const handleSave = () => {
         if (isTooLong) return;
+
         dispatch(saveProfile(tempName));
+
+        if (tempImage) {
+            dispatch(saveProfileImage(tempImage));
+        }
+
         onClose();
     };
 
@@ -60,12 +90,19 @@ const ProfileModal = ({ visible, onClose }) => {
 
                     {/* PROFILE IMAGE */}
                     <View className="relative mb-3">
-                        <Image
-                            source={require('../../assets/images/logo/applogo_modified.png')}
-                            style={styles.profileImage}
-                        />
+                        <TouchableOpacity onPress={pickImage}>
+                            <Image
+                                source={
+                                    tempImage
+                                        ? { uri: tempImage }
+                                        : require('../../assets/images/logo/applogo_modified.png')
+                                }
+                                style={styles.profileImage}
+                            />
+                        </TouchableOpacity>
+
                         <View className="absolute bottom-1 right-1 bg-white rounded-full p-1 shadow">
-                            <Text style={styles.norwesterTextSmall}>📷</Text>
+                            <Ionicons name="camera" size={16} color="#374151" />
                         </View>
                     </View>
 
@@ -86,7 +123,7 @@ const ProfileModal = ({ visible, onClose }) => {
                     {/* ERROR TEXT */}
                     {isTooLong && (
                         <Text style={styles.errorText}>
-                            Maximum of 10 characters only
+                            Maximum of 15 characters only
                         </Text>
                     )}
 

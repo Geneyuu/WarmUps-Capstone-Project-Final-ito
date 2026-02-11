@@ -15,6 +15,7 @@ const useSounds = () => {
                     {
                         isLooping: true,
                         volume: 1.0,
+                        rate: 0.95,
                     },
                 );
 

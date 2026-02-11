@@ -15,7 +15,10 @@ export default function RootLayout() {
                     name="StartExerciseScreen"
                     options={{ headerShown: false }}
                 />
-
+                <Stack.Screen
+                    name="DynamicRoute"
+                    options={{ headerShown: false }}
+                />
                 <Stack.Screen
                     name="Onboarding"
                     options={{ headerShown: false }}

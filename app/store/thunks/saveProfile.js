@@ -3,7 +3,7 @@ import { setName } from '../slices/profileSlice';
 
 const STORAGE_KEY = 'PROFILE_DATA';
 
-export const saveProfile = name => async (dispatch, getState) => {
+export const saveProfile = (name) => async (dispatch, getState) => {
     try {
         dispatch(setName(name));
 

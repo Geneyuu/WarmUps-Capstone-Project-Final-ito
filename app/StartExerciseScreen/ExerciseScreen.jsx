@@ -62,6 +62,52 @@ const ExerciseScreen = () => {
         }
     };
 
+    const handleResetWorkout = () => {
+        setIsPlaying(false);
+        Alert.alert(
+            'Restart Workout',
+            'Are you sure you want to restart from the beginning?',
+            [
+                {
+                    text: 'Cancel',
+                    style: 'cancel',
+                },
+                {
+                    text: 'Confirm',
+                    style: 'destructive',
+                    onPress: async () => {
+                        // 🛑 Stop sound safely
+                        if (tickSound) {
+                            try {
+                                const status = await tickSound.getStatusAsync();
+                                if (status.isLoaded && status.isPlaying) {
+                                    await tickSound.pauseAsync();
+                                }
+                            } catch {}
+                        }
+
+                        // ⏹ Stop video
+                        if (videoRef.current) {
+                            await videoRef.current.stopAsync();
+                        }
+
+                        // 🔄 Reset everything
+                        setIsPlaying(false);
+                        setIsResting(false);
+                        setCurrentIndex(0);
+
+                        const firstExercise =
+                            parsedExercises[0]?.selectedIntensity;
+
+                        const firstDuration = firstExercise?.duration?.min || 0;
+
+                        setRemainingTime(firstDuration);
+                    },
+                },
+            ],
+        );
+    };
+
     useEffect(() => {
         let interval = null;
 
@@ -119,25 +165,67 @@ const ExerciseScreen = () => {
     }, [isPlaying, isResting, soundsLoaded]);
 
     const handleRestComplete = () => {
-        setIsResting(false);
-        setIsPlaying(true);
-
-        if (currentIndex + 1 < parsedExercises.length) {
-            const nextIndex = currentIndex + 1;
-            setCurrentIndex(nextIndex);
-
-            const nextIntensity = parsedExercises[nextIndex]?.selectedIntensity;
-
-            const nextDuration = nextIntensity?.duration?.min || 0;
-
-            setRemainingTime(nextDuration);
-        } else {
-            console.log('Workout Finished');
-            router.replace('/Home/HomeIndex');
-            setTimeout(() => {
-                Alert.alert('Warm-Up Exercises Completed!', 'Great Job!');
-            }, 300);
+        if (tickSound) {
+            tickSound.pauseAsync().catch(() => {});
         }
+
+        setTimeout(() => {
+            setIsResting(false);
+            setIsPlaying(true);
+
+            if (currentIndex + 1 < parsedExercises.length) {
+                const nextIndex = currentIndex + 1;
+                setCurrentIndex(nextIndex);
+
+                const nextIntensity =
+                    parsedExercises[nextIndex]?.selectedIntensity;
+
+                const nextDuration = nextIntensity?.duration?.min || 0;
+
+                setRemainingTime(nextDuration);
+            } else {
+                router.replace('/Home/HomeIndex');
+                setTimeout(() => {
+                    Alert.alert('Warm-Up Exercises Completed!', 'Great Job!');
+                }, 300);
+            }
+        }, 2000);
+    };
+
+    const handleBackPress = () => {
+        setIsPlaying(false);
+        Alert.alert(
+            'Leave Workout?',
+            'Your current progress will be lost. Are you sure you want to go back?',
+            [
+                {
+                    text: 'Stay',
+                    style: 'cancel',
+                },
+                {
+                    text: 'Leave',
+                    style: 'destructive',
+                    onPress: async () => {
+                        // Stop ticking safely
+                        if (tickSound) {
+                            try {
+                                const status = await tickSound.getStatusAsync();
+                                if (status.isLoaded && status.isPlaying) {
+                                    await tickSound.pauseAsync();
+                                }
+                            } catch {}
+                        }
+
+                        // Stop video
+                        if (videoRef.current) {
+                            await videoRef.current.stopAsync();
+                        }
+
+                        router.back();
+                    },
+                },
+            ],
+        );
     };
 
     if (!currentExercise) {
@@ -165,7 +253,7 @@ const ExerciseScreen = () => {
             <View style={styles.headerRow}>
                 <TouchableOpacity
                     style={styles.backButton}
-                    onPress={() => router.back()}
+                    onPress={handleBackPress}
                 >
                     <Ionicons
                         name="chevron-back-outline"
@@ -282,17 +370,20 @@ const ExerciseScreen = () => {
                             color="white"
                         />
                         <Text
-                            className="font-norwester text-white text-2xl"
+                            className="font-norwester text-white text-lg"
                             style={styles.playButtonText}
                         >
                             {isPlaying ? 'PAUSE' : 'PLAY'}
                         </Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.resetControlButton}>
+                    <TouchableOpacity
+                        style={styles.resetControlButton}
+                        onPress={handleResetWorkout}
+                    >
                         <Ionicons name="refresh" size={wp(5)} color="white" />
                         <Text
                             style={styles.resetButton}
-                            className="font-norwester text-white text-2xl"
+                            className="font-norwester text-white text-lg"
                         >
                             Reset
                         </Text>

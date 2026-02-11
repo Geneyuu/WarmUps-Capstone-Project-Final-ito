@@ -8,6 +8,10 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
+import {
+    heightPercentageToDP as hp,
+    widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 
 const categoryData = [
     {
@@ -110,13 +114,14 @@ export default Categories;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        paddingHorizontal: 16,
+        paddingHorizontal: wp(4),
     },
 
     sectionTitle: {
-        fontSize: 18,
+        fontSize: wp(4.5),
         fontWeight: '700',
-        marginBottom: 12,
+        marginBottom: hp(1.5),
+        fontFamily: 'Norwester',
     },
 
     grid: {
@@ -126,30 +131,27 @@ const styles = StyleSheet.create({
 
     cardWrapper: {
         width: '50%',
-        padding: 6,
+        padding: wp(1.5),
     },
 
     card: {
-        height: 150,
-        borderRadius: 16,
+        height: hp(16),
+        borderRadius: wp(4),
         overflow: 'hidden',
         justifyContent: 'flex-end',
     },
 
     image: {
-        borderRadius: 16,
-        width: '100%',
-        height: '100%',
-        justifyContent: 'flex-start',
+        borderRadius: wp(4),
     },
 
     textBox: {
-        padding: 10,
+        padding: wp(3),
     },
 
     title: {
         color: '#fff',
-        fontSize: 14,
+        fontSize: wp(3.8),
         fontFamily: 'Norwester',
         textShadowColor: 'rgba(0,0,0,0.8)',
         textShadowOffset: { width: 1, height: 1 },
@@ -158,22 +160,22 @@ const styles = StyleSheet.create({
 
     sub: {
         color: '#fff',
-        fontSize: 12,
-        marginTop: 2,
+        fontSize: wp(3),
+        marginTop: hp(0.5),
     },
 
     badge: {
         position: 'absolute',
-        top: 8,
-        right: 8,
+        top: hp(1),
+        right: wp(2),
         backgroundColor: '#FFD700',
-        paddingHorizontal: 8,
-        paddingVertical: 4,
-        borderRadius: 10,
+        paddingHorizontal: wp(2),
+        paddingVertical: hp(0.5),
+        borderRadius: wp(3),
     },
 
     badgeText: {
-        fontSize: 10,
+        fontSize: wp(2.5),
         fontWeight: '700',
         color: '#000',
     },
