@@ -1,11 +1,11 @@
 {
     "expo": {
         "jsEngine": "hermes",
-        "name": "WarmUps-Capstone-Project-Final",
+        "name": "WarmUps",
         "slug": "WarmUps-Capstone-Project-Final",
         "version": "1.0.0",
         "orientation": "portrait",
-        "icon": "./assets/images/icon.png",
+        "icon": "./assets/images/logo/applogo_modified.png",
         "scheme": "warmupscapstoneprojectfinal",
         "userInterfaceStyle": "automatic",
         "newArchEnabled": true,
@@ -15,8 +15,8 @@
         "android": {
             "adaptiveIcon": {
                 "backgroundColor": "#E6F4FE",
-                "foregroundImage": "./assets/images/android-icon-foreground.png",
-                "backgroundImage": "./assets/images/android-icon-background.png",
+                "foregroundImage": "./assets/images/logo/applogo_modified.png",
+                "backgroundImage": "./assets/images/logo/applogo_modified.png",
                 "monochromeImage": "./assets/images/android-icon-monochrome.png"
             },
             "edgeToEdgeEnabled": true,
@@ -33,10 +33,10 @@
             [
                 "expo-splash-screen",
                 {
-                    "image": "./assets/images/splash-icon.png",
+                    "image": "./assets/images/logo/WhiteBackground.png",
                     "imageWidth": 200,
                     "resizeMode": "contain",
-                    "backgroundColor": "#ffffff",
+                    "backgroundColor": "#f2f2f2",
                     "dark": {
                         "backgroundColor": "#000000"
                     }

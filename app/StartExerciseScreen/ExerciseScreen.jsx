@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Video } from 'expo-av';
+
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -16,14 +17,16 @@ import {
     heightPercentageToDP as hp,
     widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import useSounds from '../../hooks/useSounds';
 import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
 import RestScreen from './RestScreen';
 
 const ExerciseScreen = () => {
     const router = useRouter();
+    const { tickSound, soundsLoaded } = useSounds();
     const { type, exercises, intensityValue } = useLocalSearchParams();
     const parsedExercises = exercises ? JSON.parse(exercises) : [];
-    const [currentIndex, setCurrentIndex] = useState(4);
+    const [currentIndex, setCurrentIndex] = useState(0);
     const [isVideoLoaded, setIsVideoLoaded] = useState(false);
     const [isResting, setIsResting] = useState(false);
 
@@ -67,12 +70,53 @@ const ExerciseScreen = () => {
                 setRemainingTime((prev) => prev - 1);
             }, 1000);
         } else if (remainingTime === 0) {
-            setIsPlaying(false);
-            setIsResting(true);
+            if (tickSound) {
+                tickSound.pauseAsync().catch(() => {});
+            }
+
+            setTimeout(() => {
+                setIsResting(true);
+                setIsPlaying(false);
+            }, 2000);
         }
 
         return () => clearInterval(interval);
     }, [isPlaying, remainingTime]);
+
+    useEffect(() => {
+        if (!soundsLoaded || !tickSound) return;
+
+        let isMounted = true;
+
+        const manageSound = async () => {
+            try {
+                const status = await tickSound.getStatusAsync();
+                if (!isMounted) return;
+
+                // Tick should play ONLY during exercise (not resting)
+                const shouldPlay = isPlaying || isResting;
+
+                if (shouldPlay) {
+                    if (!status.isPlaying) {
+                        await tickSound.setIsLoopingAsync(true);
+                        await tickSound.playAsync();
+                    }
+                } else {
+                    if (status.isPlaying) {
+                        await tickSound.pauseAsync();
+                    }
+                }
+            } catch (e) {
+                console.log('Tick error:', e);
+            }
+        };
+
+        manageSound();
+
+        return () => {
+            isMounted = false;
+        };
+    }, [isPlaying, isResting, soundsLoaded]);
 
     const handleRestComplete = () => {
         setIsResting(false);

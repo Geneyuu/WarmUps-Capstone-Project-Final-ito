@@ -16,9 +16,14 @@ const RestScreen = ({
     const [restTime, setRestTime] = useState(restDuration);
 
     useEffect(() => {
-        if (restTime <= 0) {
-            onRestComplete();
-            return;
+        if (restTime < 0) return;
+
+        if (restTime === 0) {
+            const timeout = setTimeout(() => {
+                onRestComplete();
+            }, 1000);
+
+            return () => clearTimeout(timeout);
         }
 
         const interval = setInterval(() => {
