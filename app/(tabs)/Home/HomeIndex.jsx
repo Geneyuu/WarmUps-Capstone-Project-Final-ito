@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         width: 45,
         height: 40,
-        top: -hp(1.1),
+        top: -hp(1.5),
         left: wp(7),
         resizeMode: 'contain',
     },

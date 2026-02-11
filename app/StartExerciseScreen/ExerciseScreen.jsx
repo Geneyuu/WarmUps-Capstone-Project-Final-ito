@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Video } from 'expo-av';
 
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import * as Speech from 'expo-speech';
 import { useEffect, useRef, useState } from 'react';
 import {
     Alert,
@@ -29,6 +30,7 @@ const ExerciseScreen = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isVideoLoaded, setIsVideoLoaded] = useState(false);
     const [isResting, setIsResting] = useState(false);
+    const [isSpeaking, setIsSpeaking] = useState(false);
 
     const videoRef = useRef(null);
     const currentExercise = parsedExercises[currentIndex];
@@ -48,8 +50,20 @@ const ExerciseScreen = () => {
         ? EXERCISE_ASSETS[parsedExercises[currentIndex + 1].id]?.video
         : null;
 
-    const nextExerciseName =
-        parsedExercises[currentIndex + 1]?.name || 'NO EXERCISES LEFT';
+    const nextExerciseName = parsedExercises[currentIndex + 1]?.name || null;
+
+    const progressPercentage =
+        duration > 0 ? ((duration - remainingTime) / duration) * 100 : 0;
+
+    let dynamicColor = 'green';
+
+    if (progressPercentage >= 70) {
+        dynamicColor = 'red';
+    } else if (progressPercentage >= 40) {
+        dynamicColor = 'orange';
+    } else {
+        dynamicColor = 'green';
+    }
 
     const handlePlay = () => {
         if (videoRef.current) {
@@ -61,9 +75,29 @@ const ExerciseScreen = () => {
             setIsPlaying(!isPlaying);
         }
     };
+    const handleSpeech = () => {
+        if (!currentExercise?.description) return;
+
+        if (isSpeaking) {
+            Speech.stop();
+            setIsSpeaking(false);
+        } else {
+            setIsSpeaking(true);
+            setIsPlaying(false);
+            Speech.speak(currentExercise.description, {
+                rate: 1.0,
+                pitch: 1.0,
+                language: 'en-US',
+                onDone: () => setIsSpeaking(false),
+                onStopped: () => setIsSpeaking(false),
+            });
+        }
+    };
 
     const handleResetWorkout = () => {
         setIsPlaying(false);
+        setIsSpeaking(false);
+        Speech.stop();
         Alert.alert(
             'Restart Workout',
             'Are you sure you want to restart from the beginning?',
@@ -194,6 +228,8 @@ const ExerciseScreen = () => {
 
     const handleBackPress = () => {
         setIsPlaying(false);
+        setIsSpeaking(false);
+        Speech.stop();
         Alert.alert(
             'Leave Workout?',
             'Your current progress will be lost. Are you sure you want to go back?',
@@ -227,6 +263,29 @@ const ExerciseScreen = () => {
             ],
         );
     };
+
+    useEffect(() => {
+        // Countdown when 5 seconds remaining
+        if (
+            isPlaying &&
+            !isResting &&
+            remainingTime <= 5 &&
+            remainingTime > 0
+        ) {
+            Speech.speak(remainingTime.toString(), {
+                pitch: 0.9,
+                rate: 1.0,
+            });
+        }
+
+        // Say Time's Up
+        if (isPlaying && !isResting && remainingTime === 0) {
+            Speech.speak("Time's up", {
+                pitch: 0.9,
+                rate: 1.0,
+            });
+        }
+    }, [remainingTime]);
 
     if (!currentExercise) {
         return (
@@ -325,7 +384,20 @@ const ExerciseScreen = () => {
 
             {/* Exercise Name */}
             <View style={styles.mainContent}>
-                <Text style={styles.exerciseName}>{currentExercise.name}</Text>
+                <View className="flex-row justify-between items-center mr-4">
+                    <Text style={styles.exerciseName}>
+                        {currentExercise.name}
+                    </Text>
+
+                    <TouchableOpacity onPress={handleSpeech}>
+                        <Ionicons
+                            name={isSpeaking ? 'volume-high' : 'volume-mute'}
+                            size={wp(7)}
+                            color="black"
+                        />
+                    </TouchableOpacity>
+                </View>
+
                 <Text style={styles.description}>
                     {currentExercise.description}
                 </Text>
@@ -342,7 +414,7 @@ const ExerciseScreen = () => {
                     backgroundColor="#D1D1D1"
                     rotation={0}
                     lineCap="square"
-                    tintColor="orange"
+                    tintColor={dynamicColor}
                 >
                     {() => (
                         <View style={{ alignItems: 'center' }}>
@@ -370,7 +442,7 @@ const ExerciseScreen = () => {
                             color="white"
                         />
                         <Text
-                            className="font-norwester text-white text-lg"
+                            className="font-norwester text-white text-xl"
                             style={styles.playButtonText}
                         >
                             {isPlaying ? 'PAUSE' : 'PLAY'}
@@ -383,7 +455,7 @@ const ExerciseScreen = () => {
                         <Ionicons name="refresh" size={wp(5)} color="white" />
                         <Text
                             style={styles.resetButton}
-                            className="font-norwester text-white text-lg"
+                            className="font-norwester text-white text-xl"
                         >
                             Reset
                         </Text>
@@ -568,7 +640,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: 'orange',
         paddingVertical: hp(1.2),
-        paddingHorizontal: wp(6),
+        paddingHorizontal: wp(9),
         borderRadius: wp(10),
         gap: 2,
     },
@@ -584,7 +656,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'gray',
         gap: 2,
         paddingVertical: hp(1.2),
-        paddingHorizontal: wp(6),
+        paddingHorizontal: wp(9),
         borderRadius: wp(10),
     },
     resetButton: {
