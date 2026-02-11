@@ -27,12 +27,12 @@ const slides = [
         text: 'Adjust intensity, rest time, repetitions, and timers — all based on your preference.',
         image: require('../assets/images/exercises/Defensive Slides.jpg'),
     },
-    {
-        key: 'four',
-        title: 'Track Your Notes',
-        text: 'Click any date on the calendar to add your personal notes for that day!',
-        image: require('../assets/images/exercises/Head Turn.jpg'),
-    },
+    // {
+    //     key: 'four',
+    //     title: 'Track Your Notes',
+    //     text: 'Click any date on the calendar to add your personal notes for that day!',
+    //     image: require('../assets/images/exercises/Head Turn.jpg'),
+    // },
 ];
 
 const Onboarding = () => {
@@ -83,7 +83,7 @@ const Onboarding = () => {
     };
 
     return (
-        <View className="flex-1 bg-white">
+        <View className="flex-1 bg-white mb-6">
             <StatusBar backgroundColor="#FDAD00" barStyle="light-content" />
             <AppIntroSlider
                 ref={sliderRef}
@@ -102,7 +102,7 @@ const Onboarding = () => {
                     backgroundColor: '#ccc',
                 }}
                 activeDotStyle={{ backgroundColor: '#000' }}
-                onSlideChange={index => setCurrentIndex(index)}
+                onSlideChange={(index) => setCurrentIndex(index)}
             />
         </View>
     );

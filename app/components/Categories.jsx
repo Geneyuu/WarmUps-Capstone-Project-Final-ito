@@ -115,11 +115,11 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         paddingHorizontal: wp(4),
+        zIndex: 50,
     },
 
     sectionTitle: {
         fontSize: wp(4.5),
-        fontWeight: '700',
         marginBottom: hp(1.5),
         fontFamily: 'Norwester',
     },
@@ -132,10 +132,11 @@ const styles = StyleSheet.create({
     cardWrapper: {
         width: '50%',
         padding: wp(1.5),
+        zIndex: 50,
     },
 
     card: {
-        height: hp(16),
+        height: hp(15),
         borderRadius: wp(4),
         overflow: 'hidden',
         justifyContent: 'flex-end',
@@ -168,15 +169,15 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: hp(1),
         right: wp(2),
-        backgroundColor: '#FFD700',
+        backgroundColor: 'rgba(255, 215, 0, 0.9)',
         paddingHorizontal: wp(2),
         paddingVertical: hp(0.5),
         borderRadius: wp(3),
     },
 
     badgeText: {
-        fontSize: wp(2.5),
-        fontWeight: '700',
+        fontSize: wp(2),
         color: '#000',
+        fontFamily: 'Norwester',
     },
 });

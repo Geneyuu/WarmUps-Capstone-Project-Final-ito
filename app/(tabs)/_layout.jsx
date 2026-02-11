@@ -62,7 +62,7 @@ export default function TabsLayout() {
                     },
 
                     tabBarStyle: {
-                        height: 85,
+                        height: 95,
                         paddingBottom: 0,
                         paddingTop: 5,
                         backgroundColor: '#f2f2f2',
@@ -136,7 +136,7 @@ export default function TabsLayout() {
                 <View
                     style={{
                         width: 64,
-                        height: 105,
+                        height: 120,
                         borderTopLeftRadius: 32,
                         borderTopRightRadius: 32,
                         backgroundColor: 'black',

@@ -18,7 +18,7 @@ const HomeIndex = () => {
     const [showProfileModal, setShowProfileModal] = useState(false);
     const profileImage = useSelector((state) => state.profileData.profileImage);
     return (
-        <SafeAreaView className="flex-1">
+        <SafeAreaView className="flex-1" edges={['top']}>
             <FirstTimeModal />
 
             {/* HEADER */}
