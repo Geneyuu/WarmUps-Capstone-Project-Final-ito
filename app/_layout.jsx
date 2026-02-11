@@ -1,11 +1,25 @@
 import { Stack } from 'expo-router';
+import { useEffect } from 'react';
+import { BackHandler } from 'react-native';
 import { Provider } from 'react-redux';
 import './global.css';
 import store from './store';
 
 export default function RootLayout() {
     console.log('Hermes enabled:', !!global.HermesInternal);
+    useEffect(() => {
+        const backAction = () => {
+            // Prevent default back action everywhere
+            return true;
+        };
 
+        const backHandler = BackHandler.addEventListener(
+            'hardwareBackPress',
+            backAction,
+        );
+
+        return () => backHandler.remove();
+    }, []);
     return (
         <Provider store={store}>
             <Stack>
