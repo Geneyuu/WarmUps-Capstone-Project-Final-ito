@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Video } from 'expo-av';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
+    Alert,
     Platform,
     StatusBar,
     StyleSheet,
@@ -16,23 +17,36 @@ import {
     widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
+import RestScreen from './RestScreen';
 
 const ExerciseScreen = () => {
     const router = useRouter();
     const { type, exercises, intensityValue } = useLocalSearchParams();
     const parsedExercises = exercises ? JSON.parse(exercises) : [];
-    const [currentIndex, setCurrentIndex] = useState(0);
+    const [currentIndex, setCurrentIndex] = useState(4);
     const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+    const [isResting, setIsResting] = useState(false);
 
     const videoRef = useRef(null);
     const currentExercise = parsedExercises[currentIndex];
     const intensity = currentExercise?.selectedIntensity;
+
+    const duration = intensity?.duration?.min || 0;
+    const restDuration = intensity?.restDuration?.min || 0;
+    const [remainingTime, setRemainingTime] = useState(duration);
 
     const [isPlaying, setIsPlaying] = useState(false);
 
     const videoSource = currentExercise
         ? EXERCISE_ASSETS[currentExercise.id]?.video
         : null;
+
+    const nextPreviewVideoSource = parsedExercises[currentIndex + 1]
+        ? EXERCISE_ASSETS[parsedExercises[currentIndex + 1].id]?.video
+        : null;
+
+    const nextExerciseName =
+        parsedExercises[currentIndex + 1]?.name || 'NO EXERCISES LEFT';
 
     const handlePlay = () => {
         if (videoRef.current) {
@@ -45,11 +59,59 @@ const ExerciseScreen = () => {
         }
     };
 
+    useEffect(() => {
+        let interval = null;
+
+        if (isPlaying && remainingTime > 0) {
+            interval = setInterval(() => {
+                setRemainingTime((prev) => prev - 1);
+            }, 1000);
+        } else if (remainingTime === 0) {
+            setIsPlaying(false);
+            setIsResting(true);
+        }
+
+        return () => clearInterval(interval);
+    }, [isPlaying, remainingTime]);
+
+    const handleRestComplete = () => {
+        setIsResting(false);
+        setIsPlaying(true);
+
+        if (currentIndex + 1 < parsedExercises.length) {
+            const nextIndex = currentIndex + 1;
+            setCurrentIndex(nextIndex);
+
+            const nextIntensity = parsedExercises[nextIndex]?.selectedIntensity;
+
+            const nextDuration = nextIntensity?.duration?.min || 0;
+
+            setRemainingTime(nextDuration);
+        } else {
+            console.log('Workout Finished');
+            router.replace('/Home/HomeIndex');
+            setTimeout(() => {
+                Alert.alert('Warm-Up Exercises Completed!', 'Great Job!');
+            }, 300);
+        }
+    };
+
     if (!currentExercise) {
         return (
             <View style={styles.centered}>
                 <Text style={styles.noExerciseText}>No exercise found</Text>
             </View>
+        );
+    }
+
+    if (isResting) {
+        return (
+            <RestScreen
+                restDuration={restDuration}
+                nextPreviewVideoSource={nextPreviewVideoSource}
+                nextExerciseName={nextExerciseName}
+                onRestComplete={handleRestComplete}
+            />
         );
     }
 
@@ -81,7 +143,6 @@ const ExerciseScreen = () => {
                         resizeMode="cover"
                         isLooping
                         shouldPlay={isPlaying}
-                        onLoad={() => setIsVideoLoaded(true)}
                         style={styles.video}
                     />
                 ) : (
@@ -141,10 +202,15 @@ const ExerciseScreen = () => {
                 <AnimatedCircularProgress
                     size={wp(53)}
                     width={wp(4)}
-                    fill={20}
+                    fill={
+                        duration > 0
+                            ? ((duration - remainingTime) / duration) * 100
+                            : 0
+                    }
                     backgroundColor="#D1D1D1"
                     rotation={0}
                     lineCap="square"
+                    tintColor="orange"
                 >
                     {() => (
                         <View style={{ alignItems: 'center' }}>
@@ -152,7 +218,7 @@ const ExerciseScreen = () => {
                                 className="font-norwester"
                                 style={styles.restRemaining}
                             >
-                                {25}
+                                {remainingTime}
                             </Text>
                             <Text style={styles.secsText}>secs</Text>
                         </View>
@@ -171,7 +237,10 @@ const ExerciseScreen = () => {
                             size={wp(5)}
                             color="white"
                         />
-                        <Text className="font-norwester text-white text-2xl">
+                        <Text
+                            className="font-norwester text-white text-2xl"
+                            style={styles.playButtonText}
+                        >
                             {isPlaying ? 'PAUSE' : 'PLAY'}
                         </Text>
                     </TouchableOpacity>
@@ -356,7 +425,7 @@ const styles = StyleSheet.create({
     controlsContainer: {
         flexDirection: 'row',
         justifyContent: 'space-around',
-        margnTop: 10,
+        margnTop: 1,
         gap: 50,
     },
     controlButton: {
@@ -388,6 +457,11 @@ const styles = StyleSheet.create({
         fontFamily: 'Norwester',
         textShadowColor: 'rgba(0,0,0,2)',
         textShadowOffset: { width: 1, height: 1 },
+        textShadowRadius: 1,
+    },
+    playButtonText: {
+        textShadowColor: 'rgba(0,0,0,1)',
+        textShadowOffset: { width: 1, height: 1.5 },
         textShadowRadius: 1,
     },
     progressWrapper: {
