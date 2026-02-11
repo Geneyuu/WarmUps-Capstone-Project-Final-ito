@@ -10,6 +10,7 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
+import { AnimatedCircularProgress } from 'react-native-circular-progress';
 import {
     heightPercentageToDP as hp,
     widthPercentageToDP as wp,
@@ -27,9 +28,22 @@ const ExerciseScreen = () => {
     const currentExercise = parsedExercises[currentIndex];
     const intensity = currentExercise?.selectedIntensity;
 
+    const [isPlaying, setIsPlaying] = useState(false);
+
     const videoSource = currentExercise
         ? EXERCISE_ASSETS[currentExercise.id]?.video
         : null;
+
+    const handlePlay = () => {
+        if (videoRef.current) {
+            if (isPlaying) {
+                videoRef.current.pauseAsync();
+            } else {
+                videoRef.current.playAsync();
+            }
+            setIsPlaying(!isPlaying);
+        }
+    };
 
     if (!currentExercise) {
         return (
@@ -64,10 +78,9 @@ const ExerciseScreen = () => {
                     <Video
                         ref={videoRef}
                         source={videoSource}
-                        useNativeControls
                         resizeMode="cover"
                         isLooping
-                        shouldPlay
+                        shouldPlay={isPlaying}
                         onLoad={() => setIsVideoLoaded(true)}
                         style={styles.video}
                     />
@@ -124,17 +137,65 @@ const ExerciseScreen = () => {
                     {currentExercise.description}
                 </Text>
             </View>
+            <View style={styles.progressWrapper}>
+                <AnimatedCircularProgress
+                    size={wp(53)}
+                    width={wp(4)}
+                    fill={20}
+                    backgroundColor="#D1D1D1"
+                    rotation={0}
+                    lineCap="square"
+                >
+                    {() => (
+                        <View style={{ alignItems: 'center' }}>
+                            <Text
+                                className="font-norwester"
+                                style={styles.restRemaining}
+                            >
+                                {25}
+                            </Text>
+                            <Text style={styles.secsText}>secs</Text>
+                        </View>
+                    )}
+                </AnimatedCircularProgress>
+                <View style={styles.controlsContainer}>
+                    <TouchableOpacity
+                        style={[
+                            styles.controlButton,
+                            isPlaying ? styles.playing : styles.paused,
+                        ]}
+                        onPress={handlePlay}
+                    >
+                        <Ionicons
+                            name={isPlaying ? 'pause' : 'play'}
+                            size={wp(5)}
+                            color="white"
+                        />
+                        <Text className="font-norwester text-white text-2xl">
+                            {isPlaying ? 'PAUSE' : 'PLAY'}
+                        </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.resetControlButton}>
+                        <Ionicons name="refresh" size={wp(5)} color="white" />
+                        <Text
+                            style={styles.resetButton}
+                            className="font-norwester text-white text-2xl"
+                        >
+                            Reset
+                        </Text>
+                    </TouchableOpacity>
+                </View>
+            </View>
         </View>
     );
 };
 
 export default ExerciseScreen;
-
 const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: 'white',
-        alignItems: 'flex-start',
+        alignItems: 'center',
     },
 
     centered: {
@@ -242,8 +303,7 @@ const styles = StyleSheet.create({
     },
 
     exerciseName: {
-        fontSize: wp(7),
-
+        fontSize: wp(8),
         fontFamily: 'Norwester',
         textShadowColor: 'rgba(0,0,0,0.3)',
         textShadowOffset: { width: 2, height: 2.5 },
@@ -259,8 +319,8 @@ const styles = StyleSheet.create({
         fontSize: wp(3.5),
         textAlign: 'left',
         marginTop: 8,
-        lineHeight: hp(1.6),
-        textShadowColor: 'rgba(0,0,0,0.2)',
+        lineHeight: hp(1.8),
+        textShadowColor: 'rgba(0,0,0,0.15)',
         textShadowOffset: { width: 1, height: 1 },
         textShadowRadius: 1,
         letterSpacing: -0.3,
@@ -281,5 +341,58 @@ const styles = StyleSheet.create({
     },
     categoryValueText: {
         color: 'orange',
+    },
+    restRemaining: {
+        fontSize: wp(9),
+        color: '#000',
+        marginBottom: hp(0.5),
+    },
+    secsText: {
+        fontFamily: 'Norwester',
+        fontSize: wp(4),
+        color: '#555',
+        marginTop: hp(0.5),
+    },
+    controlsContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+        margnTop: 10,
+        gap: 50,
+    },
+    controlButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: 'orange',
+        paddingVertical: hp(1.2),
+        paddingHorizontal: wp(6),
+        borderRadius: wp(10),
+        gap: 2,
+    },
+    playing: {
+        backgroundColor: 'red',
+    },
+    paused: {
+        backgroundColor: 'orange',
+    },
+    resetControlButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: 'gray',
+        gap: 2,
+        paddingVertical: hp(1.2),
+        paddingHorizontal: wp(6),
+        borderRadius: wp(10),
+    },
+    resetButton: {
+        color: 'white',
+        fontFamily: 'Norwester',
+        textShadowColor: 'rgba(0,0,0,2)',
+        textShadowOffset: { width: 1, height: 1 },
+        textShadowRadius: 1,
+    },
+    progressWrapper: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: hp(-1.6),
     },
 });
