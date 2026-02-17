@@ -53,12 +53,7 @@ const FeaturedExercises = () => {
                 renderItem={({ item, index }) => (
                     <TouchableOpacity
                         activeOpacity={0.85}
-                        onPress={() =>
-                            router.push({
-                                pathname: '/DynamicRoute/[id]',
-                                params: { id: item.id },
-                            })
-                        }
+                        onPress={() => router.push(`/DynamicRoute/${item.id}`)}
                         style={{ flex: 1 }}
                     >
                         <View
