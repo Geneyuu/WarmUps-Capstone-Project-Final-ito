@@ -32,7 +32,6 @@ const ProfileModal = ({ visible, onClose }) => {
     const pickImage = async () => {
         const permission =
             await ImagePicker.requestMediaLibraryPermissionsAsync();
-
         if (!permission.granted) return;
 
         const result = await ImagePicker.launchImageLibraryAsync({
@@ -43,7 +42,26 @@ const ProfileModal = ({ visible, onClose }) => {
         });
 
         if (!result.canceled) {
-            setTempImage(result.assets[0].uri);
+            const uri = result.assets[0].uri;
+
+            // Check file size
+            try {
+                const fileInfo = await fetch(uri);
+                const blob = await fileInfo.blob();
+                const sizeInMB = blob.size / (1024 * 1024);
+
+                if (sizeInMB > 1) {
+                    alert(
+                        'Image is too big! Please choose an image under 1 MB.',
+                    );
+                    return; // don't set the image
+                }
+
+                setTempImage(uri); // only set if size is ok
+            } catch (error) {
+                console.log('Error checking image size:', error);
+                alert('Something went wrong. Try again.');
+            }
         }
     };
 
@@ -99,11 +117,19 @@ const ProfileModal = ({ visible, onClose }) => {
                                 }
                                 style={styles.profileImage}
                             />
-                        </TouchableOpacity>
 
-                        <View className="absolute bottom-1 right-1 bg-white rounded-full p-1 shadow">
-                            <Ionicons name="camera" size={16} color="#374151" />
-                        </View>
+                            {/* TRANSPARENT OVERLAY */}
+                            <View style={styles.imageOverlay}>
+                                <Ionicons
+                                    name="camera-outline"
+                                    size={24}
+                                    color="#fff"
+                                />
+                                <Text style={styles.overlayText}>
+                                    Change Photo
+                                </Text>
+                            </View>
+                        </TouchableOpacity>
                     </View>
 
                     {/* ROLE BADGE */}
@@ -166,15 +192,6 @@ const styles = StyleSheet.create({
         borderRadius: wp(12.5),
     },
 
-    nameInput: {
-        width: wp(70),
-        marginBottom: 4,
-        fontFamily: 'Norwester',
-        fontSize: 20,
-        textAlign: 'center',
-        color: '#000',
-    },
-
     // 🔤 TEXT STYLES (ALL NORWESTER)
     norwesterText: {
         fontFamily: 'Norwester',
@@ -182,16 +199,20 @@ const styles = StyleSheet.create({
         color: '#374151',
     },
 
-    norwesterTextSmall: {
-        fontFamily: 'Norwester',
-        fontSize: 12,
-    },
-
     roleText: {
         fontFamily: 'Norwester',
         fontSize: 11,
         color: '#fff',
         letterSpacing: 1,
+    },
+
+    nameInput: {
+        width: wp(70),
+        marginBottom: 4,
+        fontFamily: 'Norwester',
+        fontSize: 20,
+        textAlign: 'center',
+        color: '#000',
     },
 
     errorText: {
@@ -222,5 +243,27 @@ const styles = StyleSheet.create({
 
     saveTextDisabled: {
         color: '#9CA3AF',
+    },
+
+    // IMAGE OVERLAY
+    imageOverlay: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        backgroundColor: 'rgba(0,0,0,0.4)',
+        borderRadius: wp(12.5),
+        justifyContent: 'center',
+        alignItems: 'center',
+        flexDirection: 'column',
+    },
+
+    overlayText: {
+        color: '#fff',
+        fontFamily: 'Karla-Regular',
+        fontSize: 10,
+        marginTop: 4,
+        letterSpacing: -0.3,
     },
 });
