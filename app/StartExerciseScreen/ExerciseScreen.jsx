@@ -110,7 +110,7 @@ const ExerciseScreen = () => {
                     text: 'Confirm',
                     style: 'destructive',
                     onPress: async () => {
-                        // 🛑 Stop sound safely
+                        //  Stop sound safely
                         if (tickSound) {
                             try {
                                 const status = await tickSound.getStatusAsync();
@@ -125,7 +125,7 @@ const ExerciseScreen = () => {
                             await videoRef.current.stopAsync();
                         }
 
-                        // 🔄 Reset everything
+                        //  Reset everything
                         setIsPlaying(false);
                         setIsResting(false);
                         setCurrentIndex(0);

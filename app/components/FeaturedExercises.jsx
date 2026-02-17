@@ -1,6 +1,7 @@
 import { Video } from 'expo-av';
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Carousel from 'react-native-reanimated-carousel';
 import {
     heightPercentageToDP as hp,
@@ -13,15 +14,15 @@ import { exercises } from '../constants/exerciseData';
 const FeaturedExercises = () => {
     const [videosToShow, setVideosToShow] = useState([]);
     const [currentSlide, setCurrentSlide] = useState(0);
+    const router = useRouter();
 
     useEffect(() => {
-        // ni merge ko ang data with assets
         const mergedExercises = exercises
-            .map(exercise => ({
+            .map((exercise) => ({
                 ...exercise,
                 ...EXERCISE_ASSETS[exercise.id],
             }))
-            .filter(exercise => exercise.video); // only those with video
+            .filter((exercise) => exercise.video);
 
         const shuffled = [...mergedExercises].sort(() => Math.random() - 0.5);
         setVideosToShow(shuffled.slice(0, 3));
@@ -50,7 +51,16 @@ const FeaturedExercises = () => {
                     parallaxScrollingOffset: wp(25),
                 }}
                 renderItem={({ item, index }) => (
-                    <View className="flex-1 items-center justify-center">
+                    <TouchableOpacity
+                        activeOpacity={0.85}
+                        onPress={() =>
+                            router.push({
+                                pathname: '/DynamicRoute/[id]',
+                                params: { id: item.id },
+                            })
+                        }
+                        style={{ flex: 1 }}
+                    >
                         <View
                             className="w-full h-full overflow-hidden"
                             style={styles.videoWrapper}
@@ -73,7 +83,7 @@ const FeaturedExercises = () => {
                                 </Text>
                             </View>
                         </View>
-                    </View>
+                    </TouchableOpacity>
                 )}
             />
         </View>
