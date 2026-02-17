@@ -50,13 +50,13 @@ const HomeIndex = () => {
                 </View>
 
                 {/* RIGHT */}
-                <View className="flex-row items-center">
+                <View className="flex-row items-center mt-3">
                     <View className="items-end mr-2 mt-1">
                         <Text style={styles.greetingText}>
-                            Hey, <Text style={styles.userName}>{userName}</Text>
+                            Hi, <Text style={styles.userName}>{userName}</Text>
                         </Text>
 
-                        <Text style={styles.welcomeText}>Welcome Back</Text>
+                        {/* <Text style={styles.welcomeText}>Welcome Back</Text> */}
                     </View>
 
                     <TouchableOpacity
@@ -67,7 +67,7 @@ const HomeIndex = () => {
                             source={
                                 profileImage
                                     ? { uri: profileImage }
-                                    : require('../../../assets/images/logo/applogo_modified.png')
+                                    : require('../../../assets/images/logo/default-logo.webp')
                             }
                             style={styles.profileImage}
                         />
@@ -141,8 +141,8 @@ const styles = StyleSheet.create({
     },
 
     profileImage: {
-        width: wp(16),
-        height: wp(16),
+        width: wp(13),
+        height: wp(13),
         borderRadius: wp(8),
         resizeMode: 'cover',
     },

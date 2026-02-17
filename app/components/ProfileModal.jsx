@@ -113,7 +113,7 @@ const ProfileModal = ({ visible, onClose }) => {
                                 source={
                                     tempImage
                                         ? { uri: tempImage }
-                                        : require('../../assets/images/logo/applogo_modified.png')
+                                        : require('../../assets/images/logo/default-logo.webp')
                                 }
                                 style={styles.profileImage}
                             />
