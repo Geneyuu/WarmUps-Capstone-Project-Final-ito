@@ -134,7 +134,7 @@ const ProfileModal = ({ visible, onClose }) => {
 
                     {/* ROLE BADGE */}
                     <View className="bg-amber-500 px-4 py-1.5 rounded-full mb-3">
-                        <Text style={styles.roleText}>SET YOUR NICKNAME</Text>
+                        <Text style={styles.roleText}>Set your Nickname</Text>
                     </View>
 
                     {/* NAME INPUT */}
@@ -169,7 +169,7 @@ const ProfileModal = ({ visible, onClose }) => {
                                 isTooLong && styles.saveTextDisabled,
                             ]}
                         >
-                            SAVE PROFILE
+                            Save Profile
                         </Text>
                     </TouchableOpacity>
                 </View>
@@ -200,10 +200,10 @@ const styles = StyleSheet.create({
     },
 
     roleText: {
-        fontFamily: 'Norwester',
-        fontSize: 11,
+        fontFamily: 'Karla-SemiBold',
+        fontSize: 12,
         color: '#fff',
-        letterSpacing: 1,
+        letterSpacing: -0.5,
     },
 
     nameInput: {
@@ -236,9 +236,10 @@ const styles = StyleSheet.create({
     },
 
     saveText: {
-        fontFamily: 'Norwester',
-        fontSize: 14,
+        fontFamily: 'Karla-SemiBold',
+        fontSize: 16,
         color: '#374151',
+        letterSpacing: -0.6,
     },
 
     saveTextDisabled: {

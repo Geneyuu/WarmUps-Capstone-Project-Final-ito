@@ -89,7 +89,7 @@ const CategoryCard = ({
 const Categories = () => {
     return (
         <View style={styles.container}>
-            <Text style={styles.sectionTitle}>Discover</Text>
+            <Text style={styles.sectionTitle}>Exercise Categories</Text>
 
             <ScrollView showsVerticalScrollIndicator={false}>
                 <View style={styles.grid}>

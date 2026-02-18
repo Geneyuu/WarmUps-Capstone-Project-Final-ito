@@ -31,7 +31,7 @@ const FeaturedExercises = () => {
     if (videosToShow.length === 0) return null;
 
     return (
-        <View className="mb-4">
+        <View className="mt-6">
             <Text className="ml-5 -mb-2 font-norwester" style={styles.heading}>
                 Featured Exercises
             </Text>

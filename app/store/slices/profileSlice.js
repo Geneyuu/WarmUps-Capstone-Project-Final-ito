@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const profileSlice = createSlice({
     name: 'profileData',
     initialState: {
-        userName: 'Eugene Escario',
+        userName: 'Set Your Name',
         profileImage: null,
     },
     reducers: {

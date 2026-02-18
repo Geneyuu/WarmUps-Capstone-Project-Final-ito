@@ -29,7 +29,7 @@ const HomeIndex = () => {
                         <Text style={styles.appName}>WarmUps</Text>
 
                         <Image
-                            source={require('../../../assets/images/logo/cvsulogo.png')}
+                            source={require('../../../assets/images/logo/applogo_modified.png')}
                             style={styles.overlayLogo}
                         />
                     </View>
@@ -50,10 +50,11 @@ const HomeIndex = () => {
                 </View>
 
                 {/* RIGHT */}
-                <View className="flex-row items-center mt-3">
-                    <View className="items-end mr-2 mt-1">
+                <View className="flex-row items-center mt-0">
+                    <View className="items-end mr-1">
                         <Text style={styles.greetingText}>
-                            Hi, <Text style={styles.userName}>{userName}</Text>
+                            Hello,{' '}
+                            <Text style={styles.userName}>{userName}</Text>
                         </Text>
 
                         {/* <Text style={styles.welcomeText}>Welcome Back</Text> */}
@@ -106,10 +107,16 @@ const styles = StyleSheet.create({
     overlayLogo: {
         position: 'absolute',
         width: 45,
-        height: 40,
-        top: -hp(1.5),
-        left: wp(7),
+        height: 35,
+        top: -hp(0.9),
+        left: wp(7.4),
         resizeMode: 'contain',
+
+        // iOS shadow
+        shadowColor: '#000',
+        shadowOffset: { width: -4, height: 0 },
+        shadowOpacity: 0.18,
+        // Android shadow
     },
 
     subtitle: {
@@ -141,9 +148,10 @@ const styles = StyleSheet.create({
     },
 
     profileImage: {
-        width: wp(13),
-        height: wp(13),
+        width: wp(15),
+        height: wp(15),
         borderRadius: wp(8),
         resizeMode: 'cover',
+        marginRight: 6,
     },
 });

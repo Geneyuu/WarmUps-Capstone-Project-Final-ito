@@ -262,14 +262,16 @@ const styles = StyleSheet.create({
         marginBottom: hp(0.4),
     },
     optionDesc: {
-        fontFamily: 'Norwester',
+        fontFamily: 'Karla-SemiBold',
         fontSize: hp(1.45),
         color: '#6b7280',
+        letterSpacing: -1,
     },
     reorderLabel: {
-        fontFamily: 'Norwester',
+        fontFamily: 'Karla-SemiBold',
         fontSize: hp(1.5),
         marginBottom: hp(0.8),
+        letterSpacing: -0.6,
     },
     dragItemText: { fontFamily: 'Norwester', fontSize: hp(1.55) },
     radioLabel: { fontFamily: 'Norwester', fontSize: hp(1.7) },

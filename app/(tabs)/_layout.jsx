@@ -68,13 +68,13 @@ export default function TabsLayout() {
                         backgroundColor: '#f2f2f2',
                     },
 
-                    tabBarButton: (props) => (
-                        <TouchableOpacity {...props} activeOpacity={0.5} />
-                    ),
+                    // tabBarButton: (props) => (
+                    //     <TouchableOpacity {...props} activeOpacity={0.5} />
+                    // ),
 
-                    unmountOnBlur: false,
-                    lazy: true,
-                    detachInactiveScreens: false,
+                    // unmountOnBlur: false,
+                    // lazy: true,
+                    // detachInactiveScreens: false,
                 }}
             >
                 {/* HOME */}
@@ -124,7 +124,7 @@ export default function TabsLayout() {
                 />
             </Tabs>
 
-            {/* 🏀 CENTER BASKETBALL BUTTON */}
+            {/*  CENTER BASKETBALL BUTTON */}
             <View
                 pointerEvents="box-none"
                 style={{

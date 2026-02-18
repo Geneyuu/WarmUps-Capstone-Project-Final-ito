@@ -435,7 +435,11 @@ const styles = StyleSheet.create({
     dropdownList: { borderWidth: 1, borderColor: '#ccc' },
     inputLabel: { fontSize: wp(4) },
     input: { height: hp(6.5), paddingHorizontal: wp(2), fontSize: wp(3.7) },
-    reco: { fontSize: wp(2.4) },
+    reco: {
+        fontSize: wp(2.4),
+        fontFamily: 'Karla-Regular',
+        letterSpacing: -0.5,
+    },
     saveBtn: { paddingVertical: hp(1.5) },
     saveText: { fontSize: wp(3.5) },
 });
