@@ -300,20 +300,25 @@ const ExerciseScreen = () => {
                 {/* Bottom Overlay */}
                 <View style={styles.bottomOverlay}>
                     <View style={styles.overlayRow}>
-                        <Text style={styles.overlayLabel}>
-                            Duration: <Text style={styles.overlayValue}>{intensity?.duration?.min || 0} secs</Text>
-                        </Text>
-
-                        {/* Repetitions - only show if value exists */}
-                        {intensity?.repetitions?.min != null && intensity?.repetitions?.min > 0 && (
+                        <View style={{ alignItems: 'center' }}>
                             <Text style={styles.overlayLabel}>
-                                Repetitions: <Text style={styles.overlayValueBold}>{intensity.repetitions.min} reps</Text>
+                                Duration: <Text style={styles.overlayValue}>{intensity?.duration?.min || 0} secs</Text>
                             </Text>
+                        </View>
+
+                        {intensity?.repetitions?.min != null && intensity?.repetitions?.min > 0 && (
+                            <View style={{ alignItems: 'center' }}>
+                                <Text style={styles.overlayLabel}>
+                                    Repetitions: <Text style={styles.overlayValueBold}>{intensity.repetitions.min} reps</Text>
+                                </Text>
+                            </View>
                         )}
 
-                        <Text style={styles.overlayLabel}>
-                            Rest: <Text style={styles.overlayValueBold}>{intensity?.restDuration?.min || 0} secs</Text>
-                        </Text>
+                        <View style={{ alignItems: 'center' }}>
+                            <Text style={styles.overlayLabel}>
+                                Rest: <Text style={styles.overlayValueBold}>{intensity?.restDuration?.min || 0} secs</Text>
+                            </Text>
+                        </View>
                     </View>
                 </View>
             </View>
@@ -451,10 +456,16 @@ const styles = StyleSheet.create({
         borderRadius: wp(3),
     },
 
+    // overlayRow: {
+    //     flexDirection: 'row',
+    //     justifyContent: 'space-between',
+    //     alignItems: 'center',
+    // },
     overlayRow: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
+        justifyContent: 'space-evenly', // evenly space items
         alignItems: 'center',
+        width: '100%',
     },
     overlayLabel: {
         color: 'white',
