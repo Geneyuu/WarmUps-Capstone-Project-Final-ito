@@ -1,21 +1,9 @@
 import { useEffect, useState } from 'react';
-import {
-    Alert,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+import { Alert, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { useDispatch, useSelector } from 'react-redux';
 
-import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import { exercises as exercisesConstant } from '../../constants/exerciseData';
 import { saveIntensityValue } from '../../store/thunks/intensityAction';
 import { resetExercisesDataToDefault } from '../../store/thunks/resetExercisesDataToDefault';
@@ -23,9 +11,7 @@ import { saveExerciseSettings } from '../../store/thunks/saveExerciseSettings';
 
 const SettingsIndex = () => {
     const dispatch = useDispatch();
-    const { exercises, intensityValue } = useSelector(
-        (state) => state.exercisesData,
-    );
+    const { exercises, intensityValue } = useSelector((state) => state.exercisesData);
 
     const [exerciseOpen, setExerciseOpen] = useState(false);
     const [exerciseValue, setExerciseValue] = useState(null);
@@ -40,6 +26,15 @@ const SettingsIndex = () => {
         setLocalIntensity(intensityValue);
     }, [intensityValue]);
 
+    // Check if the selected exercise is time-based (no repetitions)
+    const isTimeBasedExercise = (exerciseId) => {
+        if (!exerciseId) return false;
+        const exercise = exercisesConstant.find((e) => e.id === exerciseId);
+        if (!exercise) return false;
+        const range = exercise.intensity[localIntensity]?.repetitions;
+        return !range || range.min === 0;
+    };
+
     const showExercisesValues = (exerciseId, intensity) => {
         if (!exerciseId || !intensity) {
             setDurationValue('');
@@ -51,16 +46,23 @@ const SettingsIndex = () => {
         if (!reduxExercise) return;
         const reduxData = reduxExercise.intensity[intensity];
         if (!reduxData) return;
+
         setDurationValue(`${reduxData.duration.min}`);
-        setRepsValue(`${reduxData.repetitions.min}`);
         setRestValue(`${reduxData.restDuration.min}`);
+
+        // Only set repsValue if it's repetition-based
+        if (reduxData.repetitions.min > 0) {
+            setRepsValue(`${reduxData.repetitions.min}`);
+        } else {
+            setRepsValue('');
+        }
     };
 
     const getRange = (field) => {
-        if (!exerciseValue || !intensityValue) return null;
+        if (!exerciseValue || !localIntensity) return null;
         const exercise = exercisesConstant.find((e) => e.id === exerciseValue);
         if (!exercise) return null;
-        return exercise.intensity[intensityValue]?.[field] ?? null;
+        return exercise.intensity[localIntensity]?.[field] ?? null;
     };
 
     const isInvalidValue = (value, field) => {
@@ -73,12 +75,12 @@ const SettingsIndex = () => {
     };
 
     const handleSaveValue = (field, value) => {
-        if (!exerciseValue || !intensityValue) return;
+        if (!exerciseValue || !localIntensity) return;
         if (isInvalidValue(value, field)) return;
         dispatch(
             saveExerciseSettings({
                 id: exerciseValue,
-                intensity: intensityValue,
+                intensity: localIntensity,
                 field,
                 value,
             }),
@@ -103,13 +105,11 @@ const SettingsIndex = () => {
 
         if (nextValue === 'intermediate') {
             title = 'Switching to Intermediate';
-            message =
-                "You're about to move to the Intermediate level.\n\nPlease make sure you already have a basic understanding of proper form and techniques.";
+            message = "You're about to move to the Intermediate level.\n\nPlease make sure you already have a basic understanding of proper form and techniques.";
         }
         if (nextValue === 'advanced') {
             title = 'Switching to Advanced ‼';
-            message =
-                "You're about to switch to the Advanced level.\n\nThis level is more intense and requires good control.";
+            message = "You're about to switch to the Advanced level.\n\nThis level is more intense and requires good control.";
         }
 
         if (Platform.OS === 'web') {
@@ -163,10 +163,7 @@ const SettingsIndex = () => {
     return (
         <View className="flex-1 bg-gray-100" style={styles.container}>
             {/* HEADER */}
-            <View
-                className="flex-row justify-between items-center"
-                style={styles.header}
-            >
+            <View className="flex-row justify-between items-center" style={styles.header}>
                 <Text className="font-norwester" style={styles.title}>
                     Settings
                 </Text>
@@ -214,7 +211,7 @@ const SettingsIndex = () => {
                     setValue={(callback) => {
                         const nextValue = callback(exerciseValue);
                         setExerciseValue(nextValue);
-                        showExercisesValues(nextValue, intensityValue);
+                        showExercisesValues(nextValue, localIntensity);
                     }}
                     style={styles.dropdown}
                     textStyle={styles.dropdownText}
@@ -236,9 +233,10 @@ const SettingsIndex = () => {
                     setOpen={setIntensityOpen}
                     listMode="SCROLLVIEW"
                     setValue={(callback) => {
-                        const nextValue = callback(intensityValue);
-                        if (!nextValue || nextValue === intensityValue) return;
+                        const nextValue = callback(localIntensity);
+                        if (!nextValue || nextValue === localIntensity) return;
                         if (nextValue === 'beginner') {
+                            setLocalIntensity(nextValue);
                             dispatch(saveIntensityValue(nextValue));
                             showExercisesValues(exerciseValue, nextValue);
                             return;
@@ -252,17 +250,11 @@ const SettingsIndex = () => {
                 />
             </View>
 
-            <ScrollView
-                scrollEnabled={true}
-                showsVerticalScrollIndicator={true}
-            >
+            <ScrollView scrollEnabled={true} showsVerticalScrollIndicator={true}>
                 {/* DURATION & REPS */}
                 <View className="flex-row justify-between gap-4 mb-4">
                     <View className="flex-1">
-                        <Text
-                            className="font-norwester mb-2"
-                            style={styles.inputLabel}
-                        >
+                        <Text className="font-norwester mb-2" style={styles.inputLabel}>
                             Duration:
                         </Text>
                         <TextInput
@@ -281,10 +273,7 @@ const SettingsIndex = () => {
                                 },
                             ]}
                         >
-                            Recommended Range:{' '}
-                            {getRange('duration')
-                                ? `${getRange('duration').min}–${getRange('duration').max} sec`
-                                : '—'}
+                            Recommended Range: {getRange('duration') ? `${getRange('duration').min}–${getRange('duration').max} sec` : '—'}
                         </Text>
                         <TouchableOpacity
                             disabled={isInvalidValue(durationValue, 'duration')}
@@ -295,93 +284,63 @@ const SettingsIndex = () => {
                                     opacity: 0.5,
                                 },
                             ]}
-                            onPress={() =>
-                                confirmSave(
-                                    'Duration',
-                                    'duration',
-                                    durationValue,
-                                )
-                            }
+                            onPress={() => confirmSave('Duration', 'duration', durationValue)}
                         >
-                            <Text
-                                className="text-white font-norwester"
-                                style={styles.saveText}
-                            >
+                            <Text className="text-white font-norwester" style={styles.saveText}>
                                 Save Duration
                             </Text>
                         </TouchableOpacity>
                     </View>
 
-                    <View className="flex-1">
-                        <Text
-                            className="font-norwester mb-2"
-                            style={styles.inputLabel}
-                        >
-                            Repetitions:
-                        </Text>
-                        <TextInput
-                            value={repsValue}
-                            onChangeText={setRepsValue}
-                            keyboardType="numeric"
-                            className="bg-white border border-gray-300 rounded-lg font-norwester"
-                            style={styles.input}
-                        />
-                        <Text
-                            className="font-norwester mt-1"
-                            style={[
-                                styles.reco,
-                                isInvalidValue(repsValue, 'repetitions') && {
-                                    color: 'red',
-                                },
-                            ]}
-                        >
-                            Recommended Range:{' '}
-                            {getRange('repetitions')
-                                ? `${getRange('repetitions').min}–${getRange('repetitions').max} reps`
-                                : '—'}
-                        </Text>
-                        <TouchableOpacity
-                            disabled={isInvalidValue(repsValue, 'repetitions')}
-                            className="bg-gray-800 rounded-lg items-center mt-2"
-                            style={[
-                                styles.saveBtn,
-                                isInvalidValue(repsValue, 'repetitions') && {
-                                    opacity: 0.5,
-                                },
-                            ]}
-                            onPress={() =>
-                                confirmSave(
-                                    'Repetitions',
-                                    'repetitions',
-                                    repsValue,
-                                )
-                            }
-                        >
-                            <Text
-                                className="text-white font-norwester"
-                                style={styles.saveText}
-                            >
-                                Save Repetitions
+                    {/* CONDITIONAL REPS */}
+                    {!isTimeBasedExercise(exerciseValue) && (
+                        <View className="flex-1">
+                            <Text className="font-norwester mb-2" style={styles.inputLabel}>
+                                Repetitions:
                             </Text>
-                        </TouchableOpacity>
-                    </View>
+                            <TextInput
+                                value={repsValue}
+                                onChangeText={setRepsValue}
+                                keyboardType="numeric"
+                                className="bg-white border border-gray-300 rounded-lg font-norwester"
+                                style={styles.input}
+                            />
+                            <Text
+                                className="font-norwester mt-1"
+                                style={[
+                                    styles.reco,
+                                    isInvalidValue(repsValue, 'repetitions') && {
+                                        color: 'red',
+                                    },
+                                ]}
+                            >
+                                Recommended Range: {getRange('repetitions') ? `${getRange('repetitions').min}–${getRange('repetitions').max} reps` : '—'}
+                            </Text>
+                            <TouchableOpacity
+                                disabled={isInvalidValue(repsValue, 'repetitions')}
+                                className="bg-gray-800 rounded-lg items-center mt-2"
+                                style={[
+                                    styles.saveBtn,
+                                    isInvalidValue(repsValue, 'repetitions') && {
+                                        opacity: 0.5,
+                                    },
+                                ]}
+                                onPress={() => confirmSave('Repetitions', 'repetitions', repsValue)}
+                            >
+                                <Text className="text-white font-norwester" style={styles.saveText}>
+                                    Save Repetitions
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    )}
                 </View>
 
                 {/* REST TIMER */}
                 <View className="flex-col mb-4">
-                    <Text
-                        className="font-norwester mb-2"
-                        style={styles.inputLabel}
-                    >
+                    <Text className="font-norwester mb-2" style={styles.inputLabel}>
                         Rest Timer:
                     </Text>
-                    <TextInput
-                        value={restValue}
-                        onChangeText={setRestValue}
-                        keyboardType="numeric"
-                        className="bg-white border border-gray-300 rounded-lg font-norwester"
-                        style={styles.input}
-                    />
+                    <TextInput value={restValue} onChangeText={setRestValue} keyboardType="numeric" className="bg-white border border-gray-300 rounded-lg font-norwester" style={styles.input} />
                     <Text
                         className="font-norwester mt-1"
                         style={[
@@ -391,10 +350,7 @@ const SettingsIndex = () => {
                             },
                         ]}
                     >
-                        Recommended Range:{' '}
-                        {getRange('restDuration')
-                            ? `${getRange('restDuration').min}–${getRange('restDuration').max} sec`
-                            : '—'}
+                        Recommended Range: {getRange('restDuration') ? `${getRange('restDuration').min}–${getRange('restDuration').max} sec` : '—'}
                     </Text>
                     <TouchableOpacity
                         disabled={isInvalidValue(restValue, 'restDuration')}
@@ -405,14 +361,9 @@ const SettingsIndex = () => {
                                 opacity: 0.5,
                             },
                         ]}
-                        onPress={() =>
-                            confirmSave('Rest Timer', 'restDuration', restValue)
-                        }
+                        onPress={() => confirmSave('Rest Timer', 'restDuration', restValue)}
                     >
-                        <Text
-                            className="text-white font-norwester"
-                            style={styles.saveText}
-                        >
+                        <Text className="text-white font-norwester" style={styles.saveText}>
                             Save Rest Timer
                         </Text>
                     </TouchableOpacity>

@@ -4,56 +4,41 @@ import { Video } from 'expo-av';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useEffect, useRef, useState } from 'react';
-import {
-    Alert,
-    Platform,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+import { Alert, Platform, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
-import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import useSounds from '../../hooks/useSounds';
 import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
 import RestScreen from './RestScreen';
 
 const ExerciseScreen = () => {
     const router = useRouter();
-    const { tickSound, soundsLoaded } = useSounds();
-    const { type, exercises, intensityValue } = useLocalSearchParams();
-    const parsedExercises = exercises ? JSON.parse(exercises) : [];
+    const { tickSound, soundsLoaded } = useSounds(); // para sa sound
+    const { type, exercises, intensityValue } = useLocalSearchParams(); // pinasa ko dito yung params para makuha yung specific exercises base sa pinili na exercise type
+    const parsedExercises = exercises ? JSON.parse(exercises) : []; // ni convert ko sa parse para maging object value not json
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+    // const [isVideoLoaded, setIsVideoLoaded] = useState(false);
     const [isResting, setIsResting] = useState(false);
     const [isSpeaking, setIsSpeaking] = useState(false);
 
     const videoRef = useRef(null);
     const currentExercise = parsedExercises[currentIndex];
-    const intensity = currentExercise?.selectedIntensity;
+    const intensity = currentExercise?.selectedIntensity; // kaya may selectedIntensity dito galing yon sa parsedExerices na ang root ay galing parin sa params na exercises para rekta kunin nalang makuha yung value ng duration, rest at restimer
 
     const duration = intensity?.duration?.min || 0;
     const restDuration = intensity?.restDuration?.min || 0;
+
     const [remainingTime, setRemainingTime] = useState(duration);
 
     const [isPlaying, setIsPlaying] = useState(false);
 
-    const videoSource = currentExercise
-        ? EXERCISE_ASSETS[currentExercise.id]?.video
-        : null;
+    const videoSource = currentExercise ? EXERCISE_ASSETS[currentExercise.id]?.video : null;
 
-    const nextPreviewVideoSource = parsedExercises[currentIndex + 1]
-        ? EXERCISE_ASSETS[parsedExercises[currentIndex + 1].id]?.video
-        : null;
+    const nextPreviewVideoSource = parsedExercises[currentIndex + 1] ? EXERCISE_ASSETS[parsedExercises[currentIndex + 1].id]?.video : null;
 
     const nextExerciseName = parsedExercises[currentIndex + 1]?.name || null;
 
-    const progressPercentage =
-        duration > 0 ? ((duration - remainingTime) / duration) * 100 : 0;
+    const progressPercentage = duration > 0 ? ((duration - remainingTime) / duration) * 100 : 0;
 
     let dynamicColor = 'green';
 
@@ -98,48 +83,43 @@ const ExerciseScreen = () => {
         setIsPlaying(false);
         setIsSpeaking(false);
         Speech.stop();
-        Alert.alert(
-            'Restart Workout',
-            'Are you sure you want to restart from the beginning?',
-            [
-                {
-                    text: 'Cancel',
-                    style: 'cancel',
+        Alert.alert('Restart Workout', 'Are you sure you want to restart from the beginning?', [
+            {
+                text: 'Cancel',
+                style: 'cancel',
+            },
+            {
+                text: 'Confirm',
+                style: 'destructive',
+                onPress: async () => {
+                    //  Stop sound safely
+                    if (tickSound) {
+                        try {
+                            const status = await tickSound.getStatusAsync();
+                            if (status.isLoaded && status.isPlaying) {
+                                await tickSound.pauseAsync();
+                            }
+                        } catch {}
+                    }
+
+                    // ⏹ Stop video
+                    if (videoRef.current) {
+                        await videoRef.current.stopAsync();
+                    }
+
+                    //  Reset everything
+                    setIsPlaying(false);
+                    setIsResting(false);
+                    setCurrentIndex(0);
+
+                    const firstExercise = parsedExercises[0]?.selectedIntensity;
+
+                    const firstDuration = firstExercise?.duration?.min || 0;
+
+                    setRemainingTime(firstDuration);
                 },
-                {
-                    text: 'Confirm',
-                    style: 'destructive',
-                    onPress: async () => {
-                        //  Stop sound safely
-                        if (tickSound) {
-                            try {
-                                const status = await tickSound.getStatusAsync();
-                                if (status.isLoaded && status.isPlaying) {
-                                    await tickSound.pauseAsync();
-                                }
-                            } catch {}
-                        }
-
-                        // ⏹ Stop video
-                        if (videoRef.current) {
-                            await videoRef.current.stopAsync();
-                        }
-
-                        //  Reset everything
-                        setIsPlaying(false);
-                        setIsResting(false);
-                        setCurrentIndex(0);
-
-                        const firstExercise =
-                            parsedExercises[0]?.selectedIntensity;
-
-                        const firstDuration = firstExercise?.duration?.min || 0;
-
-                        setRemainingTime(firstDuration);
-                    },
-                },
-            ],
-        );
+            },
+        ]);
     };
 
     useEffect(() => {
@@ -173,7 +153,6 @@ const ExerciseScreen = () => {
                 const status = await tickSound.getStatusAsync();
                 if (!isMounted) return;
 
-                // Tick should play ONLY during exercise (not resting)
                 const shouldPlay = isPlaying || isResting;
 
                 if (shouldPlay) {
@@ -211,8 +190,7 @@ const ExerciseScreen = () => {
                 const nextIndex = currentIndex + 1;
                 setCurrentIndex(nextIndex);
 
-                const nextIntensity =
-                    parsedExercises[nextIndex]?.selectedIntensity;
+                const nextIntensity = parsedExercises[nextIndex]?.selectedIntensity;
 
                 const nextDuration = nextIntensity?.duration?.min || 0;
 
@@ -230,48 +208,39 @@ const ExerciseScreen = () => {
         setIsPlaying(false);
         setIsSpeaking(false);
         Speech.stop();
-        Alert.alert(
-            'Leave Workout?',
-            'Your current progress will be lost. Are you sure you want to go back?',
-            [
-                {
-                    text: 'Stay',
-                    style: 'cancel',
-                },
-                {
-                    text: 'Leave',
-                    style: 'destructive',
-                    onPress: async () => {
-                        // Stop ticking safely
-                        if (tickSound) {
-                            try {
-                                const status = await tickSound.getStatusAsync();
-                                if (status.isLoaded && status.isPlaying) {
-                                    await tickSound.pauseAsync();
-                                }
-                            } catch {}
-                        }
+        Alert.alert('Leave Workout?', 'Your current progress will be lost. Are you sure you want to go back?', [
+            {
+                text: 'Stay',
+                style: 'cancel',
+            },
+            {
+                text: 'Leave',
+                style: 'destructive',
+                onPress: async () => {
+                    // Stop ticking safely
+                    if (tickSound) {
+                        try {
+                            const status = await tickSound.getStatusAsync();
+                            if (status.isLoaded && status.isPlaying) {
+                                await tickSound.pauseAsync();
+                            }
+                        } catch {}
+                    }
 
-                        // Stop video
-                        if (videoRef.current) {
-                            await videoRef.current.stopAsync();
-                        }
+                    // Stop video
+                    if (videoRef.current) {
+                        await videoRef.current.stopAsync();
+                    }
 
-                        router.back();
-                    },
+                    router.back();
                 },
-            ],
-        );
+            },
+        ]);
     };
 
     useEffect(() => {
         // Countdown when 5 seconds remaining
-        if (
-            isPlaying &&
-            !isResting &&
-            remainingTime <= 5 &&
-            remainingTime > 0
-        ) {
+        if (isPlaying && !isResting && remainingTime <= 5 && remainingTime > 0) {
             Speech.speak(remainingTime.toString(), {
                 pitch: 0.9,
                 rate: 1.0,
@@ -296,29 +265,15 @@ const ExerciseScreen = () => {
     }
 
     if (isResting) {
-        return (
-            <RestScreen
-                restDuration={restDuration}
-                nextPreviewVideoSource={nextPreviewVideoSource}
-                nextExerciseName={nextExerciseName}
-                onRestComplete={handleRestComplete}
-            />
-        );
+        return <RestScreen restDuration={restDuration} nextPreviewVideoSource={nextPreviewVideoSource} nextExerciseName={nextExerciseName} onRestComplete={handleRestComplete} />;
     }
 
     return (
         <View style={styles.container}>
             {/* Header */}
             <View style={styles.headerRow}>
-                <TouchableOpacity
-                    style={styles.backButton}
-                    onPress={handleBackPress}
-                >
-                    <Ionicons
-                        name="chevron-back-outline"
-                        size={28}
-                        color="white"
-                    />
+                <TouchableOpacity style={styles.backButton} onPress={handleBackPress}>
+                    <Ionicons name="chevron-back-outline" size={28} color="white" />
                 </TouchableOpacity>
                 <Text style={styles.progress}>
                     Exercises: {currentIndex + 1} of {parsedExercises.length}
@@ -328,30 +283,17 @@ const ExerciseScreen = () => {
             {/* Video Container */}
             <View style={styles.videoContainer}>
                 {videoSource ? (
-                    <Video
-                        ref={videoRef}
-                        source={videoSource}
-                        resizeMode="cover"
-                        isLooping
-                        shouldPlay={isPlaying}
-                        style={styles.video}
-                    />
+                    <Video ref={videoRef} source={videoSource} resizeMode="cover" isLooping shouldPlay={isPlaying} style={styles.video} />
                 ) : (
                     <Text style={styles.noVideoText}>No video available</Text>
                 )}
 
                 <View style={styles.overlayCategoryIntensity}>
                     <Text style={styles.categoryText}>
-                        Category:{' '}
-                        <Text style={styles.categoryValueText}>
-                            {type.toUpperCase()}
-                        </Text>
+                        Category: <Text style={styles.categoryValueText}>{type.toUpperCase()}</Text>
                     </Text>
                     <Text style={styles.categoryText}>
-                        WarmUp Intensity:{' '}
-                        <Text style={styles.categoryValueText}>
-                            {intensityValue.toUpperCase()}
-                        </Text>
+                        WarmUp Intensity: <Text style={styles.categoryValueText}>{intensityValue.toUpperCase()}</Text>
                     </Text>
                 </View>
 
@@ -359,24 +301,18 @@ const ExerciseScreen = () => {
                 <View style={styles.bottomOverlay}>
                     <View style={styles.overlayRow}>
                         <Text style={styles.overlayLabel}>
-                            Duration:{' '}
-                            <Text style={styles.overlayValue}>
-                                {intensity?.duration?.min || 0} secs
-                            </Text>
+                            Duration: <Text style={styles.overlayValue}>{intensity?.duration?.min || 0} secs</Text>
                         </Text>
 
-                        <Text style={styles.overlayLabel}>
-                            Repetitions:{' '}
-                            <Text style={styles.overlayValueBold}>
-                                {intensity?.repetitions?.min || 0} reps
+                        {/* Repetitions - only show if value exists */}
+                        {intensity?.repetitions?.min != null && intensity?.repetitions?.min > 0 && (
+                            <Text style={styles.overlayLabel}>
+                                Repetitions: <Text style={styles.overlayValueBold}>{intensity.repetitions.min} reps</Text>
                             </Text>
-                        </Text>
+                        )}
 
                         <Text style={styles.overlayLabel}>
-                            Rest:{' '}
-                            <Text style={styles.overlayValueBold}>
-                                {intensity?.restDuration?.min || 0} secs
-                            </Text>
+                            Rest: <Text style={styles.overlayValueBold}>{intensity?.restDuration?.min || 0} secs</Text>
                         </Text>
                     </View>
                 </View>
@@ -385,32 +321,20 @@ const ExerciseScreen = () => {
             {/* Exercise Name */}
             <View style={styles.mainContent}>
                 <View className="flex-row justify-between items-center mr-4">
-                    <Text style={styles.exerciseName}>
-                        {currentExercise.name}
-                    </Text>
+                    <Text style={styles.exerciseName}>{currentExercise.name}</Text>
 
                     <TouchableOpacity onPress={handleSpeech}>
-                        <Ionicons
-                            name={isSpeaking ? 'volume-high' : 'volume-mute'}
-                            size={wp(7)}
-                            color="black"
-                        />
+                        <Ionicons name={isSpeaking ? 'volume-high' : 'volume-mute'} size={wp(7)} color="black" />
                     </TouchableOpacity>
                 </View>
 
-                <Text style={styles.description}>
-                    {currentExercise.description}
-                </Text>
+                <Text style={styles.description}>{currentExercise.description}</Text>
             </View>
             <View style={styles.progressWrapper}>
                 <AnimatedCircularProgress
                     size={wp(53)}
                     width={wp(4)}
-                    fill={
-                        duration > 0
-                            ? ((duration - remainingTime) / duration) * 100
-                            : 0
-                    }
+                    fill={duration > 0 ? ((duration - remainingTime) / duration) * 100 : 0}
                     backgroundColor="#D1D1D1"
                     rotation={0}
                     lineCap="square"
@@ -418,10 +342,7 @@ const ExerciseScreen = () => {
                 >
                     {() => (
                         <View style={{ alignItems: 'center' }}>
-                            <Text
-                                className="font-norwester"
-                                style={styles.restRemaining}
-                            >
+                            <Text className="font-norwester" style={styles.restRemaining}>
                                 {remainingTime}
                             </Text>
                             <Text style={styles.secsText}>secs</Text>
@@ -429,34 +350,15 @@ const ExerciseScreen = () => {
                     )}
                 </AnimatedCircularProgress>
                 <View style={styles.controlsContainer}>
-                    <TouchableOpacity
-                        style={[
-                            styles.controlButton,
-                            isPlaying ? styles.playing : styles.paused,
-                        ]}
-                        onPress={handlePlay}
-                    >
-                        <Ionicons
-                            name={isPlaying ? 'pause' : 'play'}
-                            size={wp(5)}
-                            color="white"
-                        />
-                        <Text
-                            className="font-norwester text-white text-xl"
-                            style={styles.playButtonText}
-                        >
+                    <TouchableOpacity style={[styles.controlButton, isPlaying ? styles.playing : styles.paused]} onPress={handlePlay}>
+                        <Ionicons name={isPlaying ? 'pause' : 'play'} size={wp(5)} color="white" />
+                        <Text className="font-norwester text-white text-xl" style={styles.playButtonText}>
                             {isPlaying ? 'PAUSE' : 'PLAY'}
                         </Text>
                     </TouchableOpacity>
-                    <TouchableOpacity
-                        style={styles.resetControlButton}
-                        onPress={handleResetWorkout}
-                    >
+                    <TouchableOpacity style={styles.resetControlButton} onPress={handleResetWorkout}>
                         <Ionicons name="refresh" size={wp(5)} color="white" />
-                        <Text
-                            style={styles.resetButton}
-                            className="font-norwester text-white text-xl"
-                        >
+                        <Text style={styles.resetButton} className="font-norwester text-white text-xl">
                             Reset
                         </Text>
                     </TouchableOpacity>
@@ -488,10 +390,7 @@ const styles = StyleSheet.create({
 
     headerRow: {
         position: 'absolute',
-        top:
-            Platform.OS === 'android'
-                ? StatusBar.currentHeight + hp(2)
-                : hp(5.5),
+        top: Platform.OS === 'android' ? StatusBar.currentHeight + hp(2) : hp(5.5),
         left: wp(4),
         right: wp(4),
         flexDirection: 'row',
