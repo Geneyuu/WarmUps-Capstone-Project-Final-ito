@@ -3,10 +3,7 @@ import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Image, StatusBar, StyleSheet, Text, View } from 'react-native';
 import AppIntroSlider from 'react-native-app-intro-slider';
-import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
 const slides = [
     {
@@ -42,15 +39,8 @@ const Onboarding = () => {
 
     const renderItem = ({ item }) => (
         <View className="flex-1 items-center justify-start bg-white">
-            <Image
-                source={item.image}
-                style={styles.image}
-                resizeMode="cover"
-            />
-            <Text
-                className="font-norwester tracking-tighter w-[65%] leading-[35px]"
-                style={styles.title}
-            >
+            <Image source={item.image} style={styles.image} resizeMode="cover" />
+            <Text className="font-norwester tracking-tighter w-[65%] leading-[35px]" style={styles.title}>
                 {item.title}
             </Text>
             <Text style={styles.text}>{item.text}</Text>
@@ -72,7 +62,7 @@ const Onboarding = () => {
     );
 
     const renderSkipButton = () => (
-        <View className="flex-row items-center justify-center bg-gray-300 px-6 py-3 rounded-full">
+        <View className="flex-row items-center justify-start bg-gray-300 px-6 py-3 rounded-full">
             <Ionicons name="play-skip-forward-outline" size={18} />
             <Text className="font-norwester ml-2">Skip</Text>
         </View>
@@ -83,7 +73,7 @@ const Onboarding = () => {
     };
 
     return (
-        <View className="flex-1 bg-white mb-6">
+        <View className="flex-1 bg-white">
             <StatusBar backgroundColor="#FDAD00" barStyle="light-content" />
             <AppIntroSlider
                 ref={sliderRef}
@@ -113,7 +103,7 @@ export default Onboarding;
 const styles = StyleSheet.create({
     image: {
         width: wp('100%'),
-        height: hp('63%'),
+        height: hp('62%'),
         marginBottom: hp('3%'),
     },
     title: {

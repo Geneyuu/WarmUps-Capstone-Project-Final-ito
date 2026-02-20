@@ -4,6 +4,7 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import * as Progress from 'react-native-progress';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import useExerciseData from '../hooks/useExerciseData';
 import { useLoadFonts } from '../hooks/useLoadFonts';
 
@@ -14,54 +15,56 @@ const Index = () => {
 
     const [progress, setProgress] = useState(0);
 
+    //  Progress animation
     useEffect(() => {
-        const duration = 3500;
+        const duration = 4000;
         const intervalTime = 100;
         const increment = intervalTime / duration;
 
         const interval = setInterval(() => {
             setProgress((prev) => {
                 const next = prev + increment;
-                if (next >= 1) {
-                    clearInterval(interval);
-                    return 1;
-                }
-                return next;
+                return next >= 1 ? 1 : next;
             });
         }, intervalTime);
 
-        // redirect after 3 seconds
-        const timer = setTimeout(() => {
-            router.replace('/Onboarding');
-        }, duration);
-
-        return () => {
-            clearInterval(interval);
-            clearTimeout(timer);
-        };
+        return () => clearInterval(interval);
     }, []);
+
+    //  Navigate ONLY after progress is full
+    useEffect(() => {
+        if (progress >= 1) {
+            const timeout = setTimeout(() => {
+                router.replace('/Onboarding');
+            }, 500);
+
+            return () => clearTimeout(timeout);
+        }
+    }, [progress]);
 
     if (!fontsLoaded) return null;
 
     return (
-        <SafeAreaView className="flex-1 bg-white">
-            <View className="flex-1 justify-center items-center">
-                <View className="items-center gap-5">
+        <SafeAreaView style={styles.container}>
+            <View style={styles.centerContent}>
+                <View style={styles.logoGroup}>
                     <Image source={require('../assets/images/logo/applogo_modified.png')} resizeMode="contain" style={styles.mainLogo} />
-                    <Text className="leading-tight w-64 tracking-tighter text-black font-norwester text-center px-4 py-2 rounded-lg" style={styles.titleText}>
-                        BASKETBALL WARMUPS
-                    </Text>
 
-                    {/* loading bar */}
-                    <Progress.Bar progress={progress} width={wp(40)} height={10} color="orange" borderRadius={0} style={{ marginTop: 12 }} />
+                    <Text style={styles.titleText}>BASKETBALL WARMUPS</Text>
+
+                    <View style={styles.progressWrapper}>
+                        <Progress.Bar progress={progress} width={wp(45)} height={23} color="black" unfilledColor="#e5e5e5" borderWidth={2} borderRadius={4} />
+
+                        <View style={styles.progressOverlay}>
+                            <Text style={styles.progressText}>Loading: {Math.round(progress * 100)}%</Text>
+                        </View>
+                    </View>
                 </View>
             </View>
 
-            <View className="items-center gap-2 pb-5">
+            <View style={styles.footer}>
                 <Image source={require('../assets/images/logo/cvsulogo.png')} resizeMode="contain" style={styles.footerLogo} />
-                <Text className="text-gray-500 text-sm font-norwester" style={styles.footerText}>
-                    Cavite State University
-                </Text>
+                <Text style={styles.footerText}>Cavite State University</Text>
             </View>
         </SafeAreaView>
     );
@@ -70,16 +73,60 @@ const Index = () => {
 export default Index;
 
 const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: 'white',
+    },
+    centerContent: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    logoGroup: {
+        alignItems: 'center',
+        gap: 20,
+    },
     mainLogo: {
         width: wp(40),
         height: wp(40),
     },
     titleText: {
+        width: wp(70),
+        textAlign: 'center',
         fontSize: wp(9),
         lineHeight: wp(9),
+        letterSpacing: -1,
+        fontFamily: 'norwester',
+        color: 'black',
         textShadowColor: 'rgba(0,0,0,0.12)',
         textShadowOffset: { width: 2, height: 4 },
         textShadowRadius: 1,
+    },
+    progressWrapper: {
+        marginTop: 50,
+        position: 'relative',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    progressOverlay: {
+        position: 'absolute',
+        width: '100%',
+        height: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    progressText: {
+        fontSize: wp(4),
+        fontFamily: 'norwester',
+        color: 'white',
+        textShadowColor: 'rgba(0,0,0,1)',
+        textShadowOffset: { width: 2, height: 0 },
+        textShadowRadius: 1,
+    },
+    footer: {
+        alignItems: 'center',
+        paddingBottom: 20,
+        gap: 6,
     },
     footerLogo: {
         width: wp(20),
@@ -87,5 +134,7 @@ const styles = StyleSheet.create({
     },
     footerText: {
         fontSize: wp(3.2),
+        fontFamily: 'norwester',
+        color: '#6b7280',
     },
 });
