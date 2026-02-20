@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSelector } from 'react-redux';
@@ -28,23 +25,14 @@ const HomeIndex = () => {
                     <View className="relative self-start">
                         <Text style={styles.appName}>WarmUps</Text>
 
-                        <Image
-                            source={require('../../../assets/images/logo/applogo_modified.png')}
-                            style={styles.overlayLogo}
-                        />
+                        <Image source={require('../../../assets/images/logo/applogo_modified.png')} style={styles.overlayLogo} />
                     </View>
 
-                    <Text
-                        className="text-gray-600 text-[11px]"
-                        style={styles.subtitle}
-                    >
+                    <Text className="text-gray-600 text-[11px]" style={styles.subtitle}>
                         Cavite State University
                     </Text>
 
-                    <Text
-                        className="text-gray-600 text-[11px]"
-                        style={styles.subtitle}
-                    >
+                    <Text className="text-gray-600 text-[11px]" style={styles.subtitle}>
                         Basketball WarmUp Exercises
                     </Text>
                 </View>
@@ -53,25 +41,14 @@ const HomeIndex = () => {
                 <View className="flex-row items-center mt-0">
                     <View className="items-end mr-1">
                         <Text style={styles.greetingText}>
-                            Hello,{' '}
-                            <Text style={styles.userName}>{userName}</Text>
+                            Hello, <Text style={styles.userName}>{userName}</Text>
                         </Text>
 
                         {/* <Text style={styles.welcomeText}>Welcome Back</Text> */}
                     </View>
 
-                    <TouchableOpacity
-                        activeOpacity={0.8}
-                        onPress={() => setShowProfileModal(true)}
-                    >
-                        <Image
-                            source={
-                                profileImage
-                                    ? { uri: profileImage }
-                                    : require('../../../assets/images/logo/default-logo.webp')
-                            }
-                            style={styles.profileImage}
-                        />
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => setShowProfileModal(true)}>
+                        <Image source={profileImage ? { uri: profileImage } : require('../../../assets/images/logo/default-logo.webp')} style={styles.profileImage} />
                     </TouchableOpacity>
                 </View>
             </View>
@@ -81,11 +58,7 @@ const HomeIndex = () => {
             <Categories />
 
             {/* PROFILE MODAL */}
-            <ProfileModal
-                visible={showProfileModal}
-                onClose={() => setShowProfileModal(false)}
-                userName={userName}
-            />
+            <ProfileModal visible={showProfileModal} onClose={() => setShowProfileModal(false)} userName={userName} />
         </SafeAreaView>
     );
 };
