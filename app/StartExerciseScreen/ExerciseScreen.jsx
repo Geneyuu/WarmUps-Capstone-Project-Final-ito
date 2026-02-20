@@ -102,7 +102,7 @@ const ExerciseScreen = () => {
                         } catch {}
                     }
 
-                    // ⏹ Stop video
+                    // Stop video
                     if (videoRef.current) {
                         await videoRef.current.stopAsync();
                     }
@@ -463,14 +463,14 @@ const styles = StyleSheet.create({
     // },
     overlayRow: {
         flexDirection: 'row',
-        justifyContent: 'space-evenly', // evenly space items
+        justifyContent: 'space-evenly',
         alignItems: 'center',
         width: '100%',
     },
     overlayLabel: {
         color: 'white',
         fontFamily: 'Norwester',
-        fontSize: wp(3.7),
+        fontSize: wp(4),
         textShadowColor: 'rgba(0, 0, 0, 0.7)',
         textShadowOffset: { width: 1, height: 1 },
         textShadowRadius: 2,
@@ -479,13 +479,13 @@ const styles = StyleSheet.create({
     overlayValue: {
         color: '#FFB84D',
         fontFamily: 'Norwester',
-        fontSize: wp(3.7),
+        fontSize: wp(4),
     },
 
     overlayValueBold: {
         color: '#FFB84D',
         fontFamily: 'Norwester',
-        fontSize: wp(3.7),
+        fontSize: wp(4),
     },
 
     exerciseName: {

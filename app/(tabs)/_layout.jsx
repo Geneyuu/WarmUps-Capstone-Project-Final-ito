@@ -22,11 +22,7 @@ function renderTabIcon(props, activeIcon, inactiveIcon) {
                     }}
                 />
             )}
-            <Ionicons
-                name={focused ? activeIcon : inactiveIcon}
-                color={color}
-                size={size}
-            />
+            <Ionicons name={focused ? activeIcon : inactiveIcon} color={color} size={size} />
         </View>
     );
 }
@@ -44,10 +40,7 @@ export default function TabsLayout() {
             <StatusBar style="dark" backgroundColor="white" />
 
             {/* 🔥 START MODAL */}
-            <StartModal
-                isModalVisible={isModalVisible}
-                toggleModal={toggleModal}
-            />
+            <StartModal isModalVisible={isModalVisible} toggleModal={toggleModal} />
 
             {/* TABS */}
             <Tabs
@@ -68,13 +61,11 @@ export default function TabsLayout() {
                         backgroundColor: '#f2f2f2',
                     },
 
-                    // tabBarButton: (props) => (
-                    //     <TouchableOpacity {...props} activeOpacity={0.5} />
-                    // ),
+                    tabBarButton: (props) => <TouchableOpacity {...props} activeOpacity={0.5} />,
 
-                    // unmountOnBlur: false,
-                    // lazy: true,
-                    // detachInactiveScreens: false,
+                    unmountOnBlur: false,
+                    lazy: true,
+                    detachInactiveScreens: false,
                 }}
             >
                 {/* HOME */}
@@ -82,8 +73,7 @@ export default function TabsLayout() {
                     name="Home"
                     options={{
                         title: 'Home',
-                        tabBarIcon: (props) =>
-                            renderTabIcon(props, 'home', 'home-outline'),
+                        tabBarIcon: (props) => renderTabIcon(props, 'home', 'home-outline'),
                     }}
                 />
 
@@ -93,8 +83,7 @@ export default function TabsLayout() {
                     options={{
                         title: 'Search',
                         tabBarItemStyle: { marginRight: 30 },
-                        tabBarIcon: (props) =>
-                            renderTabIcon(props, 'search', 'search-outline'),
+                        tabBarIcon: (props) => renderTabIcon(props, 'search', 'search-outline'),
                     }}
                 />
 
@@ -104,8 +93,7 @@ export default function TabsLayout() {
                     options={{
                         title: 'About-Us',
                         tabBarItemStyle: { marginLeft: 30 },
-                        tabBarIcon: (props) =>
-                            renderTabIcon(props, 'person', 'person-outline'),
+                        tabBarIcon: (props) => renderTabIcon(props, 'person', 'person-outline'),
                     }}
                 />
 
@@ -114,12 +102,7 @@ export default function TabsLayout() {
                     name="Settings"
                     options={{
                         title: 'Settings',
-                        tabBarIcon: (props) =>
-                            renderTabIcon(
-                                props,
-                                'settings',
-                                'settings-outline',
-                            ),
+                        tabBarIcon: (props) => renderTabIcon(props, 'settings', 'settings-outline'),
                     }}
                 />
             </Tabs>
@@ -145,15 +128,8 @@ export default function TabsLayout() {
                         elevation: 5,
                     }}
                 >
-                    <TouchableOpacity
-                        activeOpacity={0.7}
-                        onPress={() => setIsModalVisible(true)}
-                    >
-                        <Ionicons
-                            name="basketball-sharp"
-                            size={65}
-                            color="white"
-                        />
+                    <TouchableOpacity activeOpacity={0.7} onPress={() => setIsModalVisible(true)}>
+                        <Ionicons name="basketball-sharp" size={65} color="white" />
                     </TouchableOpacity>
                 </View>
             </View>

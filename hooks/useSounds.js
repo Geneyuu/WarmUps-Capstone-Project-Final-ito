@@ -10,14 +10,11 @@ const useSounds = () => {
 
         const loadTickSound = async () => {
             try {
-                const { sound } = await Audio.Sound.createAsync(
-                    require('../assets/sounds/ticking-sound-v3.mp3'),
-                    {
-                        isLooping: true,
-                        volume: 1.0,
-                        rate: 0.95,
-                    },
-                );
+                const { sound } = await Audio.Sound.createAsync(require('../assets/sounds/ticking-sound-v3.mp3'), {
+                    isLooping: true,
+                    volume: 1.0,
+                    rate: 0.95,
+                });
 
                 loadedSound = sound;
                 setTickSound(sound);
@@ -32,7 +29,7 @@ const useSounds = () => {
         return () => {
             if (loadedSound) {
                 loadedSound.unloadAsync();
-                console.log('🧹 Tick sound unloaded.');
+                console.log('Tick sound unloaded.');
             }
         };
     }, []);
