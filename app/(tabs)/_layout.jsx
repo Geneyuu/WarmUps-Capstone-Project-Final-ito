@@ -40,7 +40,7 @@ export default function TabsLayout() {
             {/* STATUS BAR */}
             <StatusBar style="dark" backgroundColor="white" />
 
-            {/* 🔥 START MODAL */}
+            {/*  START MODAL */}
             <StartModal isModalVisible={isModalVisible} toggleModal={toggleModal} />
 
             {/* TABS */}

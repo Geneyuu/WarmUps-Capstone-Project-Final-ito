@@ -337,12 +337,12 @@ const ExerciseScreen = () => {
             </View>
             <View style={styles.progressWrapper}>
                 <AnimatedCircularProgress
-                    size={wp(53)}
-                    width={wp(4)}
+                    size={wp(49)}
+                    width={wp(3)}
                     fill={duration > 0 ? ((duration - remainingTime) / duration) * 100 : 0}
                     backgroundColor="#D1D1D1"
                     rotation={0}
-                    lineCap="square"
+                    lineCap="butt"
                     tintColor={dynamicColor}
                 >
                     {() => (
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
 
     videoContainer: {
         width: wp(100),
-        height: hp(52),
+        height: hp(49),
         borderBottomLeftRadius: wp(3),
         borderBottomRightRadius: wp(3),
         overflow: 'hidden',
@@ -470,7 +470,7 @@ const styles = StyleSheet.create({
     overlayLabel: {
         color: 'white',
         fontFamily: 'Norwester',
-        fontSize: wp(4),
+        fontSize: wp(3.5),
         textShadowColor: 'rgba(0, 0, 0, 0.7)',
         textShadowOffset: { width: 1, height: 1 },
         textShadowRadius: 2,
@@ -479,13 +479,13 @@ const styles = StyleSheet.create({
     overlayValue: {
         color: '#FFB84D',
         fontFamily: 'Norwester',
-        fontSize: wp(4),
+        fontSize: wp(3.5),
     },
 
     overlayValueBold: {
         color: '#FFB84D',
         fontFamily: 'Norwester',
-        fontSize: wp(4),
+        fontSize: wp(3.5),
     },
 
     exerciseName: {
@@ -575,11 +575,13 @@ const styles = StyleSheet.create({
         textShadowColor: 'rgba(0,0,0,2)',
         textShadowOffset: { width: 1, height: 1 },
         textShadowRadius: 1,
+        fontSize: wp(4),
     },
     playButtonText: {
         textShadowColor: 'rgba(0,0,0,1)',
         textShadowOffset: { width: 1, height: 1.5 },
         textShadowRadius: 1,
+        fontSize: wp(4),
     },
     progressWrapper: {
         alignItems: 'center',
