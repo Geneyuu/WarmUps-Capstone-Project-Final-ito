@@ -22,7 +22,7 @@ const HomeIndex = () => {
             <View className="flex-row items-center justify-between px-5 my-4">
                 {/* LEFT */}
                 <View>
-                    <View className="relative self-start">
+                    <View style={styles.appNameRelative}>
                         <Text style={styles.appName}>WarmUps</Text>
 
                         <Image source={require('../../../assets/images/logo/applogo_modified.png')} style={styles.overlayLogo} />
@@ -76,24 +76,21 @@ const styles = StyleSheet.create({
         textShadowOffset: { width: 1, height: 1 },
         textShadowRadius: 3,
     },
-
+    appNameRelative: {
+        position: 'relative',
+    },
     overlayLogo: {
         position: 'absolute',
-        width: 45,
-        height: 35,
-        top: -hp(0.9),
-        left: wp(7.4),
+        width: wp(20),
+        height: hp(5),
+        top: -hp(1.5),
+        left: wp(3),
         resizeMode: 'contain',
-
-        // iOS shadow
-        shadowColor: '#000',
-        shadowOffset: { width: -4, height: 0 },
-        shadowOpacity: 0.18,
-        // Android shadow
     },
 
     subtitle: {
         fontFamily: 'Karla-Regular',
+        letterSpacing: -0.5,
     },
 
     /* RIGHT */

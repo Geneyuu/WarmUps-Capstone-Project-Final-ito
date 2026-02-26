@@ -1,62 +1,28 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import {
-    FlatList,
-    Image,
-    Platform,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+import { FlatList, Image, Platform, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
 import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
 
-const ExerciseDynamicCategory = ({
-    title,
-    description,
-    image,
-    exercises,
-    category,
-}) => {
+const ExerciseDynamicCategory = ({ title, description, image, exercises, category }) => {
     const router = useRouter();
 
-    const filteredExercises = category
-        ? exercises.filter((ex) => ex.category.includes(category))
-        : exercises;
+    const filteredExercises = category ? exercises.filter((ex) => ex.category.includes(category)) : exercises;
 
     const renderExerciseItem = ({ item }) => {
         const exerciseAsset = EXERCISE_ASSETS[item.id];
 
         return (
-            <TouchableOpacity
-                className="flex-row items-center justify-between bg-white rounded-xl mb-3 pr-5 shadow-sm"
-                onPress={() => router.push(`/DynamicRoute/${item.id}`)}
-            >
-                <Image
-                    source={exerciseAsset?.image}
-                    resizeMode="cover"
-                    style={styles.exerciseImage}
-                />
+            <TouchableOpacity className="flex-row items-center justify-between bg-white rounded-xl mb-3 pr-5 shadow-sm" onPress={() => router.push(`/DynamicRoute/${item.id}`)}>
+                <Image source={exerciseAsset?.image} resizeMode="cover" style={styles.exerciseImage} />
 
-                <Text
-                    className="flex-1 text-[14px] text-[#111]"
-                    style={{ fontFamily: 'Norwester' }}
-                >
+                <Text className="flex-1 text-[14px] text-[#111]" style={{ fontFamily: 'Norwester' }}>
                     {item.name}
                 </Text>
 
-                <Ionicons
-                    name="chevron-forward-outline"
-                    size={20}
-                    color="#666"
-                />
+                <Ionicons name="chevron-forward-outline" size={20} color="#666" />
             </TouchableOpacity>
         );
     };
@@ -64,44 +30,24 @@ const ExerciseDynamicCategory = ({
     return (
         <View className="flex-1 bg-white">
             {/* HEADER IMAGE */}
-            <Image
-                source={image}
-                resizeMode="cover"
-                style={styles.headerImage}
-            />
+            <Image source={image} resizeMode="cover" style={styles.headerImage} />
 
             {/* BACK BUTTON */}
-            <TouchableOpacity
-                onPress={() => router.back()}
-                className="absolute left-5 bg-black/40 p-2 rounded-full z-10"
-                style={styles.backButton}
-            >
+            <TouchableOpacity onPress={() => router.back()} className="absolute left-5 bg-black/40 p-2 rounded-full z-10" style={styles.backButton}>
                 <Ionicons name="chevron-back-outline" size={28} color="white" />
             </TouchableOpacity>
 
             {/* CONTENT */}
-            <View
-                className="flex-1 bg-[#f2f2f2] rounded-t-[30px]"
-                style={styles.contentContainer}
-            >
-                <Text
-                    className="mt-8 text-[30px] text-[#161616]"
-                    style={styles.title}
-                >
+            <View className="flex-1 bg-[#f2f2f2] rounded-t-[30px]" style={styles.contentContainer}>
+                <Text className="mt-8 text-[30px] text-[#161616]" style={styles.title}>
                     {title}
                 </Text>
 
-                <Text
-                    className="mt-4 text-[#161616]"
-                    style={styles.description}
-                >
+                <Text className="mt-4 text-[#161616]" style={styles.description}>
                     {description}
                 </Text>
 
-                <Text
-                    className="mt-6 mb-3 text-[16px] text-[#333]"
-                    style={styles.sectionTitle}
-                >
+                <Text className="mt-6 mb-3 text-[16px] text-[#333]" style={styles.sectionTitle}>
                     Included exercises:
                 </Text>
 
@@ -110,11 +56,7 @@ const ExerciseDynamicCategory = ({
                     renderItem={renderExerciseItem}
                     keyExtractor={(item) => item.id}
                     showsVerticalScrollIndicator={false}
-                    ListEmptyComponent={
-                        <Text className="text-center mt-5 text-[#555]">
-                            No exercises found for category
-                        </Text>
-                    }
+                    ListEmptyComponent={<Text className="text-center mt-5 text-[#555]">No exercises found for category</Text>}
                 />
             </View>
         </View>
@@ -130,12 +72,11 @@ const styles = StyleSheet.create({
     },
 
     backButton: {
-        top:
-            Platform.OS === 'android' ? StatusBar.currentHeight + hp(1) : hp(6),
+        top: Platform.OS === 'android' ? StatusBar.currentHeight + hp(1) : hp(6),
     },
 
     contentContainer: {
-        marginTop: -hp(4),
+        marginTop: -hp(7),
         paddingHorizontal: wp(8),
     },
 
@@ -149,11 +90,13 @@ const styles = StyleSheet.create({
     title: {
         fontFamily: 'Norwester',
         letterSpacing: -1.5,
+        fontSize: wp('7.5%'),
     },
 
     description: {
         fontFamily: 'Roboto-Regular',
-        lineHeight: 22,
+        lineHeight: 16,
+        fontSize: wp('3.6%'),
     },
 
     sectionTitle: {

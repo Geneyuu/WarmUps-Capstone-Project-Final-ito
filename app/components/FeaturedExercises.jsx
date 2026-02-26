@@ -3,10 +3,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Carousel from 'react-native-reanimated-carousel';
-import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
 import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
 import { exercises } from '../constants/exerciseData';
@@ -31,7 +28,7 @@ const FeaturedExercises = () => {
     if (videosToShow.length === 0) return null;
 
     return (
-        <View className="mt-6">
+        <View className="mt-0">
             <Text className="ml-5 -mb-2 font-norwester" style={styles.heading}>
                 Featured Exercises
             </Text>
@@ -61,24 +58,11 @@ const FeaturedExercises = () => {
                         }
                         style={{ flex: 1 }}
                     >
-                        <View
-                            className="w-full h-full overflow-hidden"
-                            style={styles.videoWrapper}
-                        >
-                            <Video
-                                source={item.video}
-                                style={styles.video}
-                                resizeMode="cover"
-                                shouldPlay={index === currentSlide}
-                                isLooping
-                                isMuted
-                            />
+                        <View className="w-full h-full overflow-hidden" style={styles.videoWrapper}>
+                            <Video source={item.video} style={styles.video} resizeMode="cover" shouldPlay={index === currentSlide} isLooping isMuted />
 
                             <View className="absolute right-3 bottom-3">
-                                <Text
-                                    className="bg-black/50 text-white px-3 py-1 rounded-xl font-norwester"
-                                    style={styles.overlayText}
-                                >
+                                <Text className="bg-black/50 text-white px-3 py-1 rounded-xl font-norwester" style={styles.overlayText}>
                                     {item.name}
                                 </Text>
                             </View>

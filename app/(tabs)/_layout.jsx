@@ -4,10 +4,11 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 
+import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import StartModal from '../components/StartModal';
 
 function renderTabIcon(props, activeIcon, inactiveIcon) {
-    const { focused, color, size } = props;
+    const { focused, color } = props;
 
     return (
         <View style={{ width: '100%', alignItems: 'center' }}>
@@ -15,14 +16,14 @@ function renderTabIcon(props, activeIcon, inactiveIcon) {
                 <View
                     style={{
                         position: 'absolute',
-                        top: -11,
+                        top: -13,
                         width: 40,
                         height: 3,
                         backgroundColor: '#000',
                     }}
                 />
             )}
-            <Ionicons name={focused ? activeIcon : inactiveIcon} color={color} size={size} />
+            <Ionicons name={focused ? activeIcon : inactiveIcon} color={color} size={wp(7)} />
         </View>
     );
 }
@@ -49,9 +50,10 @@ export default function TabsLayout() {
                     tabBarActiveTintColor: '#000',
                     tabBarInactiveTintColor: '#000',
 
+                    tabBarAllowFontScaling: false,
                     tabBarLabelStyle: {
                         fontFamily: 'Norwester',
-                        fontSize: 12,
+                        fontSize: wp(3.1),
                     },
 
                     tabBarStyle: {

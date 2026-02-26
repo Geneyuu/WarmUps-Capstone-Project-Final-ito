@@ -33,13 +33,16 @@ const ProfileModal = ({ visible, onClose }) => {
             const uri = result.assets[0].uri;
 
             // Check file size
+            // Check file size
             try {
                 const fileInfo = await fetch(uri);
                 const blob = await fileInfo.blob();
                 const sizeInMB = blob.size / (1024 * 1024);
 
-                if (sizeInMB > 1) {
-                    alert('Image is too big! Please choose an image under 1 MB.');
+                const MAX_FILE_SIZE_MB = 5;
+
+                if (sizeInMB > MAX_FILE_SIZE_MB) {
+                    alert(`Image is too big! Please choose an image under ${MAX_FILE_SIZE_MB} MB.`);
                     return; // don't set the image
                 }
 
@@ -73,7 +76,7 @@ const ProfileModal = ({ visible, onClose }) => {
     return (
         <Modal visible={visible} transparent animationType="fade" statusBarTranslucent>
             {/* BACKDROP */}
-            <View className="flex-1 bg-black/40 justify-center items-center">
+            <View className="flex-1 bg-black/40 justify-center items-center pb-28">
                 {/* CARD */}
                 <View className="bg-white rounded-2xl items-center relative" style={styles.card}>
                     {/* CLOSE */}
@@ -173,7 +176,7 @@ const styles = StyleSheet.create({
 
     saveText: {
         fontFamily: 'Karla-SemiBold',
-        fontSize: 16,
+        fontSize: wp(4.5),
         color: '#374151',
         letterSpacing: -0.6,
     },

@@ -5,10 +5,7 @@ import * as Speech from 'expo-speech';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
 import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
 import { exercises } from '../constants/exerciseData';
@@ -59,25 +56,12 @@ export default function ExerciseDetails() {
     return (
         <View style={styles.container}>
             <View style={styles.videoContainer}>
-                <Video
-                    source={exercise.video}
-                    style={styles.video}
-                    resizeMode="cover"
-                    isLooping
-                    shouldPlay
-                />
+                <Video source={exercise.video} style={styles.video} resizeMode="cover" isLooping shouldPlay />
 
                 <View style={styles.videoOverlay} />
 
-                <TouchableOpacity
-                    style={styles.backButton}
-                    onPress={() => router.back()}
-                >
-                    <Ionicons
-                        name="chevron-back-outline"
-                        size={wp(7)}
-                        color="#fff"
-                    />
+                <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+                    <Ionicons name="chevron-back-outline" size={wp(7)} color="#fff" />
                 </TouchableOpacity>
             </View>
 
@@ -87,27 +71,11 @@ export default function ExerciseDetails() {
                         <Text style={styles.title}>{exercise.name}</Text>
                     </View>
 
-                    <Text style={styles.description}>
-                        {exercise.description}
-                    </Text>
+                    <Text style={styles.description}>{exercise.description}</Text>
 
-                    <TouchableOpacity
-                        style={styles.readButton}
-                        onPress={handleSpeech}
-                    >
-                        <Ionicons
-                            name={
-                                isSpeaking
-                                    ? 'volume-mute-outline'
-                                    : 'volume-high-outline'
-                            }
-                            size={wp(5)}
-                            color="#fff"
-                            style={styles.soundIcon}
-                        />
-                        <Text style={styles.readButtonText}>
-                            {isSpeaking ? 'Stop Reading' : 'Click to Read'}
-                        </Text>
+                    <TouchableOpacity style={styles.readButton} onPress={handleSpeech}>
+                        <Ionicons name={isSpeaking ? 'volume-mute-outline' : 'volume-high-outline'} size={wp(5)} color="#fff" style={styles.soundIcon} />
+                        <Text style={styles.readButtonText}>{isSpeaking ? 'Stop Reading' : 'Click to Read'}</Text>
                     </TouchableOpacity>
                 </View>
             </View>
@@ -135,7 +103,7 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(0,0,0,0.15)', // adjust opacity here
+        backgroundColor: 'rgba(0,0,0,0.15)',
     },
     backButton: {
         position: 'absolute',
@@ -178,11 +146,11 @@ const styles = StyleSheet.create({
 
     description: {
         fontFamily: 'Karla-Regular',
-        fontSize: wp(4.5),
+        fontSize: wp('3.4%'),
         color: 'black',
         lineHeight: hp(2.5),
-        letterSpacing: -1,
-        textAlign: 'justify',
+        letterSpacing: -0.5,
+        textAlign: 'left',
         width: '100%',
         marginBottom: hp(3),
         textShadowColor: 'rgba(0,0,0,0.1)',
@@ -193,14 +161,14 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         backgroundColor: '#f97316',
-        paddingVertical: hp(2),
-        paddingHorizontal: wp(6),
+        paddingVertical: hp(1.3),
+        paddingHorizontal: wp(5),
         borderRadius: wp(6),
         alignSelf: 'flex-start',
     },
     readButtonText: {
         color: '#fff',
-        fontSize: wp(4),
+        fontSize: wp(3),
         fontWeight: '600',
         fontFamily: 'Karla-Regular',
         textShadowColor: 'rgba(0,0,0,1)',

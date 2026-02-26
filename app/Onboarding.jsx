@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Image, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, StatusBar, StyleSheet, Text, View } from 'react-native';
 import AppIntroSlider from 'react-native-app-intro-slider';
 import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const slides = [
     {
@@ -24,12 +25,6 @@ const slides = [
         text: 'Adjust intensity, rest time, repetitions, and timers — all based on your preference.',
         image: require('../assets/images/exercises/Defensive Slides.jpg'),
     },
-    // {
-    //     key: 'four',
-    //     title: 'Track Your Notes',
-    //     text: 'Click any date on the calendar to add your personal notes for that day!',
-    //     image: require('../assets/images/exercises/Head Turn.jpg'),
-    // },
 ];
 
 const Onboarding = () => {
@@ -38,33 +33,31 @@ const Onboarding = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const renderItem = ({ item }) => (
-        <View className="flex-1 items-center justify-start bg-white">
+        <View style={{ flex: 1, alignItems: 'center', backgroundColor: 'white' }}>
             <Image source={item.image} style={styles.image} resizeMode="cover" />
-            <Text className="font-norwester tracking-tighter w-[65%] leading-[35px]" style={styles.title}>
-                {item.title}
-            </Text>
+            <Text style={styles.title}>{item.title}</Text>
             <Text style={styles.text}>{item.text}</Text>
         </View>
     );
 
     const renderNextButton = () => (
-        <View className="flex-row items-center justify-center bg-black px-9 py-3 rounded-full">
-            <Text className="font-norwester mr-2 text-white">Next</Text>
-            <Ionicons name="arrow-forward" size={18} color="white" />
+        <View style={styles.primaryButton}>
+            <Text style={styles.primaryButtonText}>Next</Text>
+            <Ionicons name="arrow-forward" size={wp('4.5%')} color="white" />
         </View>
     );
 
     const renderDoneButton = () => (
-        <View className="flex-row items-center justify-center bg-black px-9 py-3 rounded-full">
-            <Text className="font-norwester mr-2 text-white">Done</Text>
-            <Ionicons name="checkmark-sharp" size={18} color="white" />
+        <View style={styles.primaryButton}>
+            <Text style={styles.primaryButtonText}>Done</Text>
+            <Ionicons name="checkmark-sharp" size={wp('4.5%')} color="white" />
         </View>
     );
 
     const renderSkipButton = () => (
-        <View className="flex-row items-center justify-start bg-gray-300 px-6 py-3 rounded-full">
-            <Ionicons name="play-skip-forward-outline" size={18} />
-            <Text className="font-norwester ml-2">Skip</Text>
+        <View style={styles.skipButton}>
+            <Ionicons name="play-skip-forward-outline" size={wp('4.5%')} />
+            <Text style={styles.skipText}>Skip</Text>
         </View>
     );
 
@@ -73,8 +66,9 @@ const Onboarding = () => {
     };
 
     return (
-        <View className="flex-1 bg-white">
+        <View style={{ flex: 1, backgroundColor: 'white' }}>
             <StatusBar backgroundColor="#FDAD00" barStyle="light-content" />
+
             <AppIntroSlider
                 ref={sliderRef}
                 data={slides}
@@ -82,18 +76,22 @@ const Onboarding = () => {
                 onDone={() => router.replace('/Home/HomeIndex')}
                 renderNextButton={renderNextButton}
                 renderDoneButton={renderDoneButton}
-                showSkipButton={currentIndex !== slides.length - 1}
                 renderSkipButton={renderSkipButton}
+                showSkipButton={currentIndex !== slides.length - 1}
                 onSkip={handleSkip}
+                onSlideChange={(index) => setCurrentIndex(index)}
+                bottomButton={false}
                 dotStyle={{
-                    width: wp('1.5%'),
-                    height: wp('1.5%'),
-                    borderRadius: wp('0.75%'),
+                    width: wp('1%'),
+                    height: wp('1%'),
+                    borderRadius: wp('1%'),
+                    marginTop: hp('2%'),
                     backgroundColor: '#ccc',
                 }}
-                activeDotStyle={{ backgroundColor: '#000' }}
-                onSlideChange={(index) => setCurrentIndex(index)}
+                activeDotStyle={{ backgroundColor: '#000', marginTop: hp('2%'), width: wp('5%'), height: wp('1.5%') }}
             />
+
+            {Platform.OS === 'android' && <SafeAreaView edges={['bottom']} style={{ backgroundColor: 'white' }} />}
         </View>
     );
 };
@@ -103,18 +101,50 @@ export default Onboarding;
 const styles = StyleSheet.create({
     image: {
         width: wp('100%'),
-        height: hp('62%'),
+        height: hp('60%'),
         marginBottom: hp('3%'),
     },
     title: {
-        fontSize: wp('9%'),
+        fontSize: wp('8%'),
         textAlign: 'center',
-        marginBottom: hp('3%'),
+        marginBottom: hp('2%'),
+        fontFamily: 'Norwester',
+        width: wp('70%'),
     },
     text: {
         fontSize: wp('4%'),
         textAlign: 'center',
         color: '#333',
-        paddingHorizontal: wp('13%'),
+        paddingHorizontal: wp('12%'),
+    },
+    primaryButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: 'black',
+        marginTop: hp('1%'),
+        paddingHorizontal: wp('8%'),
+        paddingVertical: hp('1.3%'),
+        borderRadius: wp('10%'),
+    },
+    primaryButtonText: {
+        color: 'white',
+        marginRight: wp('2%'),
+        fontFamily: 'Norwester',
+        fontSize: wp('4%'),
+    },
+    skipButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#E5E5E5',
+        paddingHorizontal: wp('6%'),
+        paddingVertical: hp('1.3%'),
+        borderRadius: wp('10%'),
+        marginTop: hp('1%'),
+    },
+    skipText: {
+        marginLeft: wp('2%'),
+        fontFamily: 'Norwester',
+        fontSize: wp('4%'),
     },
 });

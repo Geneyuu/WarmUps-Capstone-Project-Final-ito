@@ -1,54 +1,55 @@
 {
-    "expo": {
-        "jsEngine": "hermes",
-        "name": "WarmUps",
-        "slug": "WarmUps-Capstone-Project-Final",
-        "version": "1.0.0",
-        "orientation": "portrait",
-        "icon": "./assets/images/logo/applogo_modified.png",
-        "scheme": "warmupscapstoneprojectfinal",
-        "userInterfaceStyle": "automatic",
-        "newArchEnabled": true,
-        "ios": {
-            "supportsTablet": true
-        },
-        "android": {
-            "adaptiveIcon": {
-                "foregroundImage": "./assets/images/logo/applogo_modified.png",
-                "backgroundColor": "#f2f2f2"
-            },
-            "edgeToEdgeEnabled": true,
-            "predictiveBackGestureEnabled": false,
-            "package": "com.escario13.WarmUpsCapstoneProjectFinal"
-        },
-        "web": {
-            "output": "static",
-            "favicon": "./assets/images/favicon.png",
-            "bundler": "metro"
-        },
-        "plugins": [
-            "expo-router",
-            [
-                "expo-splash-screen",
-                {
-                    "image": "./assets/images/logo/WhiteBackground.png",
-                    "resizeMode": "contain",
-                    "backgroundColor": "#ffffff"
-                }
-            ],
-            "expo-video",
-            "expo-sqlite",
-            "expo-web-browser"
-        ],
-        "experiments": {
-            "typedRoutes": true,
-            "reactCompiler": true
-        },
-        "extra": {
-            "router": {},
-            "eas": {
-                "projectId": "0c484e1b-2334-47f3-b736-ab81620ca696"
-            }
+  "expo": {
+    "jsEngine": "hermes",
+    "name": "WarmUps",
+    "slug": "gene",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/logo/applogo_modified.png",
+    "scheme": "warmupscapstoneprojectfinal",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/logo/applogo_modified.png",
+        "backgroundColor": "#f2f2f2"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.escario13.WarmUpsCapstoneProjectFinal"
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/logo/WhiteBackground.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
         }
-    }
+      ],
+      "expo-video",
+      "expo-sqlite",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "1803bdaf-6e08-4496-b69e-7624e1c453f4"
+      }
+    },
+    "owner": "geneeyuu"
+  }
 }

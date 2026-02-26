@@ -1,12 +1,19 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Progress from 'react-native-progress';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import useExerciseData from '../hooks/useExerciseData';
 import { useLoadFonts } from '../hooks/useLoadFonts';
+
+// Disable font scaling globally
+Text.defaultProps = Text.defaultProps || {};
+Text.defaultProps.allowFontScaling = false;
+
+TextInput.defaultProps = TextInput.defaultProps || {};
+TextInput.defaultProps.allowFontScaling = false;
 
 const Index = () => {
     const router = useRouter();
@@ -53,7 +60,7 @@ const Index = () => {
                     <Text style={styles.titleText}>BASKETBALL WARMUPS</Text>
 
                     <View style={styles.progressWrapper}>
-                        <Progress.Bar progress={progress} width={wp(45)} height={23} color="black" unfilledColor="#e5e5e5" borderWidth={2} borderRadius={4} />
+                        <Progress.Bar progress={progress} width={wp(45)} height={23} color="black" unfilledColor="#e5e5e5" borderWidth={2} borderRadius={1} />
 
                         <View style={styles.progressOverlay}>
                             <Text style={styles.progressText}>Loading: {Math.round(progress * 100)}%</Text>
@@ -120,7 +127,7 @@ const styles = StyleSheet.create({
         fontFamily: 'norwester',
         color: 'white',
         textShadowColor: 'rgba(0,0,0,1)',
-        textShadowOffset: { width: 2, height: 0 },
+        textShadowOffset: { width: 2, height: 1 },
         textShadowRadius: 1,
     },
     footer: {
