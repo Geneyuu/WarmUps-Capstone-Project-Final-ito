@@ -17,7 +17,7 @@ const ExerciseScreen = () => {
     const { type, exercises, intensityValue } = useLocalSearchParams(); // pinasa ko dito yung params para makuha yung specific exercises base sa pinili na exercise type
     const parsedExercises = exercises ? JSON.parse(exercises) : []; // ni convert ko sa parse para maging object value not json
     const [currentIndex, setCurrentIndex] = useState(0);
-    // const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+    // const [isVideoLoaded, setIsVideoLoaded] = useState(false);+++++
     const [isResting, setIsResting] = useState(false);
     const [isSpeaking, setIsSpeaking] = useState(false);
 

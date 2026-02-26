@@ -24,9 +24,9 @@ const ProfileModal = ({ visible, onClose }) => {
 
         const result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
-            allowsEditing: true,
+            allowhjsEditing: true,
             aspect: [1, 1],
-            quality: 0.5,
+            quality: 1,
         });
 
         if (!result.canceled) {
@@ -129,7 +129,6 @@ const styles = StyleSheet.create({
         borderRadius: wp(12.5),
     },
 
-    // 🔤 TEXT STYLES (ALL NORWESTER)
     norwesterText: {
         fontFamily: 'Norwester',
         fontSize: 18,

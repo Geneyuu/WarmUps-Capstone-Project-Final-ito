@@ -15,7 +15,7 @@ const FirstTimeModal = () => {
     const [open, setOpen] = useState(false);
 
     const difficultyItems = [
-        { label: 'Beginner – For users who rarely warm up or are new to basketball', value: 'beginner' },
+        { label: 'Beginner – For users who rarely warm up or new to basketball', value: 'beginner' },
         { label: 'Intermediate – For regular players who warm up sometimes', value: 'intermediate' },
         { label: 'Advanced – For athletes or users who exercise frequently', value: 'advanced' },
     ];

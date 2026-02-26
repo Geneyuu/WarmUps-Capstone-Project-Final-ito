@@ -90,6 +90,7 @@ export const exercises = [
             },
         },
     },
+
     {
         id: 'arm-circles',
         name: 'Arm Circles',

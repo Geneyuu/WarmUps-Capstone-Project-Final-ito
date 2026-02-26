@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
         fontSize: wp(9),
         lineHeight: wp(9),
         letterSpacing: -1,
-        fontFamily: 'norwester',
+        fontFamily: 'Norwester',
         color: 'black',
         textShadowColor: 'rgba(0,0,0,0.12)',
         textShadowOffset: { width: 2, height: 4 },

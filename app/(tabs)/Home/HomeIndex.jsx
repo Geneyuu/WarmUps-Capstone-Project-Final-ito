@@ -121,8 +121,8 @@ const styles = StyleSheet.create({
     },
 
     profileImage: {
-        width: wp(15),
-        height: wp(15),
+        width: wp(11),
+        height: wp(11),
         borderRadius: wp(8),
         resizeMode: 'cover',
         marginRight: 6,
