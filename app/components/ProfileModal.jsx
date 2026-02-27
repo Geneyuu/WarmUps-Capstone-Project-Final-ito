@@ -33,7 +33,6 @@ const ProfileModal = ({ visible, onClose }) => {
             const uri = result.assets[0].uri;
 
             // Check file size
-            // Check file size
             try {
                 const fileInfo = await fetch(uri);
                 const blob = await fileInfo.blob();
@@ -207,3 +206,4 @@ const styles = StyleSheet.create({
         letterSpacing: -0.3,
     },
 });
+//test
