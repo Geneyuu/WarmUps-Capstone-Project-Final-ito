@@ -17,6 +17,9 @@ const ExerciseScreen = () => {
     const { type, exercises, intensityValue } = useLocalSearchParams(); // pinasa ko dito yung params para makuha yung specific exercises base sa pinili na exercise type
     const parsedExercises = exercises ? JSON.parse(exercises) : []; // ni convert ko sa parse para maging object value not json
 
+    const [showStartCountdown, setShowStartCountdown] = useState(false);
+    const [startCountdown, setStartCountdown] = useState(3);
+
     console.log('parsedExercises', parsedExercises);
 
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -56,29 +59,55 @@ const ExerciseScreen = () => {
         dynamicColor = 'green';
     }
 
-    const ttsInitialized = useRef(false);
-
     useEffect(() => {
-        if (Platform.OS === 'android' && !ttsInitialized.current) {
-            ttsInitialized.current = true;
-
-            Speech.speak(' ', {
-                rate: 1.0,
-                pitch: 1.0,
-                onDone: () => Speech.stop(),
-            });
-        }
+        Speech.getAvailableVoicesAsync().then(() => {
+            console.log('TTS Ready');
+        });
     }, []);
 
+    useEffect(() => {
+        if (!showStartCountdown) return;
+
+        Speech.stop();
+
+        Speech.speak('Get Ready', {
+            pitch: 1.0,
+            rate: 1.0,
+        });
+
+        setTimeout(() => {
+            setStartCountdown(3);
+            Speech.speak('3');
+
+            setTimeout(() => {
+                setStartCountdown(2);
+                Speech.speak('2');
+
+                setTimeout(() => {
+                    setStartCountdown(1);
+                    Speech.speak('1');
+
+                    setTimeout(() => {
+                        setStartCountdown(0);
+                        Speech.speak('Go!');
+
+                        setShowStartCountdown(false);
+                        setIsPlaying(true);
+                        videoRef.current?.playAsync();
+                    }, 1000);
+                }, 1000);
+            }, 1000);
+        }, 1000);
+    }, [showStartCountdown]);
+
     const handlePlay = () => {
-        if (videoRef.current) {
-            if (isPlaying) {
-                videoRef.current.pauseAsync();
-            } else {
-                videoRef.current.playAsync();
-            }
-            setIsPlaying(!isPlaying);
+        if (isPlaying) {
+            videoRef.current?.pauseAsync();
+            setIsPlaying(false);
+            return;
         }
+        setShowStartCountdown(true);
+        setStartCountdown(3);
     };
     const handleSpeech = () => {
         if (!currentExercise?.description) return;
@@ -304,7 +333,7 @@ const ExerciseScreen = () => {
             {/* Video Container */}
             <View style={styles.videoContainer}>
                 {videoSource ? (
-                    <Video ref={videoRef} rate={0.8} source={videoSource} resizeMode="cover" isLooping shouldPlay={isPlaying} style={styles.video} />
+                    <Video ref={videoRef} rate={videoSpeed} source={videoSource} resizeMode="cover" isLooping shouldPlay={isPlaying} style={styles.video} />
                 ) : (
                     <Text style={styles.noVideoText}>No video available</Text>
                 )}
@@ -418,6 +447,11 @@ const ExerciseScreen = () => {
                     </TouchableOpacity> */}
                 </View>
             </View>
+            {showStartCountdown && (
+                <View style={styles.startOverlay}>
+                    <Text style={styles.startCountdownText}>{startCountdown}</Text>
+                </View>
+            )}
         </View>
     );
 };
@@ -636,5 +670,22 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         marginTop: hp(-1.6),
+    },
+    startOverlay: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: 'rgba(0,0,0,0.7)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        zIndex: 999,
+    },
+
+    startCountdownText: {
+        fontSize: wp(20),
+        color: 'white',
+        fontFamily: 'Norwester',
     },
 });

@@ -16,13 +16,13 @@ export const exercises = [
                 duration: { min: 30, max: 35 },
                 repetitions: { min: 9, max: 12 },
                 restDuration: { min: 20, max: 25 },
-                speed: 1.9,
-            },
+                speed: 0.9,
+            }, // done
             advanced: {
                 duration: { min: 40, max: 50 },
                 repetitions: { min: 20, max: 25 },
                 restDuration: { min: 15, max: 10 },
-                speed: 2,
+                speed: 0.2,
             },
         },
     },
