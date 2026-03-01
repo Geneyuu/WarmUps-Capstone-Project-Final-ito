@@ -7,27 +7,21 @@ export const exercises = [
             'Slowly turn your head from side to side to improve neck flexibility and mobility. This exercise helps relieve tension in the neck muscles and prepares them for physical activity.',
         intensity: {
             beginner: {
-                recommendedRepetition: 'each side',
-                recommendedDuration: '',
-                duration: { min: 30, max: 35 },
-                repetitions: { min: 10, max: 12 },
-                restDuration: { min: 40, max: 50 },
-                speed: 1.3,
-            },
-            intermediate: {
-                recommendedRepetition: 'each side',
-                recommendedDuration: '',
-                duration: { min: 35, max: 40 },
-                repetitions: { min: 15, max: 20 },
+                duration: { min: 20, max: 25 },
+                repetitions: { min: 5, max: 8 },
                 restDuration: { min: 25, max: 30 },
-                speed: 1.5,
+                speed: 1,
+            }, // done
+            intermediate: {
+                duration: { min: 30, max: 35 },
+                repetitions: { min: 9, max: 12 },
+                restDuration: { min: 20, max: 25 },
+                speed: 1.9,
             },
             advanced: {
-                recommendedRepetition: 'each side',
-                recommendedDuration: '',
                 duration: { min: 40, max: 50 },
                 repetitions: { min: 20, max: 25 },
-                restDuration: { min: 10, max: 15 },
+                restDuration: { min: 15, max: 10 },
                 speed: 2,
             },
         },

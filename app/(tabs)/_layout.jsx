@@ -16,14 +16,14 @@ function renderTabIcon(props, activeIcon, inactiveIcon) {
                 <View
                     style={{
                         position: 'absolute',
-                        top: -13,
+                        top: -10,
                         width: 40,
                         height: 3,
                         backgroundColor: '#000',
                     }}
                 />
             )}
-            <Ionicons name={focused ? activeIcon : inactiveIcon} color={color} size={wp(7)} />
+            <Ionicons name={focused ? activeIcon : inactiveIcon} color={color} size={wp(6)} />
         </View>
     );
 }
@@ -57,9 +57,9 @@ export default function TabsLayout() {
                     },
 
                     tabBarStyle: {
-                        height: 95,
+                        height: 100,
                         paddingBottom: 0,
-                        paddingTop: 5,
+                        paddingTop: 0,
                         backgroundColor: '#f2f2f2',
                     },
 
@@ -120,10 +120,10 @@ export default function TabsLayout() {
             >
                 <View
                     style={{
-                        width: 64,
-                        height: 120,
-                        borderTopLeftRadius: 32,
-                        borderTopRightRadius: 32,
+                        width: 55,
+                        height: 115,
+                        borderTopLeftRadius: 33,
+                        borderTopRightRadius: 33,
                         backgroundColor: 'black',
                         justifyContent: 'flex-start',
                         alignItems: 'center',
@@ -131,7 +131,7 @@ export default function TabsLayout() {
                     }}
                 >
                     <TouchableOpacity activeOpacity={0.7} onPress={() => setIsModalVisible(true)}>
-                        <Ionicons name="basketball-sharp" size={65} color="white" />
+                        <Ionicons name="basketball-sharp" size={55} color="white" />
                     </TouchableOpacity>
                 </View>
             </View>

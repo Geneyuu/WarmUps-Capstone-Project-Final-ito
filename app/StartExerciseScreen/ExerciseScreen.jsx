@@ -291,9 +291,10 @@ const ExerciseScreen = () => {
     return (
         <View style={styles.container}>
             {/* Header */}
+            <StatusBar backgroundColor="#FDAD00" barStyle="light-content" />
             <View style={styles.headerRow}>
                 <TouchableOpacity style={styles.backButton} onPress={handleBackPress}>
-                    <Ionicons name="chevron-back-outline" size={28} color="white" />
+                    <Ionicons name="chevron-back-outline" size={20} color="white" />
                 </TouchableOpacity>
                 <Text style={styles.progress}>
                     Exercises: {currentIndex + 1} of {parsedExercises.length}
@@ -303,7 +304,7 @@ const ExerciseScreen = () => {
             {/* Video Container */}
             <View style={styles.videoContainer}>
                 {videoSource ? (
-                    <Video ref={videoRef} rate={0.8} source={videoSource} resizeMode="cover" isLooping shouldPlay={isPlaying} style={styles.video} useNativeControls />
+                    <Video ref={videoRef} rate={0.8} source={videoSource} resizeMode="cover" isLooping shouldPlay={isPlaying} style={styles.video} />
                 ) : (
                     <Text style={styles.noVideoText}>No video available</Text>
                 )}
@@ -375,18 +376,46 @@ const ExerciseScreen = () => {
                     )}
                 </AnimatedCircularProgress>
                 <View style={styles.controlsContainer}>
+                    {/* PLAY / PAUSE */}
                     <TouchableOpacity style={[styles.controlButton, isPlaying ? styles.playing : styles.paused]} onPress={handlePlay}>
                         <Ionicons name={isPlaying ? 'pause' : 'play'} size={wp(5)} color="white" />
                         <Text className="font-norwester text-white text-xl" style={styles.playButtonText}>
                             {isPlaying ? 'PAUSE' : 'PLAY'}
                         </Text>
                     </TouchableOpacity>
+
+                    {/* RESET */}
                     <TouchableOpacity style={styles.resetControlButton} onPress={handleResetWorkout}>
                         <Ionicons name="refresh" size={wp(5)} color="white" />
                         <Text style={styles.resetButton} className="font-norwester text-white text-xl">
                             Reset
                         </Text>
                     </TouchableOpacity>
+
+                    {/* NEXT */}
+                    {/*            <TouchableOpacity
+                        style={[styles.controlButton, { backgroundColor: 'blue', paddingHorizontal: wp(5) }]}
+                        onPress={() => {
+                            Alert.alert('Skip Exercise?', 'Make sure you finished performing this exercise. Do you want go take a rest?', [
+                                {
+                                    text: 'Cancel',
+                                    style: 'cancel',
+                                },
+                                {
+                                    text: 'Yes',
+                                    style: 'destructive',
+                                    onPress: async () => {
+                                        // Stop video & speech
+                                        setIsPlaying(false);
+                                        setIsResting(true);
+                                    },
+                                },
+                            ]);
+                        }}
+                    >
+                        <Ionicons name="play-skip-forward-outline" size={wp(5)} color="white" />
+                        <Text style={[styles.playButtonText, { fontSize: wp(3.5) }]}>NEXT</Text>
+                    </TouchableOpacity> */}
                 </View>
             </View>
         </View>
@@ -445,7 +474,7 @@ const styles = StyleSheet.create({
 
     videoContainer: {
         width: wp(100),
-        height: hp(49),
+        height: hp(48),
         borderBottomLeftRadius: wp(3),
         borderBottomRightRadius: wp(3),
         overflow: 'hidden',
@@ -563,7 +592,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-around',
         margnTop: 1,
-        gap: 50,
+        gap: 45,
     },
     controlButton: {
         flexDirection: 'row',

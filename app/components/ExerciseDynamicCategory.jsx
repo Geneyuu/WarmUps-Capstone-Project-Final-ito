@@ -34,7 +34,7 @@ const ExerciseDynamicCategory = ({ title, description, image, exercises, categor
 
             {/* BACK BUTTON */}
             <TouchableOpacity onPress={() => router.back()} className="absolute left-5 bg-black/40 p-2 rounded-full z-10" style={styles.backButton}>
-                <Ionicons name="chevron-back-outline" size={28} color="white" />
+                <Ionicons name="chevron-back-outline" size={20} color="white" />
             </TouchableOpacity>
 
             {/* CONTENT */}

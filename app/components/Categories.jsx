@@ -1,17 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import {
-    ImageBackground,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from 'react-native';
-import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import { ImageBackground, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
 const categoryData = [
     {
@@ -40,13 +30,7 @@ const categoryData = [
     },
 ];
 
-const CategoryCard = ({
-    title,
-    exercises,
-    imageUri,
-    isRecommended,
-    navigationPath,
-}) => {
+const CategoryCard = ({ title, exercises, imageUri, isRecommended, navigationPath }) => {
     const router = useRouter();
     const [disabled, setDisabled] = useState(false);
 
@@ -58,17 +42,8 @@ const CategoryCard = ({
     };
 
     return (
-        <TouchableOpacity
-            style={styles.cardWrapper}
-            activeOpacity={0.85}
-            onPress={handlePress}
-            disabled={disabled}
-        >
-            <ImageBackground
-                source={imageUri}
-                style={styles.card}
-                imageStyle={styles.image}
-            >
+        <TouchableOpacity style={styles.cardWrapper} activeOpacity={0.85} onPress={handlePress} disabled={disabled}>
+            <ImageBackground source={imageUri} style={styles.card} imageStyle={styles.image}>
                 <View style={styles.overlay} />
 
                 {isRecommended && (
@@ -94,14 +69,7 @@ const Categories = () => {
             <ScrollView showsVerticalScrollIndicator={false}>
                 <View style={styles.grid}>
                     {categoryData.map((item, index) => (
-                        <CategoryCard
-                            key={index}
-                            title={item.title}
-                            exercises={item.exercises}
-                            imageUri={item.imageUri}
-                            isRecommended={index === 0}
-                            navigationPath={item.navigationPath}
-                        />
+                        <CategoryCard key={index} title={item.title} exercises={item.exercises} imageUri={item.imageUri} isRecommended={index === 0} navigationPath={item.navigationPath} />
                     ))}
                 </View>
             </ScrollView>
@@ -120,7 +88,6 @@ const styles = StyleSheet.create({
 
     sectionTitle: {
         fontSize: wp(4.5),
-        marginBottom: hp(1.5),
         fontFamily: 'Norwester',
     },
 
@@ -131,7 +98,7 @@ const styles = StyleSheet.create({
 
     cardWrapper: {
         width: '50%',
-        padding: wp(1.5),
+        padding: wp(1.1),
         zIndex: 50,
     },
 

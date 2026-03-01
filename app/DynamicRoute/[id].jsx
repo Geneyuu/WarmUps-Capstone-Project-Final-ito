@@ -61,7 +61,7 @@ export default function ExerciseDetails() {
                 <View style={styles.videoOverlay} />
 
                 <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-                    <Ionicons name="chevron-back-outline" size={wp(7)} color="#fff" />
+                    <Ionicons name="chevron-back-outline" size={20} color="#fff" />
                 </TouchableOpacity>
             </View>
 
