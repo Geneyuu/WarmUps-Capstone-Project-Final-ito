@@ -16,6 +16,9 @@ const ExerciseScreen = () => {
     const { tickSound, soundsLoaded } = useSounds(); // para sa sound
     const { type, exercises, intensityValue } = useLocalSearchParams(); // pinasa ko dito yung params para makuha yung specific exercises base sa pinili na exercise type
     const parsedExercises = exercises ? JSON.parse(exercises) : []; // ni convert ko sa parse para maging object value not json
+
+    console.log('parsedExercises', parsedExercises);
+
     const [currentIndex, setCurrentIndex] = useState(0);
     // const [isVideoLoaded, setIsVideoLoaded] = useState(false);+++++
     const [isResting, setIsResting] = useState(false);
@@ -24,6 +27,9 @@ const ExerciseScreen = () => {
     const videoRef = useRef(null);
     const currentExercise = parsedExercises[currentIndex];
     const intensity = currentExercise?.selectedIntensity; // kaya may selectedIntensity dito galing yon sa parsedExerices na ang root ay galing parin sa params na exercises para rekta kunin nalang makuha yung value ng duration, rest at restimer
+
+    const videoSpeed = intensity?.speed || 1;
+    console.log('this is videoSpeed', videoSpeed);
 
     const duration = intensity?.duration?.min || 0;
     const restDuration = intensity?.restDuration?.min || 0;
@@ -49,6 +55,20 @@ const ExerciseScreen = () => {
     } else {
         dynamicColor = 'green';
     }
+
+    const ttsInitialized = useRef(false);
+
+    useEffect(() => {
+        if (Platform.OS === 'android' && !ttsInitialized.current) {
+            ttsInitialized.current = true;
+
+            Speech.speak(' ', {
+                rate: 1.0,
+                pitch: 1.0,
+                onDone: () => Speech.stop(),
+            });
+        }
+    }, []);
 
     const handlePlay = () => {
         if (videoRef.current) {
@@ -242,7 +262,7 @@ const ExerciseScreen = () => {
         // Countdown when 5 seconds remaining
         if (isPlaying && !isResting && remainingTime <= 5 && remainingTime > 0) {
             Speech.speak(remainingTime.toString(), {
-                pitch: 0.9,
+                pitch: 1.0,
                 rate: 1.0,
             });
         }
@@ -250,7 +270,7 @@ const ExerciseScreen = () => {
         // Say Time's Up
         if (isPlaying && !isResting && remainingTime === 0) {
             Speech.speak("Time's up", {
-                pitch: 0.9,
+                pitch: 1.0,
                 rate: 1.0,
             });
         }
@@ -283,7 +303,7 @@ const ExerciseScreen = () => {
             {/* Video Container */}
             <View style={styles.videoContainer}>
                 {videoSource ? (
-                    <Video ref={videoRef} source={videoSource} resizeMode="cover" isLooping shouldPlay={isPlaying} style={styles.video} />
+                    <Video ref={videoRef} rate={0.8} source={videoSource} resizeMode="cover" isLooping shouldPlay={isPlaying} style={styles.video} useNativeControls />
                 ) : (
                     <Text style={styles.noVideoText}>No video available</Text>
                 )}
