@@ -20,9 +20,9 @@ export const exercises = [
             }, // done
             advanced: {
                 duration: { min: 40, max: 50 },
-                repetitions: { min: 20, max: 25 },
-                restDuration: { min: 15, max: 10 },
-                speed: 0.2,
+                repetitions: { min: 15, max: 20 },
+                restDuration: { min: 15, max: 20 },
+                speed: 1.05,
             },
         },
     },

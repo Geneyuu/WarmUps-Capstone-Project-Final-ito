@@ -50,7 +50,7 @@ const ExerciseScreen = () => {
     const progressPercentage = duration > 0 ? ((duration - remainingTime) / duration) * 100 : 0;
 
     let dynamicColor = 'green';
-    const [selectedVoice, setSelectedVoice] = useState(null);
+    // const [selectedVoice, setSelectedVoice] = useState(null);
 
     if (progressPercentage >= 70) {
         dynamicColor = 'red';
@@ -69,46 +69,47 @@ const ExerciseScreen = () => {
         warmUpTTS();
     }, []);
 
+    // useEffect(() => {
+    //     const loadVoice = async () => {
+    //         const voices = await Speech.getAvailableVoicesAsync();
+
+    //         const englishVoice = voices.find((v) => v.language === 'en-US');
+
+    //         if (englishVoice) {
+    //             setSelectedVoice(englishVoice.identifier);
+    //         }
+    //     };
+
+    //     loadVoice();
+    // }, []);
+
     useEffect(() => {
-        const loadVoice = async () => {
-            const voices = await Speech.getAvailableVoicesAsync();
-
-            const englishVoice = voices.find((v) => v.language === 'en-US');
-
-            if (englishVoice) {
-                setSelectedVoice(englishVoice.identifier);
-            }
-        };
-
-        loadVoice();
-    }, []);
-
-    useEffect(() => {
-        if (!showStartCountdown) return;
+        if (!showStartCountdown || isResting) return;
 
         Speech.stop();
 
+        console.log('Starting countdown TTS');
+
         Speech.speak('Get Ready', {
-            voice: selectedVoice,
             rate: 1.0,
             pitch: 1.0,
         });
 
         setTimeout(() => {
             setStartCountdown(3);
-            Speech.speak('3');
+            Speech.speak('3', { pitch: 1.0, volume: 1.0 });
 
             setTimeout(() => {
                 setStartCountdown(2);
-                Speech.speak('2');
+                Speech.speak('2', { pitch: 1.0, volume: 1.0 });
 
                 setTimeout(() => {
                     setStartCountdown(1);
-                    Speech.speak('1');
+                    Speech.speak('1', { pitch: 1.0, volume: 1.0 });
 
                     setTimeout(() => {
                         setStartCountdown(0);
-                        Speech.speak('Go!');
+                        Speech.speak('Go!', { pitch: 1.0, volume: 1.0 });
 
                         setShowStartCountdown(false);
                         setIsPlaying(true);
@@ -117,7 +118,7 @@ const ExerciseScreen = () => {
                 }, 1000);
             }, 1000);
         }, 1000);
-    }, [showStartCountdown]);
+    }, [showStartCountdown, isResting]);
 
     const handlePlay = () => {
         if (isPlaying) {

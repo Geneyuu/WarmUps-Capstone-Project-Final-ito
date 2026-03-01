@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import * as Speech from 'expo-speech';
 import { useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Progress from 'react-native-progress';
@@ -22,7 +23,40 @@ const Index = () => {
 
     const [progress, setProgress] = useState(0);
 
-    //  Progress animation
+    // TTS WARM UP (para walang delay later)
+    useEffect(() => {
+        const warmUpTTS = async () => {
+            try {
+                console.log(' Starting TTS warmup...');
+
+                const voices = await Speech.getAvailableVoicesAsync();
+                console.log('Available voices count:', voices.length);
+
+                const preferredVoice = voices.find((v) => v.language === 'en-US') || voices.find((v) => v.language?.startsWith('en')) || voices[0];
+
+                if (preferredVoice) {
+                    console.log('Selected voice:', preferredVoice.name);
+                    console.log('Language:', preferredVoice.language);
+                    console.log('Identifier:', preferredVoice.identifier);
+
+                    Speech.speak(' ', {
+                        voice: preferredVoice.identifier,
+                        volume: 0,
+                    });
+
+                    console.log(' TTS Warmup triggered successfully');
+                } else {
+                    console.log(' No voice found');
+                }
+            } catch (e) {
+                console.log(' TTS warmup error:', e);
+            }
+        };
+
+        warmUpTTS();
+    }, []);
+
+    // Progress animation
     useEffect(() => {
         const duration = 4000;
         const intervalTime = 100;
@@ -38,7 +72,7 @@ const Index = () => {
         return () => clearInterval(interval);
     }, []);
 
-    //  Navigate ONLY after progress is full
+    // Navigate after progress full
     useEffect(() => {
         if (progress >= 1) {
             const timeout = setTimeout(() => {
@@ -124,7 +158,7 @@ const styles = StyleSheet.create({
     },
     progressText: {
         fontSize: wp(4),
-        fontFamily: 'norwester',
+        fontFamily: 'Norwester',
         color: 'white',
         textShadowColor: 'rgba(0,0,0,1)',
         textShadowOffset: { width: 2, height: 1 },
@@ -141,7 +175,7 @@ const styles = StyleSheet.create({
     },
     footerText: {
         fontSize: wp(3.2),
-        fontFamily: 'norwester',
+        fontFamily: 'Norwester',
         color: '#6b7280',
     },
 });
