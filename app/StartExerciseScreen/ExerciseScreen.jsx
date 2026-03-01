@@ -50,6 +50,7 @@ const ExerciseScreen = () => {
     const progressPercentage = duration > 0 ? ((duration - remainingTime) / duration) * 100 : 0;
 
     let dynamicColor = 'green';
+    const [selectedVoice, setSelectedVoice] = useState(null);
 
     if (progressPercentage >= 70) {
         dynamicColor = 'red';
@@ -60,9 +61,26 @@ const ExerciseScreen = () => {
     }
 
     useEffect(() => {
-        Speech.getAvailableVoicesAsync().then(() => {
-            console.log('TTS Ready');
-        });
+        const warmUpTTS = async () => {
+            await Speech.stop();
+            Speech.speak(' ', { volume: 0 });
+        };
+
+        warmUpTTS();
+    }, []);
+
+    useEffect(() => {
+        const loadVoice = async () => {
+            const voices = await Speech.getAvailableVoicesAsync();
+
+            const englishVoice = voices.find((v) => v.language === 'en-US');
+
+            if (englishVoice) {
+                setSelectedVoice(englishVoice.identifier);
+            }
+        };
+
+        loadVoice();
     }, []);
 
     useEffect(() => {
@@ -71,8 +89,9 @@ const ExerciseScreen = () => {
         Speech.stop();
 
         Speech.speak('Get Ready', {
-            pitch: 1.0,
+            voice: selectedVoice,
             rate: 1.0,
+            pitch: 1.0,
         });
 
         setTimeout(() => {
@@ -109,6 +128,7 @@ const ExerciseScreen = () => {
         setShowStartCountdown(true);
         setStartCountdown(3);
     };
+
     const handleSpeech = () => {
         if (!currentExercise?.description) return;
 
