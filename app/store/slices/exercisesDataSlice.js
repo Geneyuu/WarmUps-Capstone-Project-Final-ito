@@ -31,12 +31,7 @@ const exercisesDataSlice = createSlice({
     },
 });
 
-export const {
-    setExercises,
-    setIntensityValue,
-    updateExerciseIntensityValue,
-    resetExercisesData,
-} = exercisesDataSlice.actions;
+export const { setExercises, setIntensityValue, updateExerciseIntensityValue, resetExercisesData } = exercisesDataSlice.actions;
 
 export default exercisesDataSlice.reducer;
 //testing

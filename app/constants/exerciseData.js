@@ -23,7 +23,7 @@ export const exercises = [
                 repetitions: { min: 15, max: 20 },
                 restDuration: { min: 15, max: 20 },
                 speed: 1.05,
-            },
+            }, //done
         },
     },
     {
@@ -35,25 +35,22 @@ export const exercises = [
             'Reach both arms overhead and stretch upward to elongate your spine and engage your core muscles. This stretch improves posture and helps relieve tension in your upper back and shoulders.',
         intensity: {
             beginner: {
-                recommendedRepetition: '',
-                recommendedDuration: 'hold',
                 duration: { min: 20, max: 25 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 40, max: 50 },
-            },
-            intermediate: {
-                recommendedRepetition: '',
-                recommendedDuration: 'hold',
-                duration: { min: 10, max: 15 },
                 repetitions: { min: 0, max: 0 },
                 restDuration: { min: 25, max: 30 },
+                speed: 0.7,
+            },
+            intermediate: {
+                duration: { min: 25, max: 30 },
+                repetitions: { min: 0, max: 0 },
+                restDuration: { min: 15, max: 20 },
+                speed: 0.8,
             },
             advanced: {
-                recommendedRepetition: '',
-                recommendedDuration: 'hold',
-                duration: { min: 20, max: 25 },
+                duration: { min: 30, max: 35 },
                 repetitions: { min: 0, max: 0 },
                 restDuration: { min: 10, max: 15 },
+                speed: 0.9,
             },
         },
     },
@@ -65,22 +62,16 @@ export const exercises = [
             'Roll your shoulders in circular motions to loosen up the shoulder joints and improve range of motion. This exercise helps reduce stiffness and prepares your upper body for more intense movements.',
         intensity: {
             beginner: {
-                recommendedRepetition: '',
-                recommendedDuration: 'hold',
                 duration: { min: 15, max: 20 },
                 repetitions: { min: 8, max: 13 },
                 restDuration: { min: 40, max: 50 },
             },
             intermediate: {
-                recommendedRepetition: '',
-                recommendedDuration: 'hold',
                 duration: { min: 20, max: 25 },
                 repetitions: { min: 13, max: 18 },
                 restDuration: { min: 25, max: 30 },
             },
             advanced: {
-                recommendedRepetition: '',
-                recommendedDuration: 'hold',
                 duration: { min: 25, max: 30 },
                 repetitions: { min: 12, max: 15 },
                 restDuration: { min: 10, max: 15 },
@@ -97,22 +88,16 @@ export const exercises = [
             'Extend your arms and make controlled circular motions to warm up your shoulder joints and improve flexibility. This exercise increases blood flow to your arms and shoulders while enhancing coordination.',
         intensity: {
             beginner: {
-                recommendedRepetition: '',
-                recommendedDuration: 'hold',
                 duration: { min: 20, max: 25 },
                 repetitions: { min: 10, max: 15 },
                 restDuration: { min: 40, max: 50 },
             },
             intermediate: {
-                recommendedRepetition: '',
-                recommendedDuration: 'hold',
                 duration: { min: 25, max: 30 },
                 repetitions: { min: 15, max: 20 },
                 restDuration: { min: 25, max: 30 },
             },
             advanced: {
-                recommendedRepetition: '',
-                recommendedDuration: 'hold',
                 duration: { min: 30, max: 35 },
                 repetitions: { min: 20, max: 25 },
                 restDuration: { min: 10, max: 15 },

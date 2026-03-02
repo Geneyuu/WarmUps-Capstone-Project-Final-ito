@@ -20,7 +20,7 @@ const ExerciseScreen = () => {
     const [showStartCountdown, setShowStartCountdown] = useState(false);
     const [startCountdown, setStartCountdown] = useState(3);
 
-    console.log('parsedExercises', parsedExercises);
+    // console.log('parsedExercises', parsedExercises);
 
     const [currentIndex, setCurrentIndex] = useState(0);
     // const [isVideoLoaded, setIsVideoLoaded] = useState(false);+++++
@@ -690,7 +690,7 @@ const styles = StyleSheet.create({
     progressWrapper: {
         alignItems: 'center',
         justifyContent: 'center',
-        marginTop: hp(-1.6),
+        marginTop: hp(-0.5),
     },
     startOverlay: {
         position: 'absolute',
