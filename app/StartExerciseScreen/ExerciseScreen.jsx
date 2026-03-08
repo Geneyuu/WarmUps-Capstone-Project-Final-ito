@@ -18,12 +18,10 @@ const ExerciseScreen = () => {
     const parsedExercises = exercises ? JSON.parse(exercises) : []; // ni convert ko sa parse para maging object value not json
 
     const [showStartCountdown, setShowStartCountdown] = useState(false);
-    const [startCountdown, setStartCountdown] = useState(3);
-
-    // console.log('parsedExercises', parsedExercises);
+    const [startCountdown, setStartCountdown] = useState(0);
+    const [remainingReps, setRemainingReps] = useState(0);
 
     const [currentIndex, setCurrentIndex] = useState(0);
-    // const [isVideoLoaded, setIsVideoLoaded] = useState(false);+++++
     const [isResting, setIsResting] = useState(false);
     const [isSpeaking, setIsSpeaking] = useState(false);
 
@@ -69,19 +67,12 @@ const ExerciseScreen = () => {
         warmUpTTS();
     }, []);
 
-    // useEffect(() => {
-    //     const loadVoice = async () => {
-    //         const voices = await Speech.getAvailableVoicesAsync();
-
-    //         const englishVoice = voices.find((v) => v.language === 'en-US');
-
-    //         if (englishVoice) {
-    //             setSelectedVoice(englishVoice.identifier);
-    //         }
-    //     };
-
-    //     loadVoice();
-    // }, []);
+    // Reset remainingTime and repetitions when exercise changes
+    useEffect(() => {
+        const currentIntensity = parsedExercises[currentIndex]?.selectedIntensity;
+        setRemainingTime(currentIntensity?.duration?.min || 0);
+        setRemainingReps(currentIntensity?.repetitions?.min || 0);
+    }, [currentIndex]);
 
     useEffect(() => {
         if (!showStartCountdown || isResting) return;
@@ -187,6 +178,7 @@ const ExerciseScreen = () => {
                     const firstDuration = firstExercise?.duration?.min || 0;
 
                     setRemainingTime(firstDuration);
+                    setRemainingReps(intensity?.repetitions?.min || 0);
                 },
             },
         ]);
@@ -354,14 +346,36 @@ const ExerciseScreen = () => {
             {/* Video Container */}
             <View style={styles.videoContainer}>
                 {videoSource ? (
-                    <Video ref={videoRef} rate={videoSpeed} source={videoSource} resizeMode="cover" isLooping shouldPlay={isPlaying} style={styles.video} />
+                    <Video
+                        ref={videoRef}
+                        rate={videoSpeed}
+                        source={videoSource}
+                        resizeMode="cover"
+                        isLooping={false} // detect finish
+                        shouldPlay={isPlaying}
+                        onPlaybackStatusUpdate={(status) => {
+                            if (status.didJustFinish) {
+                                setRemainingReps((prev) => {
+                                    if (prev > 1) {
+                                        videoRef.current?.replayAsync();
+                                        return prev - 1;
+                                    } else {
+                                        // last repetition finished or zero
+                                        videoRef.current?.replayAsync(); // replay kahit zero
+                                        return 0;
+                                    }
+                                });
+                            }
+                        }}
+                        style={styles.video}
+                    />
                 ) : (
                     <Text style={styles.noVideoText}>No video available</Text>
                 )}
 
                 <View style={styles.overlayCategoryIntensity}>
                     <Text style={styles.categoryText}>
-                        Category: <Text style={styles.categoryValueText}>{type.toUpperCase()}</Text>
+                        Exercise Type: <Text style={styles.categoryValueText}>{type.toUpperCase()} EXERCISES</Text>
                     </Text>
                     <Text style={styles.categoryText}>
                         WarmUp Intensity: <Text style={styles.categoryValueText}>{intensityValue.toUpperCase()}</Text>
@@ -377,14 +391,16 @@ const ExerciseScreen = () => {
                             </Text>
                         </View>
 
-                        {intensity?.repetitions?.min != null && intensity?.repetitions?.min > 0 && (
+                        {remainingReps != null && intensity?.repetitions?.min != null && intensity?.repetitions?.min > 0 && (
                             <View style={{ alignItems: 'center' }}>
                                 <Text style={styles.overlayLabel}>
-                                    Repetitions: <Text style={styles.overlayValueBold}>{intensity.repetitions.min} reps</Text>
+                                    Repetitions:{' '}
+                                    <Text style={styles.overlayValueRepetitions} className="animate-pulse">
+                                        {remainingReps} reps
+                                    </Text>
                                 </Text>
                             </View>
                         )}
-
                         <View style={{ alignItems: 'center' }}>
                             <Text style={styles.overlayLabel}>
                                 Rest: <Text style={styles.overlayValueBold}>{intensity?.restDuration?.min || 0} secs</Text>
@@ -551,9 +567,9 @@ const styles = StyleSheet.create({
 
     bottomOverlay: {
         position: 'absolute',
-        bottom: hp(2),
-        left: wp(5),
-        right: wp(5),
+        bottom: hp(1),
+        left: wp(3),
+        right: wp(3),
         backgroundColor: 'rgba(0,0,0,0.5)',
         paddingVertical: hp(1),
         paddingHorizontal: wp(3),
@@ -574,7 +590,7 @@ const styles = StyleSheet.create({
     overlayLabel: {
         color: 'white',
         fontFamily: 'Norwester',
-        fontSize: wp(3.5),
+        fontSize: wp(3),
         textShadowColor: 'rgba(0, 0, 0, 0.7)',
         textShadowOffset: { width: 1, height: 1 },
         textShadowRadius: 2,
@@ -583,13 +599,18 @@ const styles = StyleSheet.create({
     overlayValue: {
         color: '#FFB84D',
         fontFamily: 'Norwester',
-        fontSize: wp(3.5),
+        fontSize: wp(4),
+    },
+    overlayValueRepetitions: {
+        color: '#FFB84D',
+        fontFamily: 'Norwester',
+        fontSize: wp(4.5),
     },
 
     overlayValueBold: {
         color: '#FFB84D',
         fontFamily: 'Norwester',
-        fontSize: wp(3.5),
+        fontSize: wp(4),
     },
 
     exerciseName: {
