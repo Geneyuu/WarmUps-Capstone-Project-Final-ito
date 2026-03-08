@@ -15,9 +15,18 @@ const FirstTimeModal = () => {
     const [open, setOpen] = useState(false);
 
     const difficultyItems = [
-        { label: 'Beginner – For users who rarely warm up or new to basketball', value: 'beginner' },
-        { label: 'Intermediate – For regular players who warm up sometimes', value: 'intermediate' },
-        { label: 'Advanced – For athletes or users who exercise frequently', value: 'advanced' },
+        {
+            label: 'Beginner – Refers to users who have little or no knowledge about the proper way of performing basketball warm-up exercises and usually play basketball without doing structured warm-ups',
+            value: 'beginner',
+        },
+        {
+            label: 'Intermediate – Refers to users who sometimes perform warm-up exercises before playing basketball, but their routines are inconsistent and often lack proper structure.',
+            value: 'intermediate',
+        },
+        {
+            label: 'Advanced – Refers to users who are knowledgeable about proper basketball warm-up exercises and consistently perform structured warm-ups, typically athletes or players who have received guidance somewhere or from training.',
+            value: 'advanced',
+        },
     ];
 
     useIntensityData();
@@ -54,7 +63,7 @@ const FirstTimeModal = () => {
                     <Text className="text-2xl font-norwester mb-3 text-center">Let’s Get Started</Text>
 
                     <Text style={{ fontFamily: 'Karla-SemiBold', letterSpacing: -0.5 }} className="text-sm text-center font-norwester text-gray-600 mb-5">
-                        Please select your preference for performing the Basketball Warm-Up Exercise:
+                        Please select your Warmups intensity level for performing the Basketball Warm-Up Exercise:
                     </Text>
 
                     {/* Dropdown Picker */}
@@ -89,7 +98,7 @@ const FirstTimeModal = () => {
                         />
 
                         {/* Dynamic description */}
-                        <Text style={{ fontFamily: 'Karla-SemiBold', letterSpacing: -0.8, marginLeft: 8, marginTop: 6, color: 'red', width: '90%' }} className="text-sm   mt-1 text-left">
+                        <Text style={{ fontFamily: 'Karla-SemiBold', letterSpacing: -0.8, marginLeft: 8, marginTop: 6, color: 'red', width: '90%' }} className="text-xs   mt-1 text-justify">
                             {difficultyItems.find((item) => item.value === difficulty)?.label}
                         </Text>
                     </View>
@@ -98,8 +107,8 @@ const FirstTimeModal = () => {
                         <Text className="text-white text-sm font-norwester">Save Preference</Text>
                     </TouchableOpacity>
 
-                    <Text style={{ fontFamily: 'Karla-SemiBold', letterSpacing: -0.5 }} className="text-[11px] font-norwester text-gray-500 text-center mt-6">
-                        Note: You can later change the Warmup Intensity Level anytime in the settings.
+                    <Text style={{ fontFamily: 'Karla-SemiBold', letterSpacing: -0.5 }} className="text-[9px]  font-norwester text-gray-500 text-center mt-6">
+                        Note: You can later change the Warm-up Intensity Level anytime in the settings as you consistently use the application and develop better familiarity with the warm-up routines.
                     </Text>
                 </View>
             </View>

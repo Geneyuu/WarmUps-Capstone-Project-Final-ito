@@ -105,11 +105,13 @@ const SettingsIndex = () => {
 
         if (nextValue === 'intermediate') {
             title = 'Switching to Intermediate';
-            message = "You're about to move to the Intermediate level.\n\nPlease make sure you already have a basic understanding of proper form and techniques.";
+            message =
+                "You're about to move to the Intermediate level.\n\nIntermediate – Refers to users who sometimes perform warm-up exercises before playing basketball, but their routines are inconsistent and often lack proper or structure.";
         }
         if (nextValue === 'advanced') {
             title = 'Switching to Advanced ‼';
-            message = "You're about to switch to the Advanced level.\n\nThis level is more intense and requires good control.";
+            message =
+                "You're about to switch to the Advanced level.\n\nAdvanced – Refers to users who are knowledgeable about proper basketball warm-up exercises and consistently perform structured warm-ups, typically athletes or players who have received guidance somewhere or from training.";
         }
 
         if (Platform.OS === 'web') {

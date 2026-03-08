@@ -48,7 +48,7 @@ const HomeIndex = () => {
                     </View>
 
                     <TouchableOpacity activeOpacity={0.8} onPress={() => setShowProfileModal(true)}>
-                        <Image source={profileImage ? { uri: profileImage } : require('../../../assets/images/logo/default-logo.webp')} style={styles.profileImage} />
+                        <Image source={profileImage ? { uri: profileImage } : require('../../../assets/images/logo/person-image.png')} style={styles.profileImage} />
                     </TouchableOpacity>
                 </View>
             </View>
@@ -118,8 +118,8 @@ const styles = StyleSheet.create({
     },
 
     profileImage: {
-        width: wp(11),
-        height: wp(11),
+        width: wp(12),
+        height: wp(12),
         borderRadius: wp(8),
         resizeMode: 'cover',
         marginRight: 6,

@@ -89,6 +89,7 @@ const styles = StyleSheet.create({
     sectionTitle: {
         fontSize: wp(4.5),
         fontFamily: 'Norwester',
+        marginBottom: hp(2),
     },
 
     grid: {

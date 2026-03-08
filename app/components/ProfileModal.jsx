@@ -86,7 +86,7 @@ const ProfileModal = ({ visible, onClose }) => {
                     {/* PROFILE IMAGE */}
                     <View className="relative mb-3">
                         <TouchableOpacity onPress={pickImage}>
-                            <Image source={tempImage ? { uri: tempImage } : require('../../assets/images/logo/default-logo.webp')} style={styles.profileImage} />
+                            <Image source={tempImage ? { uri: tempImage } : require('../../assets/images/logo/person-image.png')} style={styles.profileImage} />
 
                             {/* TRANSPARENT OVERLAY */}
                             <View style={styles.imageOverlay}>

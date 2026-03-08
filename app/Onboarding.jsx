@@ -5,7 +5,8 @@ import { Image, Platform, StatusBar, StyleSheet, Text, View } from 'react-native
 import AppIntroSlider from 'react-native-app-intro-slider';
 import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
+import { useDispatch } from 'react-redux';
+import { completeOnboarding } from './store/thunks/onBoarding';
 const slides = [
     {
         key: 'one',
@@ -29,6 +30,7 @@ const slides = [
 
 const Onboarding = () => {
     const router = useRouter();
+    const dispatch = useDispatch();
     const sliderRef = useRef(null);
     const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -65,6 +67,11 @@ const Onboarding = () => {
         sliderRef.current.goToSlide(slides.length - 1);
     };
 
+    const handleDone = () => {
+        dispatch(completeOnboarding());
+        router.replace('/Home/HomeIndex');
+    };
+
     return (
         <View style={{ flex: 1, backgroundColor: 'white' }}>
             <StatusBar backgroundColor="#FDAD00" barStyle="light-content" />
@@ -73,7 +80,7 @@ const Onboarding = () => {
                 ref={sliderRef}
                 data={slides}
                 renderItem={renderItem}
-                onDone={() => router.replace('/Home/HomeIndex')}
+                onDone={handleDone}
                 renderNextButton={renderNextButton}
                 renderDoneButton={renderDoneButton}
                 renderSkipButton={renderSkipButton}
