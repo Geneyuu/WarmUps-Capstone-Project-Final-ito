@@ -361,6 +361,7 @@ const ExerciseScreen = () => {
                                         return prev - 1;
                                     } else {
                                         // last repetition finished or zero
+                                        setIsResting(true);
                                         videoRef.current?.replayAsync(); // replay kahit zero
                                         return 0;
                                     }

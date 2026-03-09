@@ -98,7 +98,7 @@ const FirstTimeModal = () => {
                         />
 
                         {/* Dynamic description */}
-                        <Text style={{ fontFamily: 'Karla-SemiBold', letterSpacing: -0.8, marginLeft: 8, marginTop: 6, color: 'red', width: '90%' }} className="text-xs   mt-1 text-justify">
+                        <Text style={{ fontFamily: 'Karla-SemiBold', letterSpacing: -0.8, marginLeft: 8, marginTop: 6, color: 'red', width: '100%' }} className="text-xs   mt-1 text-left">
                             {difficultyItems.find((item) => item.value === difficulty)?.label}
                         </Text>
                     </View>
