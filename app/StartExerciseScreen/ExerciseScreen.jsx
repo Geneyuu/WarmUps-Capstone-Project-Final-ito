@@ -392,7 +392,7 @@ const ExerciseScreen = () => {
                             </Text>
                         </View>
 
-                        {remainingReps != null && intensity?.repetitions?.min != null && intensity?.repetitions?.min > 0 && (
+                        {/* {remainingReps != null && intensity?.repetitions?.min != null && intensity?.repetitions?.min > 0 && (
                             <View style={{ alignItems: 'center' }}>
                                 <Text style={styles.overlayLabel}>
                                     Repetitions:{' '}
@@ -401,7 +401,7 @@ const ExerciseScreen = () => {
                                     </Text>
                                 </Text>
                             </View>
-                        )}
+                        )} */}
                         <View style={{ alignItems: 'center' }}>
                             <Text style={styles.overlayLabel}>
                                 Rest: <Text style={styles.overlayValueBold}>{intensity?.restDuration?.min || 0} secs</Text>

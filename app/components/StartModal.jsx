@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import DraggableFlatList from 'react-native-draggable-flatlist';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
@@ -44,18 +44,18 @@ export default function StartModal({ isModalVisible, toggleModal }) {
             );
         }
 
-        if (selected === 'preferred') {
-            if (!preferred) {
-                Alert.alert('Please select a preferred exercise');
-                return;
-            }
-            finalExercises = allExercises
-                .filter((ex) => ex.category.includes(preferred))
-                .map((ex) => ({
-                    ...ex,
-                    selectedIntensity: ex.intensity[intensityValue] || ex.intensity['beginner'],
-                }));
-        }
+        // if (selected === 'preferred') {
+        //     if (!preferred) {
+        //         Alert.alert('Please select a preferred exercise');
+        //         return;
+        //     }
+        //     finalExercises = allExercises
+        //         .filter((ex) => ex.category.includes(preferred))
+        //         .map((ex) => ({
+        //             ...ex,
+        //             selectedIntensity: ex.intensity[intensityValue] || ex.intensity['beginner'],
+        //         }));
+        // }
 
         toggleModal();
 
@@ -114,7 +114,7 @@ export default function StartModal({ isModalVisible, toggleModal }) {
                             </View>
                         )}
 
-                        <OptionCard title="PREFERRED ONLY" desc="Select only the body part category you want to perform." active={selected === 'preferred'} onPress={() => setSelected('preferred')} />
+                        {/* <OptionCard title="PREFERRED ONLY" desc="Select only the body part category you want to perform." active={selected === 'preferred'} onPress={() => setSelected('preferred')} />
 
                         {selected === 'preferred' && (
                             <View className="mt-5 mb-2 ml-4">
@@ -122,7 +122,7 @@ export default function StartModal({ isModalVisible, toggleModal }) {
                                 <RadioChoice label="LOWER BODY ACTIVATION ONLY" active={preferred === 'lower'} onPress={() => setPreferred('lower')} />
                                 <RadioChoice label="DYNAMIC EXERCISES ONLY" active={preferred === 'dynamic'} onPress={() => setPreferred('dynamic')} />
                             </View>
-                        )}
+                        )} */}
 
                         <TouchableOpacity activeOpacity={0.6} className="bg-black rounded-full items-center justify-center self-center mt-6" style={styles.startBtn} onPress={handleStart}>
                             <Text style={styles.startText}>START EXERCISE</Text>

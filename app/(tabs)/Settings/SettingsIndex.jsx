@@ -27,13 +27,13 @@ const SettingsIndex = () => {
     }, [intensityValue]);
 
     // Check if the selected exercise is time-based (no repetitions)
-    const isTimeBasedExercise = (exerciseId) => {
-        if (!exerciseId) return false;
-        const exercise = exercisesConstant.find((e) => e.id === exerciseId);
-        if (!exercise) return false;
-        const range = exercise.intensity[localIntensity]?.repetitions;
-        return !range || range.min === 0;
-    };
+    // const isTimeBasedExercise = (exerciseId) => {
+    //     if (!exerciseId) return false;
+    //     const exercise = exercisesConstant.find((e) => e.id === exerciseId);
+    //     if (!exercise) return false;
+    //     const range = exercise.intensity[localIntensity]?.repetitions;
+    //     return !range || range.min === 0;
+    // };
 
     const showExercisesValues = (exerciseId, intensity) => {
         if (!exerciseId || !intensity) {
@@ -295,7 +295,7 @@ const SettingsIndex = () => {
                     </View>
 
                     {/* CONDITIONAL REPS */}
-                    {!isTimeBasedExercise(exerciseValue) && (
+                    {/* {!isTimeBasedExercise(exerciseValue) && (
                         <View className="flex-1">
                             <Text className="font-norwester mb-2" style={styles.inputLabel}>
                                 Repetitions:
@@ -334,7 +334,7 @@ const SettingsIndex = () => {
                                 </Text>
                             </TouchableOpacity>
                         </View>
-                    )}
+                    )} */}
                 </View>
 
                 {/* REST TIMER */}
