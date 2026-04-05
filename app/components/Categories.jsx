@@ -5,25 +5,25 @@ import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-nat
 
 const categoryData = [
     {
-        title: 'Whole Body Exercises',
+        title: 'Whole Body Warm-up Exercises',
         exercises: '18 exercises',
         imageUri: require('../../assets/images/exercises/Head Turn.jpg'),
         navigationPath: 'Home/WholeBody/WholeBodyIndex',
     },
     {
-        title: 'Upper Body Activation',
+        title: 'Upper Body Warm-up Activation',
         exercises: '6 exercises',
         imageUri: require('../../assets/images/exercises/Defensive Slides.jpg'),
         navigationPath: 'Home/UpperBody/UpperBodyIndex',
     },
     {
-        title: 'Lower Body Activation',
+        title: 'Lower Body Warm-up Activation',
         exercises: '5 exercises',
         imageUri: require('../../assets/images/exercises/Side Stretch.jpg'),
         navigationPath: 'Home/LowerBody/LowerBodyIndex',
     },
     {
-        title: 'Dynamic Exercises',
+        title: 'Dynamic Warm-up Exercises',
         exercises: '7 exercises',
         imageUri: require('../../assets/images/exercises/Squat.jpg'),
         navigationPath: 'Home/Dynamic/DynamicIndex',
@@ -45,12 +45,12 @@ const CategoryCard = ({ title, exercises, imageUri, isRecommended, navigationPat
         <TouchableOpacity style={styles.cardWrapper} activeOpacity={0.85} onPress={handlePress} disabled={disabled}>
             <ImageBackground source={imageUri} style={styles.card} imageStyle={styles.image}>
                 <View style={styles.overlay} />
-
+                {/* 
                 {isRecommended && (
                     <View style={styles.badge}>
                         <Text style={styles.badgeText}>Recommended</Text>
                     </View>
-                )}
+                )} */}
 
                 <View style={styles.textBox}>
                     <Text style={styles.title}>{title}</Text>
@@ -64,7 +64,7 @@ const CategoryCard = ({ title, exercises, imageUri, isRecommended, navigationPat
 const Categories = () => {
     return (
         <View style={styles.container}>
-            <Text style={styles.sectionTitle}>Exercise Categories</Text>
+            <Text style={styles.sectionTitle}>Warm-Up Exercises Categories</Text>
 
             <ScrollView showsVerticalScrollIndicator={false}>
                 <View style={styles.grid}>

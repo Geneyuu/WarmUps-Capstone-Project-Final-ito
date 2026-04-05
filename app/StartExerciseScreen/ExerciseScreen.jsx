@@ -19,7 +19,6 @@ const ExerciseScreen = () => {
 
     const [showStartCountdown, setShowStartCountdown] = useState(false);
     const [startCountdown, setStartCountdown] = useState(0);
-    const [remainingReps, setRemainingReps] = useState(0);
 
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isResting, setIsResting] = useState(false);
@@ -71,7 +70,6 @@ const ExerciseScreen = () => {
     useEffect(() => {
         const currentIntensity = parsedExercises[currentIndex]?.selectedIntensity;
         setRemainingTime(currentIntensity?.duration?.min || 0);
-        setRemainingReps(currentIntensity?.repetitions?.min || 0);
     }, [currentIndex]);
 
     useEffect(() => {
@@ -178,7 +176,6 @@ const ExerciseScreen = () => {
                     const firstDuration = firstExercise?.duration?.min || 0;
 
                     setRemainingTime(firstDuration);
-                    setRemainingReps(intensity?.repetitions?.min || 0);
                 },
             },
         ]);
@@ -353,21 +350,21 @@ const ExerciseScreen = () => {
                         resizeMode="cover"
                         isLooping={false} // detect finish
                         shouldPlay={isPlaying}
-                        onPlaybackStatusUpdate={(status) => {
-                            if (status.didJustFinish) {
-                                setRemainingReps((prev) => {
-                                    if (prev > 1) {
-                                        videoRef.current?.replayAsync();
-                                        return prev - 1;
-                                    } else {
-                                        // last repetition finished or zero
-                                        setIsResting(true);
-                                        videoRef.current?.replayAsync(); // replay kahit zero
-                                        return 0;
-                                    }
-                                });
-                            }
-                        }}
+                        // onPlaybackStatusUpdate={(status) => {
+                        //     if (status.didJustFinish) {
+                        //         setRemainingReps((prev) => {
+                        //             if (prev > 1) {
+                        //                 videoRef.current?.replayAsync();
+                        //                 return prev - 1;
+                        //             } else {
+                        //                 // last repetition finished or zero
+                        //                 setIsResting(true);
+                        //                 videoRef.current?.replayAsync(); // replay kahit zero
+                        //                 return 0;
+                        //             }
+                        //         });
+                        //     }
+                        // }}
                         style={styles.video}
                     />
                 ) : (

@@ -148,12 +148,21 @@ const SettingsIndex = () => {
         }
     };
 
+    // const exerciseItems = [
+    //     { label: 'Select an exercise...', value: null },
+    //     ...exercises.map((exercise) => ({
+    //         label: exercise.name,
+    //         value: exercise.id,
+    //     })),
+    // ];
     const exerciseItems = [
         { label: 'Select an exercise...', value: null },
-        ...exercises.map((exercise) => ({
-            label: exercise.name,
-            value: exercise.id,
-        })),
+        ...[...exercises]
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map((exercise) => ({
+                label: exercise.name,
+                value: exercise.id,
+            })),
     ];
 
     const intensityItems = [

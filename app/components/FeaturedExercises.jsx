@@ -28,9 +28,9 @@ const FeaturedExercises = () => {
     if (videosToShow.length === 0) return null;
 
     return (
-        <View className="mt-0">
+        <View className="mt-1">
             <Text className="ml-5 -mb-2 font-norwester" style={styles.heading}>
-                Featured Exercises
+                Featured Warm-Up Exercises
             </Text>
 
             <Carousel

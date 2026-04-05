@@ -38,7 +38,7 @@ export const exercises = [
                 duration: { min: 20, max: 25 },
                 repetitions: { min: 0, max: 0 },
                 restDuration: { min: 25, max: 30 },
-                speed: 0.6,
+                speed: 0.7,
             },
             intermediate: {
                 duration: { min: 25, max: 30 },
@@ -50,7 +50,7 @@ export const exercises = [
                 duration: { min: 30, max: 35 },
                 repetitions: { min: 0, max: 0 },
                 restDuration: { min: 10, max: 15 },
-                speed: 1,
+                speed: 1.1,
             },
         },
     },
@@ -121,19 +121,19 @@ export const exercises = [
                 duration: { min: 20, max: 25 },
                 repetitions: { min: 0, max: 0 },
                 restDuration: { min: 25, max: 30 },
-                speed: 0.7,
+                speed: 1,
             },
             intermediate: {
                 duration: { min: 30, max: 35 },
                 repetitions: { min: 0, max: 0 },
                 restDuration: { min: 20, max: 25 },
-                speed: 0.85,
+                speed: 1.1,
             },
             advanced: {
                 duration: { min: 40, max: 45 },
                 repetitions: { min: 0, max: 0 },
                 restDuration: { min: 8, max: 12 },
-                speed: 0.85,
+                speed: 1.2,
             },
         },
     },
@@ -460,9 +460,9 @@ export const exercises = [
             'Move laterally by crossing one foot in front and then behind the other in a grapevine pattern. This agility drill improves hip mobility, coordination, and lateral movement skills.',
         intensity: {
             beginner: {
-                duration: { min: 20, max: 25 },
+                duration: { min: 3, max: 25 },
                 repetitions: { min: 0, max: 0 },
-                restDuration: { min: 25, max: 30 },
+                restDuration: { min: 3, max: 30 },
                 speed: 1,
             },
             intermediate: {

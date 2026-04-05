@@ -3,21 +3,12 @@ import * as Speech from 'expo-speech';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
-import {
-    heightPercentageToDP as hp,
-    widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
-const RestScreen = ({
-    restDuration,
-    nextPreviewVideoSource,
-    nextExerciseName,
-    onRestComplete,
-}) => {
+const RestScreen = ({ restDuration, nextPreviewVideoSource, nextExerciseName, onRestComplete }) => {
     const [restTime, setRestTime] = useState(restDuration);
 
-    const progressPercentage =
-        restDuration > 0 ? (restTime / restDuration) * 100 : 0;
+    const progressPercentage = restDuration > 0 ? (restTime / restDuration) * 100 : 0;
 
     let dynamicColor = 'green';
 
@@ -61,14 +52,11 @@ const RestScreen = ({
                 rate: 1.0,
             });
         } else {
-            Speech.speak(
-                `Warm-ups are complete. Kindly wait for the rest timer to finish before playing basketball.`,
-                {
-                    language: 'en-US',
-                    pitch: 1.2,
-                    rate: 0.9,
-                },
-            );
+            Speech.speak(`Warm-ups are complete. Kindly wait for the rest timer to finish before playing basketball.`, {
+                language: 'en-US',
+                pitch: 1.2,
+                rate: 0.9,
+            });
         }
     }, []);
 
@@ -117,13 +105,7 @@ const RestScreen = ({
             <Text style={styles.restingSubtitle}>Next Exercise:</Text>
 
             <View style={styles.nextExercisePreview}>
-                <Video
-                    style={styles.nextExerciseVideo}
-                    source={nextPreviewVideoSource}
-                    resizeMode="cover"
-                    shouldPlay
-                    isLooping
-                />
+                <Video style={styles.nextExerciseVideo} source={nextPreviewVideoSource} resizeMode="cover" shouldPlay isLooping />
                 <Text style={styles.nextExerciseName}>{nextExerciseName}</Text>
             </View>
         </View>
