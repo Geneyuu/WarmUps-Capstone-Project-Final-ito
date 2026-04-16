@@ -16,16 +16,16 @@ const FirstTimeModal = () => {
 
     const difficultyItems = [
         {
-            label: 'Beginner – Refers to users who have little or no knowledge about the proper way of performing basketball warm-up exercises and usually play basketball without doing structured warm-ups',
+            label: 'Beginner – I rarely play. I do not warm up at all before playing and I have no idea what a proper warm-up looks like.',
             value: 'beginner',
         },
         {
-            label: 'Intermediate – Refers to users who sometimes perform warm-up exercises before playing basketball, but their routines are inconsistent and often lack proper structure.',
-            value: 'intermediate',
+            label: 'Casual – I play occasionally. I sometimes do a quick warm-up, like a minute of stretching, but it is very minimal and not a proper structured routine.',
+            value: 'casual',
         },
         {
-            label: 'Advanced – Refers to users who are knowledgeable about proper basketball warm-up exercises and consistently perform structured warm-ups, typically athletes or players who have received guidance somewhere or from training.',
-            value: 'advanced',
+            label: 'Regular – I play frequently and I already have my own set of warm-up exercises that I follow before every game, but I am not certain if my routine is correct or proper.',
+            value: 'regular',
         },
     ];
 

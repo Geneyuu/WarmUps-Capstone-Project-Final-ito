@@ -103,25 +103,38 @@ const SettingsIndex = () => {
         let title = '';
         let message = '';
 
-        if (nextValue === 'intermediate') {
-            title = 'Switching to Intermediate';
-            message =
-                "You're about to move to the Intermediate level.\n\nIntermediate – Refers to users who sometimes perform warm-up exercises before playing basketball, but their routines are inconsistent and often lack proper or structure.";
+        if (nextValue === 'beginner') {
+            title = 'Switching to Beginner';
+            message = "You're about to switch to the Beginner level.\n\nBeginner – Does not know proper warm-up; often does no warm-up or just random movements.";
         }
-        if (nextValue === 'advanced') {
-            title = 'Switching to Advanced ‼';
-            message =
-                "You're about to switch to the Advanced level.\n\nAdvanced – Refers to users who are knowledgeable about proper basketball warm-up exercises and consistently perform structured warm-ups, typically athletes or players who have received guidance somewhere or from training.";
+        if (nextValue === 'casual') {
+            title = 'Switching to Casual';
+            message = "You're about to move to the Casual level.\n\nCasual – Knows warm-ups are important but does not have a consistent or complete routine.";
         }
+        if (nextValue === 'regular') {
+            title = 'Switching to Regular';
+            message = "You're about to switch to the Regular level.\n\nRegular – Knows proper warm-up sequence and consistently follows a complete, structured routine every session.";
+        }
+
+        const applyChange = () => {
+            setLocalIntensity(nextValue);
+            dispatch(saveIntensityValue(nextValue));
+            showExercisesValues(exerciseValue, nextValue);
+        };
+
+        const cancelChange = () => {
+            // Revert intensity back to original
+            setLocalIntensity(intensityValue);
+            // IMPORTANT: Refresh the exercise values with the ORIGINAL intensity
+            showExercisesValues(exerciseValue, intensityValue);
+        };
 
         if (Platform.OS === 'web') {
             const confirmed = window.confirm(`${title}\n\n${message}`);
             if (confirmed) {
-                setLocalIntensity(nextValue);
-                dispatch(saveIntensityValue(nextValue));
-                showExercisesValues(exerciseValue, nextValue);
+                applyChange();
             } else {
-                setLocalIntensity(intensityValue);
+                cancelChange();
             }
         } else {
             Alert.alert(
@@ -131,16 +144,11 @@ const SettingsIndex = () => {
                     {
                         text: 'Cancel',
                         style: 'cancel',
-                        onPress: () => setLocalIntensity(intensityValue),
+                        onPress: cancelChange,
                     },
                     {
                         text: 'Proceed',
-                        style: 'destructive',
-                        onPress: () => {
-                            setLocalIntensity(nextValue);
-                            dispatch(saveIntensityValue(nextValue));
-                            showExercisesValues(exerciseValue, nextValue);
-                        },
+                        onPress: applyChange,
                     },
                 ],
                 { cancelable: true },
@@ -167,8 +175,8 @@ const SettingsIndex = () => {
 
     const intensityItems = [
         { label: 'Beginner', value: 'beginner' },
-        { label: 'Intermediate', value: 'intermediate' },
-        { label: 'Advanced', value: 'advanced' },
+        { label: 'Casual', value: 'casual' },
+        { label: 'Regular', value: 'regular' },
     ];
 
     return (
@@ -246,12 +254,6 @@ const SettingsIndex = () => {
                     setValue={(callback) => {
                         const nextValue = callback(localIntensity);
                         if (!nextValue || nextValue === localIntensity) return;
-                        if (nextValue === 'beginner') {
-                            setLocalIntensity(nextValue);
-                            dispatch(saveIntensityValue(nextValue));
-                            showExercisesValues(exerciseValue, nextValue);
-                            return;
-                        }
                         setLocalIntensity(nextValue);
                         confirmIntensityChange(nextValue);
                     }}

@@ -6,52 +6,21 @@ export const exercises = [
         description:
             'To perform head turns, sit or stand with your back straight and shoulders relaxed, then slowly rotate your head to the right and left in a controlled manner to improve neck mobility and relieve muscle tension.',
         intensity: {
-            beginner: {
-                duration: { min: 25, max: 30 },
-                repetitions: { min: 5, max: 8 },
-                restDuration: { min: 25, max: 30 },
-                speed: 0.7,
-            }, // done
-            intermediate: {
-                duration: { min: 35, max: 40 },
-                repetitions: { min: 9, max: 12 },
-                restDuration: { min: 20, max: 25 },
-                speed: 0.75,
-            }, // done
-            advanced: {
-                duration: { min: 45, max: 50 },
-                repetitions: { min: 14, max: 16 },
-                restDuration: { min: 10, max: 15 },
-                speed: 0.8,
-            }, //done
+            beginner: { duration: { min: 20, max: 25 }, repetitions: { min: 5, max: 5 }, restDuration: { min: 25, max: 30 }, speed: 0.6 },
+            casual: { duration: { min: 25, max: 30 }, repetitions: { min: 10, max: 10 }, restDuration: { min: 15, max: 20 }, speed: 0.7 },
+            regular: { duration: { min: 40, max: 45 }, repetitions: { min: 15, max: 15 }, restDuration: { min: 10, max: 15 }, speed: 0.75 },
         },
     },
     {
         id: 'overhead-stretch',
         name: 'Overhead Stretch',
         category: ['upper'],
-
         description:
             'Reach both arms overhead and stretch upward to elongate your spine and engage your core muscles. This stretch improves posture and helps relieve tension in your upper back and shoulders.',
         intensity: {
-            beginner: {
-                duration: { min: 20, max: 25 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 25, max: 30 },
-                speed: 0.7,
-            },
-            intermediate: {
-                duration: { min: 25, max: 30 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 15, max: 20 },
-                speed: 0.85,
-            },
-            advanced: {
-                duration: { min: 30, max: 35 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 10, max: 15 },
-                speed: 1.1,
-            },
+            beginner: { duration: { min: 15, max: 20 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 20, max: 25 }, speed: 0.65 },
+            casual: { duration: { min: 20, max: 25 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 15, max: 20 }, speed: 0.85 },
+            regular: { duration: { min: 35, max: 40 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 5, max: 10 }, speed: 1.0 },
         },
     },
     {
@@ -61,53 +30,21 @@ export const exercises = [
         description:
             'Stand or sit with your back straight and shoulders relaxed, then roll your shoulders in a circular motion forward and backward, counting one repetition as a full forward-and-backward rotation, to loosen the shoulder joints, reduce stiffness, and improve upper body mobility.',
         intensity: {
-            beginner: {
-                duration: { min: 35, max: 40 },
-                repetitions: { min: 6, max: 8 },
-                restDuration: { min: 25, max: 30 },
-                speed: 0.9,
-            },
-            intermediate: {
-                duration: { min: 50, max: 55 },
-                repetitions: { min: 9, max: 12 },
-                restDuration: { min: 15, max: 20 },
-                speed: 0.95,
-            },
-            advanced: {
-                duration: { min: 60, max: 65 },
-                repetitions: { min: 18, max: 18 },
-                restDuration: { min: 10, max: 15 },
-                speed: 1.2,
-            },
+            beginner: { duration: { min: 20, max: 25 }, repetitions: { min: 5, max: 5 }, restDuration: { min: 25, max: 30 }, speed: 0.8 },
+            casual: { duration: { min: 25, max: 30 }, repetitions: { min: 10, max: 10 }, restDuration: { min: 15, max: 20 }, speed: 0.95 },
+            regular: { duration: { min: 40, max: 45 }, repetitions: { min: 15, max: 15 }, restDuration: { min: 10, max: 15 }, speed: 1.1 },
         },
     },
-
     {
         id: 'arm-circles',
         name: 'Arm Circles',
         category: ['upper'],
-
         description:
             'Extend your arms and make controlled circular motions to warm up your shoulder joints and improve flexibility. This exercise increases blood flow to your arms and shoulders while enhancing coordination.',
         intensity: {
-            beginner: {
-                duration: { min: 20, max: 25 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 25, max: 30 },
-                speed: 1.3,
-            },
-            intermediate: {
-                duration: { min: 30, max: 35 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 15, max: 20 },
-                speed: 1,
-            },
-            advanced: {
-                duration: { min: 40, max: 45 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 8, max: 12 },
-                speed: 1,
-            },
+            beginner: { duration: { min: 15, max: 20 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 20, max: 25 }, speed: 0.9 },
+            casual: { duration: { min: 20, max: 25 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 15, max: 20 }, speed: 1.0 },
+            regular: { duration: { min: 35, max: 40 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 5, max: 10 }, speed: 1.2 },
         },
     },
     {
@@ -117,24 +54,9 @@ export const exercises = [
         description:
             'Gently lean from side to side to stretch your oblique muscles and improve lateral flexibility. This movement helps create balance in your core muscles and enhances overall torso mobility.',
         intensity: {
-            beginner: {
-                duration: { min: 20, max: 25 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 25, max: 30 },
-                speed: 1,
-            },
-            intermediate: {
-                duration: { min: 30, max: 35 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 20, max: 25 },
-                speed: 1.1,
-            },
-            advanced: {
-                duration: { min: 40, max: 45 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 8, max: 12 },
-                speed: 1.2,
-            },
+            beginner: { duration: { min: 15, max: 20 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 20, max: 25 }, speed: 0.7 },
+            casual: { duration: { min: 20, max: 25 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 15, max: 20 }, speed: 0.9 },
+            regular: { duration: { min: 35, max: 40 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 5, max: 10 }, speed: 1.1 },
         },
     },
     {
@@ -144,24 +66,9 @@ export const exercises = [
         description:
             'Rotate your hips in circular motions to increase mobility in your hip joints and loosen tight muscles. This exercise is excellent for warming up before lower body workouts or sports activities.',
         intensity: {
-            beginner: {
-                duration: { min: 25, max: 30 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 40, max: 50 },
-                speed: 0.7,
-            },
-            intermediate: {
-                duration: { min: 35, max: 40 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 25, max: 30 },
-                speed: 0.85,
-            },
-            advanced: {
-                duration: { min: 45, max: 50 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 8, max: 12 },
-                speed: 1.1,
-            },
+            beginner: { duration: { min: 20, max: 25 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 25, max: 30 }, speed: 0.7 },
+            casual: { duration: { min: 25, max: 30 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 15, max: 20 }, speed: 0.85 },
+            regular: { duration: { min: 40, max: 45 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 10, max: 15 }, speed: 1.1 },
         },
     },
     {
@@ -171,24 +78,9 @@ export const exercises = [
         description:
             'Bring one knee at a time to your chest while standing to stretch your glutes and lower back muscles. This dynamic stretch improves hip mobility and helps prevent lower back stiffness.',
         intensity: {
-            beginner: {
-                duration: { min: 30, max: 35 },
-                repetitions: { min: 3, max: 5 },
-                restDuration: { min: 25, max: 30 },
-                speed: 0.55,
-            },
-            intermediate: {
-                duration: { min: 40, max: 45 },
-                repetitions: { min: 8, max: 10 },
-                restDuration: { min: 15, max: 20 },
-                speed: 0.65,
-            },
-            advanced: {
-                duration: { min: 55, max: 60 },
-                repetitions: { min: 15, max: 15 },
-                restDuration: { min: 8, max: 12 },
-                speed: 0.95,
-            },
+            beginner: { duration: { min: 20, max: 25 }, repetitions: { min: 5, max: 5 }, restDuration: { min: 25, max: 30 }, speed: 0.55 },
+            casual: { duration: { min: 25, max: 30 }, repetitions: { min: 10, max: 10 }, restDuration: { min: 15, max: 20 }, speed: 0.7 },
+            regular: { duration: { min: 40, max: 45 }, repetitions: { min: 15, max: 15 }, restDuration: { min: 10, max: 15 }, speed: 0.9 },
         },
     },
     {
@@ -198,24 +90,9 @@ export const exercises = [
         description:
             'Jog in place while kicking your heels up toward your glutes to warm up your hamstrings and activate your leg muscles. This cardio exercise also helps improve your running form and leg coordination.',
         intensity: {
-            beginner: {
-                duration: { min: 20, max: 25 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 25, max: 30 },
-                speed: 0.75,
-            },
-            intermediate: {
-                duration: { min: 30, max: 35 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 15, max: 20 },
-                speed: 0.9,
-            },
-            advanced: {
-                duration: { min: 40, max: 45 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 10, max: 15 },
-                speed: 1,
-            },
+            beginner: { duration: { min: 20, max: 25 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 25, max: 30 }, speed: 0.75 },
+            casual: { duration: { min: 25, max: 30 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 15, max: 20 }, speed: 0.9 },
+            regular: { duration: { min: 40, max: 45 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 10, max: 15 }, speed: 1.0 },
         },
     },
     {
@@ -225,24 +102,9 @@ export const exercises = [
         description:
             'Walk forward while lifting your knees high to engage your hip flexors and core muscles. This exercise improves balance, coordination, and prepares your body for more intense lower body movements.',
         intensity: {
-            beginner: {
-                duration: { min: 20, max: 25 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 25, max: 30 },
-                speed: 0.4,
-            },
-            intermediate: {
-                duration: { min: 25, max: 30 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 15, max: 20 },
-                speed: 0.55,
-            },
-            advanced: {
-                duration: { min: 40, max: 45 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 10, max: 15 },
-                speed: 0.7,
-            },
+            beginner: { duration: { min: 20, max: 25 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 25, max: 30 }, speed: 0.4 },
+            casual: { duration: { min: 25, max: 30 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 15, max: 20 }, speed: 0.55 },
+            regular: { duration: { min: 40, max: 45 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 10, max: 15 }, speed: 0.7 },
         },
     },
     {
@@ -252,21 +114,9 @@ export const exercises = [
         description:
             'Perform light jogging in place or around an area to elevate your heart rate and warm up your entire body. This cardiovascular exercise prepares your muscles and joints for more strenuous activity while improving circulation.',
         intensity: {
-            beginner: {
-                duration: { min: 30, max: 60 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 40, max: 50 },
-            },
-            intermediate: {
-                duration: { min: 60, max: 90 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 25, max: 30 },
-            },
-            advanced: {
-                duration: { min: 90, max: 180 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 10, max: 15 },
-            },
+            beginner: { duration: { min: 45, max: 55 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 40, max: 45 }, speed: 0.7 },
+            casual: { duration: { min: 65, max: 75 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 25, max: 30 }, speed: 0.85 },
+            regular: { duration: { min: 115, max: 125 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 15, max: 20 }, speed: 1.0 },
         },
     },
     {
@@ -276,24 +126,9 @@ export const exercises = [
         description:
             'Step forward and lower your hips until both knees are bent at about 90-degree angles to strengthen your legs and glutes. This compound exercise improves lower body strength, balance, and functional movement patterns.',
         intensity: {
-            beginner: {
-                duration: { min: 30, max: 35 },
-                repetitions: { min: 5, max: 5 },
-                restDuration: { min: 40, max: 50 },
-                speed: 1.2,
-            },
-            intermediate: {
-                duration: { min: 55, max: 60 },
-                repetitions: { min: 8, max: 10 },
-                restDuration: { min: 25, max: 30 },
-                speed: 1.3,
-            },
-            advanced: {
-                duration: { min: 65, max: 70 },
-                repetitions: { min: 12, max: 15 },
-                restDuration: { min: 15, max: 20 },
-                speed: 1.57,
-            },
+            beginner: { duration: { min: 30, max: 35 }, repetitions: { min: 5, max: 5 }, restDuration: { min: 30, max: 35 }, speed: 1.2 },
+            casual: { duration: { min: 35, max: 40 }, repetitions: { min: 10, max: 10 }, restDuration: { min: 20, max: 25 }, speed: 1.3 },
+            regular: { duration: { min: 55, max: 60 }, repetitions: { min: 15, max: 15 }, restDuration: { min: 10, max: 15 }, speed: 1.57 },
         },
     },
     {
@@ -303,24 +138,9 @@ export const exercises = [
         description:
             'Lower your body by bending your knees and pushing your hips back as if sitting in a chair, then return to standing position. This fundamental exercise builds leg strength, improves mobility, and engages your core muscles for stability.',
         intensity: {
-            beginner: {
-                duration: { min: 35, max: 40 },
-                repetitions: { min: 10, max: 15 },
-                restDuration: { min: 25, max: 30 },
-                speed: 0.8,
-            },
-            intermediate: {
-                duration: { min: 45, max: 50 },
-                repetitions: { min: 20, max: 25 },
-                restDuration: { min: 15, max: 20 },
-                speed: 0.95,
-            },
-            advanced: {
-                duration: { min: 50, max: 55 },
-                repetitions: { min: 25, max: 30 },
-                restDuration: { min: 10, max: 15 },
-                speed: 1,
-            },
+            beginner: { duration: { min: 30, max: 35 }, repetitions: { min: 10, max: 15 }, restDuration: { min: 25, max: 30 }, speed: 0.8 },
+            casual: { duration: { min: 35, max: 40 }, repetitions: { min: 20, max: 25 }, restDuration: { min: 15, max: 20 }, speed: 0.95 },
+            regular: { duration: { min: 55, max: 60 }, repetitions: { min: 25, max: 30 }, restDuration: { min: 10, max: 15 }, speed: 1.0 },
         },
     },
     {
@@ -330,21 +150,9 @@ export const exercises = [
         description:
             'Bend forward at the waist and reach toward your toes to stretch your hamstrings and lower back. This exercise improves flexibility in your posterior chain and helps prevent injuries.',
         intensity: {
-            beginner: {
-                duration: { min: 20, max: 25 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 20, max: 25 },
-            },
-            intermediate: {
-                duration: { min: 25, max: 30 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 15, max: 20 },
-            },
-            advanced: {
-                duration: { min: 30, max: 35 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 10, max: 15 },
-            },
+            beginner: { duration: { min: 15, max: 20 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 20, max: 25 }, speed: 0.6 },
+            casual: { duration: { min: 20, max: 25 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 15, max: 20 }, speed: 0.8 },
+            regular: { duration: { min: 35, max: 40 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 5, max: 10 }, speed: 1.0 },
         },
     },
     {
@@ -354,21 +162,9 @@ export const exercises = [
         description:
             'Jump while spreading your legs and raising your arms overhead, then return to starting position. This full-body exercise increases heart rate and improves coordination while warming up multiple muscle groups.',
         intensity: {
-            beginner: {
-                duration: { min: 25, max: 30 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 40, max: 50 },
-            },
-            intermediate: {
-                duration: { min: 30, max: 35 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 25, max: 30 },
-            },
-            advanced: {
-                duration: { min: 35, max: 45 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 15, max: 25 },
-            },
+            beginner: { duration: { min: 20, max: 25 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 30, max: 35 }, speed: 0.7 },
+            casual: { duration: { min: 25, max: 30 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 20, max: 25 }, speed: 0.9 },
+            regular: { duration: { min: 40, max: 45 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 10, max: 15 }, speed: 1.1 },
         },
     },
     {
@@ -378,24 +174,9 @@ export const exercises = [
         description:
             'Move laterally in a defensive stance, keeping your knees bent and weight low. This basketball-inspired exercise improves lateral quickness, leg strength, and defensive movement patterns.',
         intensity: {
-            beginner: {
-                duration: { min: 20, max: 25 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 25, max: 30 },
-                speed: 1.15,
-            },
-            intermediate: {
-                duration: { min: 25, max: 30 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 20, max: 25 },
-                speed: 1.25,
-            },
-            advanced: {
-                duration: { min: 30, max: 45 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 15, max: 20 },
-                speed: 1.35,
-            },
+            beginner: { duration: { min: 20, max: 25 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 25, max: 30 }, speed: 1.15 },
+            casual: { duration: { min: 25, max: 30 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 15, max: 20 }, speed: 1.25 },
+            regular: { duration: { min: 40, max: 45 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 10, max: 15 }, speed: 1.35 },
         },
     },
     {
@@ -405,24 +186,9 @@ export const exercises = [
         description:
             'Perform a squat and then explosively jump upward, landing softly back into squat position. This plyometric exercise builds power in your lower body while improving cardiovascular endurance.',
         intensity: {
-            beginner: {
-                duration: { min: 25, max: 30 },
-                repetitions: { min: 8, max: 10 },
-                restDuration: { min: 30, max: 35 },
-                speed: 1,
-            },
-            intermediate: {
-                duration: { min: 35, max: 40 },
-                repetitions: { min: 15, max: 15 },
-                restDuration: { min: 25, max: 30 },
-                speed: 1.1,
-            },
-            advanced: {
-                duration: { min: 45, max: 50 },
-                repetitions: { min: 16, max: 20 },
-                restDuration: { min: 15, max: 25 },
-                speed: 1.15,
-            },
+            beginner: { duration: { min: 20, max: 25 }, repetitions: { min: 10, max: 10 }, restDuration: { min: 30, max: 35 }, speed: 1.0 },
+            casual: { duration: { min: 25, max: 30 }, repetitions: { min: 15, max: 15 }, restDuration: { min: 20, max: 25 }, speed: 1.1 },
+            regular: { duration: { min: 40, max: 45 }, repetitions: { min: 20, max: 20 }, restDuration: { min: 10, max: 15 }, speed: 1.15 },
         },
     },
     {
@@ -432,24 +198,9 @@ export const exercises = [
         description:
             'Step forward into a lunge, then bring your back leg forward to lunge with the opposite leg, walking forward continuously. This dynamic variation of lunges improves balance, coordination, and leg strength.',
         intensity: {
-            beginner: {
-                duration: { min: 40, max: 45 },
-                repetitions: { min: 8, max: 12 },
-                restDuration: { min: 25, max: 30 },
-                speed: 0.7,
-            },
-            intermediate: {
-                duration: { min: 55, max: 60 },
-                repetitions: { min: 13, max: 15 },
-                restDuration: { min: 20, max: 25 },
-                speed: 0.76,
-            },
-            advanced: {
-                duration: { min: 65, max: 70 },
-                repetitions: { min: 16, max: 18 },
-                restDuration: { min: 15, max: 20 },
-                speed: 0.77,
-            },
+            beginner: { duration: { min: 30, max: 35 }, repetitions: { min: 10, max: 10 }, restDuration: { min: 25, max: 30 }, speed: 0.7 },
+            casual: { duration: { min: 35, max: 40 }, repetitions: { min: 15, max: 15 }, restDuration: { min: 15, max: 20 }, speed: 0.76 },
+            regular: { duration: { min: 55, max: 60 }, repetitions: { min: 20, max: 20 }, restDuration: { min: 10, max: 15 }, speed: 0.77 },
         },
     },
     {
@@ -459,31 +210,9 @@ export const exercises = [
         description:
             'Move laterally by crossing one foot in front and then behind the other in a grapevine pattern. This agility drill improves hip mobility, coordination, and lateral movement skills.',
         intensity: {
-            beginner: {
-                duration: { min: 3, max: 25 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 3, max: 30 },
-                speed: 1,
-            },
-            intermediate: {
-                duration: { min: 25, max: 30 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 15, max: 20 },
-                speed: 1.2,
-            },
-            advanced: {
-                duration: { min: 30, max: 35 },
-                repetitions: { min: 0, max: 0 },
-                restDuration: { min: 10, max: 15 },
-                speed: 1.25,
-            },
+            beginner: { duration: { min: 20, max: 25 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 25, max: 30 }, speed: 1.0 },
+            casual: { duration: { min: 25, max: 30 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 15, max: 20 }, speed: 1.2 },
+            regular: { duration: { min: 40, max: 45 }, repetitions: { min: 0, max: 0 }, restDuration: { min: 10, max: 15 }, speed: 1.25 },
         },
     },
 ];
-//test
-//test
-//test
-//test
-//asim
-// sa beginner ntapos ang whole body exercise ng 18:20 seconds
-// sa intermediate natapos ang whole body exercise ng 18:45 seconds

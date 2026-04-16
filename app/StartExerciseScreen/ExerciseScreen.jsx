@@ -348,7 +348,7 @@ const ExerciseScreen = () => {
                         rate={videoSpeed}
                         source={videoSource}
                         resizeMode="cover"
-                        isLooping={false} // detect finish
+                        isLooping={true}
                         shouldPlay={isPlaying}
                         // onPlaybackStatusUpdate={(status) => {
                         //     if (status.didJustFinish) {
