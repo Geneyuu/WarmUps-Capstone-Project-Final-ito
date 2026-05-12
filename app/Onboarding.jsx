@@ -23,7 +23,7 @@ const slides = [
     {
         key: 'three',
         title: 'Customize Your Routine',
-        text: 'Adjust intensity, rest time, repetitions, and timers — all based on your preference.',
+        text: 'Adjust intensity, rest time, and timers — all based on your preference.',
         image: require('../assets/images/exercises/Defensive Slides.jpg'),
     },
 ];

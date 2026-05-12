@@ -26,15 +26,6 @@ const SettingsIndex = () => {
         setLocalIntensity(intensityValue);
     }, [intensityValue]);
 
-    // Check if the selected exercise is time-based (no repetitions)
-    // const isTimeBasedExercise = (exerciseId) => {
-    //     if (!exerciseId) return false;
-    //     const exercise = exercisesConstant.find((e) => e.id === exerciseId);
-    //     if (!exercise) return false;
-    //     const range = exercise.intensity[localIntensity]?.repetitions;
-    //     return !range || range.min === 0;
-    // };
-
     const showExercisesValues = (exerciseId, intensity) => {
         if (!exerciseId || !intensity) {
             setDurationValue('');

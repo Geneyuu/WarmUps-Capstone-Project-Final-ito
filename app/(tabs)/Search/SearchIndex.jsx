@@ -1,16 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import {
-    Dimensions,
-    FlatList,
-    Image,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+import { Dimensions, FlatList, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { EXERCISE_ASSETS } from '../../constants/exerciseAssets';
 import { exercises } from '../../constants/exerciseData';
 
@@ -22,7 +13,6 @@ const SearchIndex = () => {
     const [searchText, setSearchText] = useState('');
     const [isButtonDisabled, setIsButtonDisabled] = useState(false);
 
-    // ✅ Merge ONCE (stable)
     const mergedExercises = useMemo(() => {
         return exercises.map((exercise) => ({
             ...exercise,
@@ -32,21 +22,17 @@ const SearchIndex = () => {
 
     const [filteredExercises, setFilteredExercises] = useState(mergedExercises);
 
-    // ✅ Search handler
     const handleSearch = (text) => {
         setSearchText(text);
 
         if (text.trim() === '') {
             setFilteredExercises(mergedExercises);
         } else {
-            const filtered = mergedExercises.filter((exercise) =>
-                exercise.name.toLowerCase().includes(text.toLowerCase()),
-            );
+            const filtered = mergedExercises.filter((exercise) => exercise.name.toLowerCase().includes(text.toLowerCase()));
             setFilteredExercises(filtered);
         }
     };
 
-    // ✅ Navigation handler
     const handleExercisePress = (id) => {
         if (isButtonDisabled) return;
 
@@ -57,17 +43,13 @@ const SearchIndex = () => {
         // Reset after navigation
         setTimeout(() => {
             setSearchText('');
-            setFilteredExercises(mergedExercises); // 🔥 FIXED (not exercises)
+            setFilteredExercises(mergedExercises);
             setIsButtonDisabled(false);
         }, 500);
     };
 
     const renderExercise = ({ item }) => (
-        <TouchableOpacity
-            style={styles.card}
-            onPress={() => handleExercisePress(item.id)}
-            activeOpacity={0.8}
-        >
+        <TouchableOpacity style={styles.card} onPress={() => handleExercisePress(item.id)} activeOpacity={0.8}>
             <Image source={item.image} style={styles.image} />
             <View style={styles.cardText}>
                 <Text style={styles.title}>{item.name}</Text>
@@ -82,19 +64,8 @@ const SearchIndex = () => {
         <View style={styles.container}>
             {/* Search Bar */}
             <View style={styles.searchBar}>
-                <Ionicons
-                    name="search"
-                    size={height * 0.03}
-                    color="black"
-                    style={styles.icon}
-                />
-                <TextInput
-                    style={styles.input}
-                    placeholder="Search exercises..."
-                    placeholderTextColor="#999"
-                    value={searchText}
-                    onChangeText={handleSearch}
-                />
+                <Ionicons name="search" size={height * 0.03} color="black" style={styles.icon} />
+                <TextInput style={styles.input} placeholder="Search exercises..." placeholderTextColor="#999" value={searchText} onChangeText={handleSearch} />
             </View>
 
             {/* List */}
@@ -103,9 +74,7 @@ const SearchIndex = () => {
                 keyExtractor={(item) => item.id}
                 renderItem={renderExercise}
                 showsVerticalScrollIndicator={false}
-                ListEmptyComponent={
-                    <Text style={styles.emptyText}>No exercises found</Text>
-                }
+                ListEmptyComponent={<Text style={styles.emptyText}>No exercises found</Text>}
             />
         </View>
     );

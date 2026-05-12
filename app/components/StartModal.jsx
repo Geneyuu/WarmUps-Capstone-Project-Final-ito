@@ -189,5 +189,3 @@ const styles = StyleSheet.create({
     startBtn: { width: wp(40), height: hp(4.5), elevation: 6 },
     startText: { fontFamily: 'Norwester', fontSize: hp(1.9), color: '#fff' },
 });
-
-//testing

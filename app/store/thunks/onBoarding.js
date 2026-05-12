@@ -20,6 +20,7 @@ export const completeOnboarding = () => async (dispatch) => {
         await AsyncStorage.setItem(STORAGE_KEY, 'true');
         dispatch(setHasSeenOnboarding(true));
     } catch (error) {
+        z``;
         console.log('Error saving onboarding status', error);
     }
 };
