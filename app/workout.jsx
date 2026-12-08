@@ -393,12 +393,12 @@ const styles = StyleSheet.create({
     overlayLabel: {
         ...textStyles.heading,
     },
-    // The only text outside the theme sizes: it must be readable from far away
+    // The only text outside the theme sizes: it must be readable from far away.
+    // No lineHeight or letterSpacing here: on iPhone they push the number off center.
     overlayNumber: {
         fontFamily: fonts.bold,
         fontSize: 160,
-        lineHeight: 180,
-        letterSpacing: -6,
+        textAlign: 'center',
         color: colors.white,
     },
 });
