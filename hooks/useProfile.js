@@ -1,8 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setImage, setName } from '../app/store/slices/profileSlice';
-import { loadProfile, saveProfile } from '../app/utils/profileStorage';
+import { setImage, setName } from '@/store/slices/profileSlice';
+import { loadProfile, saveProfile } from '@/utils/profileStorage';
 
 const IMAGE_KEY = 'PROFILE_IMAGE';
 

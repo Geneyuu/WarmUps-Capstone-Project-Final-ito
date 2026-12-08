@@ -4,11 +4,11 @@ import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-nat
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSelector } from 'react-redux';
-import useProfile from '../../../hooks/useProfile';
-import Categories from '../../components/Categories';
-import FeaturedExercises from '../../components/FeaturedExercises';
-import FirstTimeModal from '../../components/FirstTimeModal';
-import ProfileModal from '../../components/ProfileModal';
+import useProfile from '@/hooks/useProfile';
+import Categories from '@/components/Categories';
+import FeaturedExercises from '@/components/FeaturedExercises';
+import FirstTimeModal from '@/components/FirstTimeModal';
+import ProfileModal from '@/components/ProfileModal';
 
 const HomeIndex = () => {
     const { userName } = useProfile();
@@ -19,27 +19,27 @@ const HomeIndex = () => {
             <FirstTimeModal />
 
             {/* HEADER */}
-            <View className="flex-row items-center justify-between px-5 my-4">
+            <View className="my-4 flex-row items-center justify-between px-5">
                 {/* LEFT */}
                 <View>
                     <View style={styles.appNameRelative}>
                         <Text style={styles.appName}>WarmUps</Text>
 
-                        <Image source={require('../../../assets/images/logo/applogo_modified.png')} style={styles.overlayLogo} />
+                        <Image source={require('@/assets/images/logo/applogo_modified.png')} style={styles.overlayLogo} />
                     </View>
 
-                    <Text className="text-gray-600 text-[11px]" style={styles.subtitle}>
+                    <Text className="text-[11px] text-gray-600" style={styles.subtitle}>
                         Cavite State University
                     </Text>
 
-                    <Text className="text-gray-600 text-[11px]" style={styles.subtitle}>
+                    <Text className="text-[11px] text-gray-600" style={styles.subtitle}>
                         Basketball WarmUp Exercises
                     </Text>
                 </View>
 
                 {/* RIGHT */}
-                <View className="flex-row items-center mt-0">
-                    <View className="items-end mr-1">
+                <View className="mt-0 flex-row items-center">
+                    <View className="mr-1 items-end">
                         <Text style={styles.greetingText}>
                             Hello, <Text style={styles.userName}>{userName}</Text>
                         </Text>
@@ -48,7 +48,7 @@ const HomeIndex = () => {
                     </View>
 
                     <TouchableOpacity activeOpacity={0.8} onPress={() => setShowProfileModal(true)}>
-                        <Image source={profileImage ? { uri: profileImage } : require('../../../assets/images/logo/person-image.png')} style={styles.profileImage} />
+                        <Image source={profileImage ? { uri: profileImage } : require('@/assets/images/logo/person-image.png')} style={styles.profileImage} />
                     </TouchableOpacity>
                 </View>
             </View>

@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import ExerciseDynamicCategory from '../../../components/ExerciseDynamicCategory';
+import ExerciseDynamicCategory from '@/components/ExerciseDynamicCategory';
 
 const WholeBodyIndex = () => {
     const { exercises } = useSelector((state) => state.exercisesData);
@@ -11,7 +11,7 @@ const WholeBodyIndex = () => {
             <ExerciseDynamicCategory
                 title="Whole Body Warm-Up Exercises"
                 description="Get ready to move! These whole body warm-up exercises are designed to activate your muscles, loosen your joints, and prepare you for peak basketball performance. Start strong, stay flexible, and reduce your risk of injury—let’s get you game-ready!"
-                image={require('../../../../assets/images/exercises/Overhead Stretch.jpg')}
+                image={require('@/assets/images/exercises/Overhead Stretch.jpg')}
                 exercises={exercises}
             />
         </>

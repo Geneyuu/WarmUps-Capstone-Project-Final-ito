@@ -4,10 +4,10 @@ import DropDownPicker from 'react-native-dropdown-picker';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
-import { exercises as exercisesConstant } from '../../constants/exerciseData';
-import { saveIntensityValue } from '../../store/thunks/intensityAction';
-import { resetExercisesDataToDefault } from '../../store/thunks/resetExercisesDataToDefault';
-import { saveExerciseSettings } from '../../store/thunks/saveExerciseSettings';
+import { exercises as exercisesConstant } from '@/constants/exerciseData';
+import { saveIntensityValue } from '@/store/thunks/intensityAction';
+import { resetExercisesDataToDefault } from '@/store/thunks/resetExercisesDataToDefault';
+import { saveExerciseSettings } from '@/store/thunks/saveExerciseSettings';
 
 const SettingsIndex = () => {
     const dispatch = useDispatch();
@@ -173,12 +173,12 @@ const SettingsIndex = () => {
     return (
         <View className="flex-1 bg-gray-100" style={styles.container}>
             {/* HEADER */}
-            <View className="flex-row justify-between items-center" style={styles.header}>
+            <View className="flex-row items-center justify-between" style={styles.header}>
                 <Text className="font-norwester" style={styles.title}>
                     Settings
                 </Text>
                 <TouchableOpacity
-                    className="border border-black rounded-lg px-4 py-2"
+                    className="rounded-lg border border-black px-4 py-2"
                     onPress={() =>
                         Alert.alert(
                             'Reset to Default',
@@ -209,7 +209,7 @@ const SettingsIndex = () => {
 
             {/* EXERCISE DROPDOWN */}
             <View className="mb-4">
-                <Text className="font-norwester mb-2" style={styles.label}>
+                <Text className="mb-2 font-norwester" style={styles.label}>
                     Select an Exercise
                 </Text>
                 <DropDownPicker
@@ -232,8 +232,8 @@ const SettingsIndex = () => {
             </View>
 
             {/* INTENSITY DROPDOWN */}
-            <View className="mb-4 z-40">
-                <Text className="font-norwester mb-2" style={styles.label}>
+            <View className="z-40 mb-4">
+                <Text className="mb-2 font-norwester" style={styles.label}>
                     Warm-Up Intensity
                 </Text>
                 <DropDownPicker
@@ -256,20 +256,20 @@ const SettingsIndex = () => {
 
             <ScrollView scrollEnabled={true} showsVerticalScrollIndicator={true}>
                 {/* DURATION & REPS */}
-                <View className="flex-row justify-between gap-4 mb-4">
+                <View className="mb-4 flex-row justify-between gap-4">
                     <View className="flex-1">
-                        <Text className="font-norwester mb-2" style={styles.inputLabel}>
+                        <Text className="mb-2 font-norwester" style={styles.inputLabel}>
                             Duration:
                         </Text>
                         <TextInput
                             value={durationValue}
                             onChangeText={setDurationValue}
                             keyboardType="numeric"
-                            className="bg-white border border-gray-300 rounded-lg font-norwester"
+                            className="rounded-lg border border-gray-300 bg-white font-norwester"
                             style={styles.input}
                         />
                         <Text
-                            className="font-norwester mt-1"
+                            className="mt-1 font-norwester"
                             style={[
                                 styles.reco,
                                 isInvalidValue(durationValue, 'duration') && {
@@ -281,7 +281,7 @@ const SettingsIndex = () => {
                         </Text>
                         <TouchableOpacity
                             disabled={isInvalidValue(durationValue, 'duration')}
-                            className="bg-gray-800 rounded-lg items-center mt-2"
+                            className="mt-2 items-center rounded-lg bg-gray-800"
                             style={[
                                 styles.saveBtn,
                                 isInvalidValue(durationValue, 'duration') && {
@@ -290,7 +290,7 @@ const SettingsIndex = () => {
                             ]}
                             onPress={() => confirmSave('Duration', 'duration', durationValue)}
                         >
-                            <Text className="text-white font-norwester" style={styles.saveText}>
+                            <Text className="font-norwester text-white" style={styles.saveText}>
                                 Save Duration
                             </Text>
                         </TouchableOpacity>
@@ -340,13 +340,13 @@ const SettingsIndex = () => {
                 </View>
 
                 {/* REST TIMER */}
-                <View className="flex-col mb-4">
-                    <Text className="font-norwester mb-2" style={styles.inputLabel}>
+                <View className="mb-4 flex-col">
+                    <Text className="mb-2 font-norwester" style={styles.inputLabel}>
                         Rest Timer:
                     </Text>
-                    <TextInput value={restValue} onChangeText={setRestValue} keyboardType="numeric" className="bg-white border border-gray-300 rounded-lg font-norwester" style={styles.input} />
+                    <TextInput value={restValue} onChangeText={setRestValue} keyboardType="numeric" className="rounded-lg border border-gray-300 bg-white font-norwester" style={styles.input} />
                     <Text
-                        className="font-norwester mt-1"
+                        className="mt-1 font-norwester"
                         style={[
                             styles.reco,
                             isInvalidValue(restValue, 'restDuration') && {
@@ -358,7 +358,7 @@ const SettingsIndex = () => {
                     </Text>
                     <TouchableOpacity
                         disabled={isInvalidValue(restValue, 'restDuration')}
-                        className="bg-gray-800 rounded-lg items-center mt-2"
+                        className="mt-2 items-center rounded-lg bg-gray-800"
                         style={[
                             styles.saveBtn,
                             isInvalidValue(restValue, 'restDuration') && {
@@ -367,7 +367,7 @@ const SettingsIndex = () => {
                         ]}
                         onPress={() => confirmSave('Rest Timer', 'restDuration', restValue)}
                     >
-                        <Text className="text-white font-norwester" style={styles.saveText}>
+                        <Text className="font-norwester text-white" style={styles.saveText}>
                             Save Rest Timer
                         </Text>
                     </TouchableOpacity>

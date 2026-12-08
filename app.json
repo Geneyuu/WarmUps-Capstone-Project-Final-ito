@@ -36,9 +36,7 @@
           "backgroundColor": "#ffffff"
         }
       ],
-      "expo-video",
-      "expo-sqlite",
-      "expo-web-browser"
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true,
