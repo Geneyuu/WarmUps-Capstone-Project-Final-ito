@@ -384,8 +384,13 @@ const styles = StyleSheet.create({
     pressed: {
         transform: [{ scale: 0.95 }],
     },
+    // Covers the whole screen. Written out by hand: React Native 0.88 no longer has StyleSheet.absoluteFillObject.
     overlay: {
-        ...StyleSheet.absoluteFillObject,
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: 'rgba(0, 0, 0, 0.88)',
