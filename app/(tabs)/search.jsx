@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 
 import ExerciseRow from '@/components/ExerciseRow';
 import { categories } from '@/constants/categories';
-import { cardShadow, colors, fonts, textStyles } from '@/constants/theme';
+import { colors, fonts, textStyles } from '@/constants/theme';
 import { getCategoryExercises } from '@/utils/exercises';
 
 export default function SearchScreen() {
@@ -26,7 +26,15 @@ export default function SearchScreen() {
 
                 <View style={styles.searchBox}>
                     <Ionicons name="search" size={20} color={colors.textMuted} />
-                    <TextInput value={query} onChangeText={setQuery} placeholder="Search exercises" placeholderTextColor={colors.textMuted} style={styles.input} returnKeyType="search" />
+                    <TextInput
+                        value={query}
+                        onChangeText={setQuery}
+                        placeholder="Search exercises"
+                        placeholderTextColor={colors.textMuted}
+                        style={styles.input}
+                        returnKeyType="search"
+                        keyboardAppearance="dark"
+                    />
                     {query !== '' && (
                         <Pressable onPress={() => setQuery('')} accessibilityRole="button" accessibilityLabel="Clear search" hitSlop={10}>
                             <Ionicons name="close-circle" size={20} color={colors.textMuted} />
@@ -92,8 +100,9 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: 10,
         backgroundColor: colors.card,
+        borderWidth: 1,
+        borderColor: colors.border,
         borderRadius: 18,
-        boxShadow: cardShadow,
     },
     input: {
         flex: 1,
@@ -117,8 +126,8 @@ const styles = StyleSheet.create({
         borderRadius: 19,
     },
     chipActive: {
-        backgroundColor: colors.ink,
-        borderColor: colors.ink,
+        backgroundColor: colors.white,
+        borderColor: colors.white,
     },
     chipText: {
         fontFamily: fonts.semibold,
@@ -126,11 +135,11 @@ const styles = StyleSheet.create({
         color: colors.text,
     },
     chipTextActive: {
-        color: colors.white,
+        color: colors.black,
     },
     list: {
         paddingHorizontal: 20,
-        paddingBottom: 48,
+        paddingBottom: 120, // room for the floating tab bar
     },
     empty: {
         marginTop: 48,

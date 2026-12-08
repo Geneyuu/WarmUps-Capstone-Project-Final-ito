@@ -19,7 +19,7 @@ export default function IntensityModal({ visible }) {
             <View style={styles.backdrop}>
                 <View style={styles.card}>
                     <View style={styles.icon}>
-                        <Ionicons name="basketball" size={30} color={colors.ink} />
+                        <Ionicons name="basketball" size={30} color={colors.black} />
                     </View>
                     <Text style={[textStyles.title, styles.center]}>What is your level?</Text>
                     <Text style={[textStyles.caption, styles.center, styles.subtitle]}>We use it to set the timers and video speed of every exercise.</Text>
@@ -41,11 +41,13 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: 20,
         justifyContent: 'center',
-        backgroundColor: 'rgba(0, 0, 0, 0.55)',
+        backgroundColor: 'rgba(0, 0, 0, 0.75)',
     },
     card: {
         padding: 24,
         backgroundColor: colors.background,
+        borderWidth: 1,
+        borderColor: colors.border,
         borderRadius: 28,
     },
     icon: {
@@ -55,7 +57,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: colors.amber,
+        backgroundColor: colors.white,
         borderRadius: 30,
     },
     center: {

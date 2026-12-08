@@ -42,7 +42,7 @@ export default function EditTimerModal({ exercise, intensity, onClose }) {
                     <Stepper label="Rest time" value={rest} min={limits.restDuration.min} max={limits.restDuration.max} onChange={setRest} />
 
                     <View style={styles.buttons}>
-                        <Button title="Cancel" variant="light" onPress={onClose} style={styles.flex} />
+                        <Button title="Cancel" variant="secondary" onPress={onClose} style={styles.flex} />
                         <Button title="Save" onPress={handleSave} style={styles.flex} />
                     </View>
                 </View>
@@ -78,7 +78,7 @@ function StepButton({ icon, label, disabled, onPress }) {
             hitSlop={6}
             style={({ pressed }) => [styles.stepButton, pressed && styles.pressed, disabled && styles.disabled]}
         >
-            <Ionicons name={icon} size={20} color={colors.ink} />
+            <Ionicons name={icon} size={20} color={colors.white} />
         </Pressable>
     );
 }
@@ -88,11 +88,13 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: 20,
         justifyContent: 'center',
-        backgroundColor: 'rgba(0, 0, 0, 0.55)',
+        backgroundColor: 'rgba(0, 0, 0, 0.75)',
     },
     card: {
         padding: 20,
         backgroundColor: colors.background,
+        borderWidth: 1,
+        borderColor: colors.border,
         borderRadius: 28,
     },
     header: {
@@ -123,7 +125,7 @@ const styles = StyleSheet.create({
         height: 40,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: colors.amberLight,
+        backgroundColor: colors.cardLight,
         borderRadius: 20,
     },
     pressed: {
@@ -135,8 +137,9 @@ const styles = StyleSheet.create({
     value: {
         minWidth: 48,
         textAlign: 'center',
-        fontFamily: fonts.title,
-        fontSize: 24,
+        fontFamily: fonts.bold,
+        fontSize: 22,
+        fontVariant: ['tabular-nums'],
         color: colors.text,
     },
     buttons: {

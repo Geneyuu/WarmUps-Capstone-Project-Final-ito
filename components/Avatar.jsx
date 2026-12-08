@@ -13,7 +13,7 @@ export default function Avatar({ name, image, size }) {
 
     return (
         <View style={[styles.placeholder, circle]}>
-            {name ? <Text style={[styles.initial, { fontSize: size * 0.42 }]}>{name[0].toUpperCase()}</Text> : <Ionicons name="person" size={size / 2} color={colors.ink} />}
+            {name ? <Text style={[styles.initial, { fontSize: size * 0.42 }]}>{name[0].toUpperCase()}</Text> : <Ionicons name="person" size={size / 2} color={colors.black} />}
         </View>
     );
 }
@@ -22,10 +22,10 @@ const styles = StyleSheet.create({
     placeholder: {
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: colors.amber,
+        backgroundColor: colors.white,
     },
     initial: {
-        fontFamily: fonts.title,
-        color: colors.ink,
+        fontFamily: fonts.bold,
+        color: colors.black,
     },
 });

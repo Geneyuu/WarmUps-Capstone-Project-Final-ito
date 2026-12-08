@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
+import { useRouter } from 'expo-router';
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Avatar from '@/components/Avatar';
-import { cardShadow, colors, fonts, textStyles } from '@/constants/theme';
+import IconButton from '@/components/IconButton';
+import { colors, fonts, textStyles } from '@/constants/theme';
 
 const developers = [
     { name: 'Christian Bajao', email: 'christian.bajao@cvsu.edu.ph' },
@@ -12,11 +14,15 @@ const developers = [
     { name: 'James Lennard Sabellano', email: 'james.sabellano@cvsu.edu.ph' },
 ];
 
+// Opened from the Settings tab
 export default function AboutScreen() {
+    const router = useRouter();
+
     return (
         <SafeAreaView edges={['top']} style={styles.screen}>
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-                <Text style={textStyles.title}>About us</Text>
+                <IconButton icon="chevron-back" label="Go back" onPress={() => router.back()} />
+                <Text style={[textStyles.title, styles.title]}>About us</Text>
 
                 <View style={styles.brandCard}>
                     <Image source={require('@/assets/images/logo/applogo_modified.png')} style={styles.logo} />
@@ -71,6 +77,9 @@ const styles = StyleSheet.create({
         padding: 20,
         paddingBottom: 48,
     },
+    title: {
+        marginTop: 16,
+    },
     flex: {
         flex: 1,
     },
@@ -80,7 +89,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 14,
-        backgroundColor: colors.amber,
+        backgroundColor: colors.white,
         borderRadius: 24,
     },
     logo: {
@@ -88,21 +97,21 @@ const styles = StyleSheet.create({
         height: 56,
     },
     wordmark: {
-        fontFamily: fonts.logo,
-        fontSize: 32,
-        lineHeight: 34,
-        textTransform: 'uppercase',
-        color: colors.ink,
+        fontFamily: fonts.bold,
+        fontSize: 26,
+        lineHeight: 30,
+        letterSpacing: -1,
+        color: colors.black,
     },
     brandText: {
         fontFamily: fonts.medium,
         fontSize: 13,
-        color: colors.ink,
+        color: colors.black,
     },
     version: {
         paddingHorizontal: 10,
         paddingVertical: 4,
-        backgroundColor: colors.ink,
+        backgroundColor: colors.black,
         borderRadius: 10,
     },
     versionText: {
@@ -123,7 +132,6 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         backgroundColor: colors.card,
         borderRadius: 22,
-        boxShadow: cardShadow,
     },
     developer: {
         paddingVertical: 14,

@@ -46,7 +46,7 @@ export default function ProfileModal({ onClose }) {
                     <Pressable onPress={pickImage} accessibilityRole="button" accessibilityLabel="Change photo" style={styles.avatar}>
                         <Avatar name={name} image={image} size={104} />
                         <View style={styles.cameraBadge}>
-                            <Ionicons name="camera" size={18} color={colors.white} />
+                            <Ionicons name="camera" size={18} color={colors.black} />
                         </View>
                     </Pressable>
 
@@ -56,10 +56,18 @@ export default function ProfileModal({ onClose }) {
                             {name.length}/{MAX_NAME_LENGTH}
                         </Text>
                     </View>
-                    <TextInput value={name} onChangeText={setName} maxLength={MAX_NAME_LENGTH} placeholder="Enter your nickname" placeholderTextColor={colors.textMuted} style={styles.input} />
+                    <TextInput
+                        value={name}
+                        onChangeText={setName}
+                        maxLength={MAX_NAME_LENGTH}
+                        placeholder="Enter your nickname"
+                        placeholderTextColor={colors.textMuted}
+                        style={styles.input}
+                        keyboardAppearance="dark"
+                    />
 
                     <View style={styles.buttons}>
-                        <Button title="Cancel" variant="light" onPress={onClose} style={styles.flex} />
+                        <Button title="Cancel" variant="secondary" onPress={onClose} style={styles.flex} />
                         <Button title="Save" onPress={handleSave} disabled={name.trim() === ''} style={styles.flex} />
                     </View>
                 </View>
@@ -73,11 +81,13 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: 20,
         justifyContent: 'center',
-        backgroundColor: 'rgba(0, 0, 0, 0.55)',
+        backgroundColor: 'rgba(0, 0, 0, 0.75)',
     },
     card: {
         padding: 24,
         backgroundColor: colors.background,
+        borderWidth: 1,
+        borderColor: colors.border,
         borderRadius: 28,
     },
     center: {
@@ -96,7 +106,7 @@ const styles = StyleSheet.create({
         height: 36,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: colors.ink,
+        backgroundColor: colors.white,
         borderWidth: 3,
         borderColor: colors.background,
         borderRadius: 18,

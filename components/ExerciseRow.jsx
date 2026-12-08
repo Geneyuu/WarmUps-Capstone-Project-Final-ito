@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { exerciseAssets } from '@/constants/exerciseAssets';
-import { cardShadow, colors, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 
 // One exercise in a list: picture, name, a short detail line and an arrow.
 export default function ExerciseRow({ exercise, subtitle, onPress }) {
@@ -28,7 +28,6 @@ const styles = StyleSheet.create({
         gap: 14,
         backgroundColor: colors.card,
         borderRadius: 20,
-        boxShadow: cardShadow,
     },
     pressed: {
         opacity: 0.7,

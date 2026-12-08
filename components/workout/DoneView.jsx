@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -18,11 +17,9 @@ export default function DoneView({ exerciseCount, minutes, levelLabel, onFinish 
 
     return (
         <SafeAreaView style={styles.screen}>
-            <StatusBar style="light" />
-
             <View style={styles.center}>
                 <Animated.View style={[styles.trophy, { transform: [{ scale }] }]}>
-                    <Ionicons name="trophy" size={56} color={colors.ink} />
+                    <Ionicons name="trophy" size={56} color={colors.black} />
                 </Animated.View>
                 <Text style={styles.title}>Warm-up complete!</Text>
                 <Text style={styles.subtitle}>Your body is ready. Time to hit the court.</Text>
@@ -34,7 +31,7 @@ export default function DoneView({ exerciseCount, minutes, levelLabel, onFinish 
                 </View>
             </View>
 
-            <Button title="Finish" icon="checkmark" variant="amber" onPress={onFinish} />
+            <Button title="Finish" icon="checkmark" onPress={onFinish} />
         </SafeAreaView>
     );
 }
@@ -53,7 +50,7 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingHorizontal: 20,
         paddingBottom: 12,
-        backgroundColor: colors.ink,
+        backgroundColor: colors.background,
     },
     center: {
         flex: 1,
@@ -66,16 +63,12 @@ const styles = StyleSheet.create({
         marginBottom: 28,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: colors.amber,
+        backgroundColor: colors.white,
         borderRadius: 64,
     },
     title: {
-        fontFamily: fonts.title,
-        fontSize: 42,
-        lineHeight: 46,
+        ...textStyles.title,
         textAlign: 'center',
-        textTransform: 'uppercase',
-        color: colors.white,
     },
     subtitle: {
         ...textStyles.body,
@@ -93,12 +86,14 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingVertical: 16,
         alignItems: 'center',
-        backgroundColor: colors.inkLight,
+        backgroundColor: colors.card,
         borderRadius: 18,
     },
     statValue: {
-        fontFamily: fonts.title,
-        fontSize: 26,
+        fontFamily: fonts.bold,
+        fontSize: 24,
+        lineHeight: 30,
+        letterSpacing: -0.5,
         color: colors.white,
     },
     statLabel: {

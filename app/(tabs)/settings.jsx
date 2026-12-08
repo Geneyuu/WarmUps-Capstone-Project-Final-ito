@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -13,6 +14,7 @@ import { resetExercises, saveIntensity } from '@/store/exercisesSlice';
 import { getTimes } from '@/utils/exercises';
 
 export default function SettingsScreen() {
+    const router = useRouter();
     const dispatch = useDispatch();
     const exercises = useSelector((state) => state.exercises.list);
     const intensity = useSelector((state) => state.exercises.intensity) ?? 'beginner';
@@ -54,7 +56,8 @@ export default function SettingsScreen() {
                     return <ExerciseRow key={exercise.id} exercise={exercise} subtitle={`${times.duration}s work · ${times.rest}s rest`} onPress={() => setEditingExercise(exercise)} />;
                 })}
 
-                <Button title="Reset all timers" icon="refresh" variant="light" onPress={handleReset} style={styles.resetButton} />
+                <Button title="Reset all timers" icon="refresh" variant="secondary" onPress={handleReset} style={styles.resetButton} />
+                <Button title="About us" icon="information-circle-outline" variant="secondary" onPress={() => router.push('/about')} style={styles.aboutButton} />
             </ScrollView>
 
             {editingExercise && <EditTimerModal exercise={editingExercise} intensity={intensity} onClose={() => setEditingExercise(null)} />}
@@ -69,7 +72,7 @@ const styles = StyleSheet.create({
     },
     content: {
         padding: 20,
-        paddingBottom: 48,
+        paddingBottom: 120, // room for the floating tab bar
     },
     sectionTitle: {
         ...textStyles.heading,
@@ -82,5 +85,8 @@ const styles = StyleSheet.create({
     },
     resetButton: {
         marginTop: 16,
+    },
+    aboutButton: {
+        marginTop: 10,
     },
 });

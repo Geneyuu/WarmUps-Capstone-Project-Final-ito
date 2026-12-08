@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
+import { BlurView } from 'expo-blur';
 import { Tabs, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { cardShadow, colors, fonts } from '@/constants/theme';
+import { colors } from '@/constants/theme';
 
-// Icon for a tab: filled with a soft highlight when active, outline when not
+// Icon for a tab: filled with a light pill when active, outline when not
 function tabIcon(name) {
     return function TabIcon({ focused, color }) {
         return (
@@ -16,36 +17,46 @@ function tabIcon(name) {
     };
 }
 
+// Frosted glass behind the tabs and the start button.
+// On Android it shows as see-through dark gray instead of a blur.
+function Glass() {
+    return <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />;
+}
+
+// A floating glass pill with the tabs, and a round start button on the right
 export default function TabsLayout() {
     const router = useRouter();
     const insets = useSafeAreaInsets();
+    const bottom = insets.bottom + 8;
 
     return (
         <View style={styles.screen}>
             <Tabs
                 screenOptions={{
                     headerShown: false,
-                    tabBarActiveTintColor: colors.ink,
+                    tabBarShowLabel: false,
+                    tabBarActiveTintColor: colors.white,
                     tabBarInactiveTintColor: colors.textMuted,
-                    tabBarLabelStyle: styles.label,
-                    tabBarStyle: [styles.tabBar, { height: 68 + insets.bottom, paddingBottom: insets.bottom }],
+                    tabBarStyle: [styles.tabBar, { bottom }],
+                    tabBarBackground: Glass,
+                    tabBarItemStyle: styles.tabItem,
+                    tabBarIconStyle: styles.tabIcon,
                     sceneStyle: { backgroundColor: colors.background },
                 }}
             >
                 <Tabs.Screen name="home" options={{ title: 'Home', tabBarIcon: tabIcon('home') }} />
-                <Tabs.Screen name="search" options={{ title: 'Search', tabBarIcon: tabIcon('search'), tabBarItemStyle: styles.leftOfButton }} />
-                <Tabs.Screen name="about" options={{ title: 'About us', tabBarIcon: tabIcon('people'), tabBarItemStyle: styles.rightOfButton }} />
+                <Tabs.Screen name="search" options={{ title: 'Search', tabBarIcon: tabIcon('search') }} />
                 <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: tabIcon('settings') }} />
             </Tabs>
 
-            {/* Big start button in the middle of the tab bar */}
             <Pressable
                 onPress={() => router.push('/start')}
                 accessibilityRole="button"
                 accessibilityLabel="Start warm-up"
-                style={({ pressed }) => [styles.startButton, { bottom: insets.bottom + 30 }, pressed && styles.pressed]}
+                style={({ pressed }) => [styles.startButton, { bottom }, pressed && styles.pressed]}
             >
-                <Ionicons name="basketball" size={36} color={colors.amber} />
+                <Glass />
+                <Ionicons name="basketball" size={30} color={colors.white} />
             </Pressable>
         </View>
     );
@@ -56,44 +67,49 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     tabBar: {
-        paddingTop: 8,
-        backgroundColor: colors.card,
-        borderTopWidth: 0,
-        boxShadow: cardShadow,
+        position: 'absolute',
+        left: 16,
+        right: 96, // room for the start button
+        height: 64,
+        paddingBottom: 0,
+        overflow: 'hidden', // keeps the glass inside the round corners
+        backgroundColor: 'transparent',
+        borderWidth: 1,
+        borderTopWidth: 1,
+        borderColor: 'rgba(255, 255, 255, 0.12)',
+        borderTopColor: 'rgba(255, 255, 255, 0.12)',
+        borderRadius: 32,
     },
-    label: {
-        marginTop: 4,
-        fontFamily: fonts.semibold,
-        fontSize: 11,
+    tabItem: {
+        height: 62,
+        paddingVertical: 0,
+        justifyContent: 'center',
+    },
+    tabIcon: {
+        width: 64,
+        height: 44,
     },
     iconPill: {
-        width: 52,
-        height: 30,
+        width: 64,
+        height: 44,
         alignItems: 'center',
         justifyContent: 'center',
-        borderRadius: 15,
+        borderRadius: 22,
     },
     iconPillActive: {
-        backgroundColor: colors.amberLight,
-    },
-    leftOfButton: {
-        marginRight: 40,
-    },
-    rightOfButton: {
-        marginLeft: 40,
+        backgroundColor: 'rgba(255, 255, 255, 0.14)',
     },
     startButton: {
         position: 'absolute',
-        alignSelf: 'center',
-        width: 68,
-        height: 68,
+        right: 16,
+        width: 64,
+        height: 64,
+        overflow: 'hidden',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: colors.ink,
-        borderWidth: 4,
-        borderColor: colors.background,
-        borderRadius: 34,
-        boxShadow: '0 6px 16px rgba(18, 18, 20, 0.25)',
+        borderWidth: 1,
+        borderColor: 'rgba(255, 255, 255, 0.12)',
+        borderRadius: 32,
     },
     pressed: {
         transform: [{ scale: 0.94 }],

@@ -1,7 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
-import { StatusBar } from 'expo-status-bar';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -13,7 +12,7 @@ import IconButton from '@/components/IconButton';
 import { categories } from '@/constants/categories';
 import { exerciseAssets } from '@/constants/exerciseAssets';
 import { intensityLevels } from '@/constants/intensity';
-import { cardShadow, colors, fonts, textStyles } from '@/constants/theme';
+import { colors, fonts, textStyles } from '@/constants/theme';
 import { getTimes } from '@/utils/exercises';
 
 export default function ExerciseDetailScreen() {
@@ -54,11 +53,10 @@ export default function ExerciseDetailScreen() {
 
     return (
         <View style={styles.screen}>
-            <StatusBar style="light" />
             <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 24 }} showsVerticalScrollIndicator={false}>
                 <View style={styles.videoBox}>
                     <VideoView player={player} style={styles.fill} contentFit="cover" nativeControls={false} />
-                    <LinearGradient colors={['rgba(18, 18, 20, 0.5)', 'transparent']} style={styles.topShade} />
+                    <LinearGradient colors={['rgba(0, 0, 0, 0.5)', 'transparent']} style={styles.topShade} />
                     <View style={[styles.backButton, { top: insets.top + 8 }]}>
                         <IconButton icon="chevron-back" label="Go back" variant="glass" onPress={() => router.back()} />
                     </View>
@@ -77,7 +75,7 @@ export default function ExerciseDetailScreen() {
                     <Text style={styles.sectionTitle}>How to do it</Text>
                     <Text style={styles.description}>{exercise.description}</Text>
 
-                    <Button title={isReading ? 'Stop reading' : 'Read aloud'} icon={isReading ? 'stop' : 'volume-high'} variant="light" onPress={toggleReading} style={styles.readButton} />
+                    <Button title={isReading ? 'Stop reading' : 'Read aloud'} icon={isReading ? 'stop' : 'volume-high'} variant="secondary" onPress={toggleReading} style={styles.readButton} />
                 </View>
             </ScrollView>
         </View>
@@ -97,6 +95,8 @@ const styles = StyleSheet.create({
     // Fills the parent. Width and height are set so it also works on the web.
     fill: {
         position: 'absolute',
+        top: 0,
+        left: 0,
         width: '100%',
         height: '100%',
     },
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     },
     videoBox: {
         height: 420,
-        backgroundColor: colors.ink,
+        backgroundColor: colors.card,
     },
     topShade: {
         position: 'absolute',
@@ -129,9 +129,9 @@ const styles = StyleSheet.create({
     title: {
         ...textStyles.title,
         marginTop: 4,
-        fontSize: 40,
-        lineHeight: 44,
-        textTransform: 'uppercase',
+        fontSize: 36,
+        lineHeight: 40,
+        letterSpacing: -1.2,
     },
     stats: {
         marginTop: 20,
@@ -144,11 +144,12 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: colors.card,
         borderRadius: 18,
-        boxShadow: cardShadow,
     },
     statValue: {
-        fontFamily: fonts.title,
-        fontSize: 24,
+        fontFamily: fonts.bold,
+        fontSize: 22,
+        lineHeight: 28,
+        letterSpacing: -0.5,
         color: colors.text,
     },
     sectionTitle: {

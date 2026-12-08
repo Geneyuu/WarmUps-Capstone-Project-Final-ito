@@ -13,12 +13,11 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
     const [fontsLoaded, fontError] = useFonts({
-        [fonts.regular]: require('@/assets/fonts/Barlow-Regular.ttf'),
-        [fonts.medium]: require('@/assets/fonts/Barlow-Medium.ttf'),
-        [fonts.semibold]: require('@/assets/fonts/Barlow-SemiBold.ttf'),
-        [fonts.bold]: require('@/assets/fonts/Barlow-Bold.ttf'),
-        [fonts.title]: require('@/assets/fonts/BarlowCondensed-Bold.ttf'),
-        [fonts.logo]: require('@/assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf'),
+        [fonts.regular]: require('@/assets/fonts/Inter-Regular.ttf'),
+        [fonts.medium]: require('@/assets/fonts/Inter-Medium.ttf'),
+        [fonts.semibold]: require('@/assets/fonts/Inter-SemiBold.ttf'),
+        [fonts.bold]: require('@/assets/fonts/Inter-Bold.ttf'),
+        [fonts.mono]: require('@/assets/fonts/GeistMono-Medium.ttf'),
     });
 
     useEffect(() => {
@@ -33,7 +32,7 @@ export default function RootLayout() {
 
     return (
         <Provider store={store}>
-            <StatusBar style="dark" />
+            <StatusBar style="light" />
             <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
                 <Stack.Screen name="index" options={{ animation: 'fade' }} />
                 <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
