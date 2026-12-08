@@ -9,7 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import IconButton from '@/components/IconButton';
 import TimerRing from '@/components/workout/TimerRing';
 import { exerciseAssets } from '@/constants/exerciseAssets';
-import { colors, fonts, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 
 // The rest screen between exercises. `nextExercise` is missing after the last exercise.
 export default function RestView({ timeLeft, totalTime, nextExercise, onExit }) {
@@ -31,7 +31,7 @@ export default function RestView({ timeLeft, totalTime, nextExercise, onExit }) 
 
             <View style={styles.topBar}>
                 <Text style={styles.eyebrow}>Rest</Text>
-                <IconButton icon="close" label="Leave workout" variant="dark" onPress={onExit} />
+                <IconButton icon="close" label="Leave workout" onPress={onExit} />
             </View>
 
             <View style={styles.center}>
@@ -39,9 +39,9 @@ export default function RestView({ timeLeft, totalTime, nextExercise, onExit }) 
                     size={Math.min(240, height * 0.28)}
                     timeLeft={timeLeft}
                     totalTime={totalTime}
-                    color={colors.ink}
+                    color={colors.black}
                     trackColor="rgba(0, 0, 0, 0.1)"
-                    textColor={colors.ink}
+                    textColor={colors.black}
                     label="seconds left"
                 />
                 <Text style={styles.title}>{nextExercise ? 'Catch your breath' : 'Warm-up done!'}</Text>
@@ -69,7 +69,7 @@ function UpNextCard({ exercise }) {
                 <Text style={styles.upNext}>Up next</Text>
                 <Text style={styles.cardTitle}>{exercise.name}</Text>
             </View>
-            <Ionicons name="play-forward" size={22} color={colors.amber} />
+            <Ionicons name="play-forward" size={22} color={colors.white} />
         </View>
     );
 }
@@ -78,6 +78,8 @@ const styles = StyleSheet.create({
     // Fills the parent. Width and height are set so it also works on the web.
     fill: {
         position: 'absolute',
+        top: 0,
+        left: 0,
         width: '100%',
         height: '100%',
     },
@@ -85,7 +87,7 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingHorizontal: 20,
         paddingBottom: 12,
-        backgroundColor: colors.amber,
+        backgroundColor: colors.white, // white rest screen, the opposite of the black workout screen
     },
     topBar: {
         paddingTop: 8,
@@ -96,7 +98,7 @@ const styles = StyleSheet.create({
     eyebrow: {
         ...textStyles.eyebrow,
         fontSize: 14,
-        color: colors.ink,
+        color: colors.black,
     },
     center: {
         flex: 1,
@@ -106,13 +108,13 @@ const styles = StyleSheet.create({
     title: {
         ...textStyles.title,
         marginTop: 24,
-        textTransform: 'uppercase',
+        color: colors.black,
     },
     subtitle: {
         ...textStyles.body,
         marginTop: 4,
         textAlign: 'center',
-        color: 'rgba(18, 18, 20, 0.7)',
+        color: 'rgba(10, 10, 10, 0.7)',
     },
     card: {
         padding: 12,
@@ -120,7 +122,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 14,
-        backgroundColor: colors.ink,
+        backgroundColor: colors.black,
         borderRadius: 24,
     },
     video: {
@@ -135,11 +137,9 @@ const styles = StyleSheet.create({
     },
     upNext: {
         ...textStyles.eyebrow,
-        color: colors.amber,
+        color: colors.whiteMuted,
     },
     cardTitle: {
-        fontFamily: fonts.title,
-        fontSize: 24,
-        color: colors.white,
+        ...textStyles.heading,
     },
 });

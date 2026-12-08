@@ -42,7 +42,8 @@ npx expo start -c
 app/                 Screens. Every file here is a route (Expo Router).
   index.jsx          Intro screen, loads the saved data
   onboarding.jsx     First-time welcome slides
-  (tabs)/            The tabs: home, search, about, settings
+  (tabs)/            The tabs: home, search, settings
+  about.jsx          About us, opened from Settings
   category/[id].jsx  Exercises of one category
   exercise/[id].jsx  Video and steps of one exercise
   start.jsx          Choose the recommended or a custom order
@@ -57,9 +58,13 @@ assets/              Fonts, images, videos and sounds
 
 ## Design
 
+Black and white: black screens, dark gray cards, white buttons. The exercise pictures are black and white too. The videos stay in color.
+
 Every color, font and text style is in `constants/theme.js`. Use those instead of typing a color in a screen. Styles are written with `StyleSheet.create` (no Tailwind).
 
-Fonts: Barlow and Barlow Condensed (Open Font License, see `assets/fonts/OFL.txt`).
+The tab bar floats over the screens with a glass blur (`expo-blur`). On Android it shows as see-through dark gray instead of a blur. Scrolling screens in the tabs need about `120` bottom padding so the last item is not hidden behind it.
+
+Fonts: Inter for text and Geist Mono for small labels (Open Font License, see the `-OFL.txt` files in `assets/fonts/`).
 
 ## Working together
 

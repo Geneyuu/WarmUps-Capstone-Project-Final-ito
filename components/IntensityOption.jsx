@@ -12,7 +12,7 @@ export default function IntensityOption({ level, isSelected, onPress }) {
             accessibilityState={{ checked: isSelected }}
             style={({ pressed }) => [styles.option, isSelected && styles.optionSelected, pressed && styles.pressed]}
         >
-            <View style={[styles.check, isSelected && styles.checkSelected]}>{isSelected && <Ionicons name="checkmark" size={14} color={colors.ink} />}</View>
+            <View style={[styles.check, isSelected && styles.checkSelected]}>{isSelected && <Ionicons name="checkmark" size={14} color={colors.black} />}</View>
             <View style={styles.texts}>
                 <Text style={textStyles.label}>{level.label}</Text>
                 <Text style={textStyles.caption}>{level.description}</Text>
@@ -33,8 +33,8 @@ const styles = StyleSheet.create({
         borderRadius: 18,
     },
     optionSelected: {
-        backgroundColor: colors.amberLight,
-        borderColor: colors.ink,
+        backgroundColor: colors.cardLight,
+        borderColor: colors.white,
     },
     pressed: {
         opacity: 0.8,
@@ -50,8 +50,8 @@ const styles = StyleSheet.create({
         borderRadius: 12,
     },
     checkSelected: {
-        backgroundColor: colors.amber,
-        borderColor: colors.amber,
+        backgroundColor: colors.white,
+        borderColor: colors.white,
     },
     texts: {
         flex: 1,

@@ -21,7 +21,7 @@ export default function TimerRing({ size, timeLeft, totalTime, color, trackColor
         >
             {() => (
                 <View style={styles.center}>
-                    <Text style={[styles.time, { fontSize: size * 0.28, color: textColor }]}>{formatTime(timeLeft)}</Text>
+                    <Text style={[styles.time, { fontSize: size * 0.26, letterSpacing: size * -0.01, color: textColor }]}>{formatTime(timeLeft)}</Text>
                     <Text style={[styles.label, { color: textColor }]}>{label}</Text>
                 </View>
             )}
@@ -34,12 +34,13 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     time: {
-        fontFamily: fonts.title,
+        fontFamily: fonts.bold,
+        fontVariant: ['tabular-nums'], // every digit has the same width, so the time does not jump
     },
     label: {
-        fontFamily: fonts.bold,
-        fontSize: 12,
-        letterSpacing: 1.2,
+        fontFamily: fonts.mono,
+        fontSize: 11,
+        letterSpacing: 1,
         textTransform: 'uppercase',
         opacity: 0.7,
     },

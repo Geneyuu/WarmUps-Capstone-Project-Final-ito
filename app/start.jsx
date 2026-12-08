@@ -63,12 +63,12 @@ export default function StartSheet() {
                                 hitSlop={8}
                                 style={[styles.moveButton, position === 0 && styles.disabled]}
                             >
-                                <Ionicons name="arrow-up" size={18} color={colors.ink} />
+                                <Ionicons name="arrow-up" size={18} color={colors.white} />
                             </Pressable>
                         </View>
                     ))}
 
-                <Button title="Start warm-up" icon="play" variant="amber" onPress={handleStart} style={styles.startButton} />
+                <Button title="Start warm-up" icon="play" onPress={handleStart} style={styles.startButton} />
             </View>
         </View>
     );
@@ -83,13 +83,13 @@ function ModeOption({ title, description, icon, isSelected, onPress }) {
             style={({ pressed }) => [styles.option, isSelected && styles.optionSelected, pressed && styles.pressed]}
         >
             <View style={[styles.optionIcon, isSelected && styles.optionIconSelected]}>
-                <Ionicons name={icon} size={20} color={isSelected ? colors.ink : colors.textMuted} />
+                <Ionicons name={icon} size={20} color={isSelected ? colors.black : colors.textMuted} />
             </View>
             <View style={styles.flex}>
                 <Text style={textStyles.label}>{title}</Text>
                 <Text style={textStyles.caption}>{description}</Text>
             </View>
-            <Ionicons name={isSelected ? 'radio-button-on' : 'radio-button-off'} size={22} color={isSelected ? colors.ink : colors.border} />
+            <Ionicons name={isSelected ? 'radio-button-on' : 'radio-button-off'} size={22} color={isSelected ? colors.white : colors.textMuted} />
         </Pressable>
     );
 }
@@ -98,11 +98,14 @@ const styles = StyleSheet.create({
     backdrop: {
         flex: 1,
         justifyContent: 'flex-end',
-        backgroundColor: 'rgba(0, 0, 0, 0.55)',
+        backgroundColor: 'rgba(0, 0, 0, 0.75)',
     },
     sheet: {
         padding: 20,
         backgroundColor: colors.background,
+        borderWidth: 1,
+        borderBottomWidth: 0,
+        borderColor: colors.border,
         borderTopLeftRadius: 32,
         borderTopRightRadius: 32,
     },
@@ -111,7 +114,7 @@ const styles = StyleSheet.create({
         height: 5,
         marginBottom: 16,
         alignSelf: 'center',
-        backgroundColor: colors.border,
+        backgroundColor: colors.cardLight,
         borderRadius: 3,
     },
     subtitle: {
@@ -131,7 +134,7 @@ const styles = StyleSheet.create({
         borderRadius: 18,
     },
     optionSelected: {
-        borderColor: colors.ink,
+        borderColor: colors.white,
     },
     pressed: {
         opacity: 0.8,
@@ -141,11 +144,11 @@ const styles = StyleSheet.create({
         height: 44,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: colors.background,
+        backgroundColor: colors.cardLight,
         borderRadius: 14,
     },
     optionIconSelected: {
-        backgroundColor: colors.amber,
+        backgroundColor: colors.white,
     },
     flex: {
         flex: 1,
@@ -167,18 +170,18 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
         textAlign: 'center',
         lineHeight: 26,
-        backgroundColor: colors.ink,
+        backgroundColor: colors.white,
         borderRadius: 13,
         fontFamily: fonts.bold,
         fontSize: 13,
-        color: colors.white,
+        color: colors.black,
     },
     moveButton: {
         width: 36,
         height: 36,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: colors.amberLight,
+        backgroundColor: colors.cardLight,
         borderRadius: 18,
     },
     disabled: {

@@ -5,7 +5,6 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
-import { StatusBar } from 'expo-status-bar';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useState } from 'react';
 import { Alert, Animated, BackHandler, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -21,14 +20,6 @@ import { exerciseAssets } from '@/constants/exerciseAssets';
 import { intensityLevels } from '@/constants/intensity';
 import { colors, fonts, textStyles } from '@/constants/theme';
 import { getCategoryExercises, getTimes, getTotalMinutes } from '@/utils/exercises';
-
-// Green at the start, amber in the middle, red near the end
-function getTimerColor(timeLeft, totalTime) {
-    const part = timeLeft / totalTime;
-    if (part > 0.6) return colors.green;
-    if (part > 0.3) return colors.amber;
-    return colors.red;
-}
 
 // The workout player. It goes: exercise -> rest -> next exercise -> rest ... -> done
 export default function WorkoutScreen() {
@@ -201,14 +192,12 @@ export default function WorkoutScreen() {
 
     return (
         <View style={styles.screen}>
-            <StatusBar style="light" />
-
             <View style={[styles.videoBox, { height: height * 0.42 }]}>
                 <ExerciseVideo exerciseId={exercise.id} speed={times.speed} isPlaying={isPlaying} />
-                <LinearGradient colors={['rgba(18, 18, 20, 0.7)', 'transparent']} style={styles.topShade} />
+                <LinearGradient colors={['rgba(0, 0, 0, 0.7)', 'transparent']} style={styles.topShade} />
 
                 <View style={[styles.topBar, { top: insets.top + 8 }]}>
-                    {/* One bar per exercise. Amber bars are done or in progress. */}
+                    {/* One bar per exercise. White bars are done or in progress. */}
                     <View style={styles.progress}>
                         {exercises.map((item, itemIndex) => (
                             <View key={item.id} style={[styles.progressBar, itemIndex <= index && styles.progressBarDone]} />
@@ -224,7 +213,7 @@ export default function WorkoutScreen() {
             </View>
 
             <View style={styles.info}>
-                <Text style={styles.eyebrow}>
+                <Text style={textStyles.eyebrow}>
                     {category.title} · {level.label}
                 </Text>
                 <Text style={styles.name}>{exercise.name}</Text>
@@ -238,22 +227,22 @@ export default function WorkoutScreen() {
                     size={Math.min(200, height * 0.22)}
                     timeLeft={timeLeft}
                     totalTime={times.duration}
-                    color={getTimerColor(timeLeft, times.duration)}
-                    trackColor={colors.inkLight}
+                    color={timeLeft <= 5 ? colors.red : colors.white} // red for the last 5 seconds
+                    trackColor={colors.cardLight}
                     textColor={colors.white}
                     label="seconds left"
                 />
                 <View style={styles.controls}>
-                    <IconButton icon="refresh" label="Restart workout" variant="dark" size={56} onPress={handleRestart} />
+                    <IconButton icon="refresh" label="Restart workout" size={56} onPress={handleRestart} />
                     <Pressable
                         onPress={handlePlayPress}
                         accessibilityRole="button"
                         accessibilityLabel={isPlaying ? 'Pause' : 'Play'}
                         style={({ pressed }) => [styles.playButton, pressed && styles.pressed]}
                     >
-                        <Ionicons name={isPlaying ? 'pause' : 'play'} size={36} color={colors.ink} style={!isPlaying && styles.playIcon} />
+                        <Ionicons name={isPlaying ? 'pause' : 'play'} size={36} color={colors.black} style={!isPlaying && styles.playIcon} />
                     </Pressable>
-                    <IconButton icon={isReading ? 'stop' : 'volume-high'} label={isReading ? 'Stop reading' : 'Read instructions aloud'} variant="dark" size={56} onPress={toggleReading} />
+                    <IconButton icon={isReading ? 'stop' : 'volume-high'} label={isReading ? 'Stop reading' : 'Read instructions aloud'} size={56} onPress={toggleReading} />
                 </View>
             </View>
 
@@ -302,16 +291,18 @@ const styles = StyleSheet.create({
     // Fills the parent. Width and height are set so it also works on the web.
     fill: {
         position: 'absolute',
+        top: 0,
+        left: 0,
         width: '100%',
         height: '100%',
     },
     screen: {
         flex: 1,
-        backgroundColor: colors.ink,
+        backgroundColor: colors.background,
     },
     videoBox: {
         overflow: 'hidden',
-        backgroundColor: colors.inkLight,
+        backgroundColor: colors.card,
         borderBottomLeftRadius: 32,
         borderBottomRightRadius: 32,
     },
@@ -339,7 +330,7 @@ const styles = StyleSheet.create({
         borderRadius: 2,
     },
     progressBarDone: {
-        backgroundColor: colors.amber,
+        backgroundColor: colors.white,
     },
     headerRow: {
         flexDirection: 'row',
@@ -352,25 +343,17 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
         backgroundColor: 'rgba(0, 0, 0, 0.35)',
         borderRadius: 14,
-        fontFamily: fonts.bold,
-        fontSize: 14,
+        fontFamily: fonts.mono,
+        fontSize: 13,
         color: colors.white,
     },
     info: {
         paddingHorizontal: 24,
         paddingTop: 20,
     },
-    eyebrow: {
-        ...textStyles.eyebrow,
-        color: colors.amber,
-    },
     name: {
-        marginTop: 4,
-        fontFamily: fonts.title,
-        fontSize: 36,
-        lineHeight: 40,
-        textTransform: 'uppercase',
-        color: colors.white,
+        ...textStyles.title,
+        marginTop: 6,
     },
     description: {
         ...textStyles.body,
@@ -394,7 +377,7 @@ const styles = StyleSheet.create({
         height: 84,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: colors.amber,
+        backgroundColor: colors.white,
         borderRadius: 42,
     },
     playIcon: {
@@ -407,17 +390,18 @@ const styles = StyleSheet.create({
         ...StyleSheet.absoluteFillObject,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: 'rgba(18, 18, 20, 0.88)',
+        backgroundColor: 'rgba(0, 0, 0, 0.88)',
     },
     overlayLabel: {
         ...textStyles.eyebrow,
         fontSize: 16,
-        color: colors.amber,
+        color: colors.white,
     },
     overlayNumber: {
-        fontFamily: fonts.title,
+        fontFamily: fonts.bold,
         fontSize: 160,
-        lineHeight: 176,
+        lineHeight: 180,
+        letterSpacing: -6,
         color: colors.white,
     },
 });

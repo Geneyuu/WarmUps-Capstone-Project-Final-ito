@@ -5,10 +5,8 @@ import { colors } from '@/constants/theme';
 
 // Round button with only an icon (back, close, sound...).
 // `label` is what screen readers say, since there is no text.
-// variant: 'light' (white), 'glass' (see-through, for on top of photos) or 'dark' (for dark screens)
-export default function IconButton({ icon, label, onPress, variant = 'light', size = 44 }) {
-    const iconColor = variant === 'light' ? colors.ink : colors.white;
-
+// variant: 'dark' (dark gray) or 'glass' (see-through, for on top of videos)
+export default function IconButton({ icon, label, onPress, variant = 'dark', size = 44 }) {
     return (
         <Pressable
             onPress={onPress}
@@ -17,7 +15,7 @@ export default function IconButton({ icon, label, onPress, variant = 'light', si
             hitSlop={8}
             style={({ pressed }) => [styles.button, styles[variant], { width: size, height: size, borderRadius: size / 2 }, pressed && styles.pressed]}
         >
-            <Ionicons name={icon} size={size / 2} color={iconColor} />
+            <Ionicons name={icon} size={size / 2} color={colors.white} />
         </Pressable>
     );
 }
@@ -27,14 +25,11 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
-    light: {
-        backgroundColor: colors.white,
+    dark: {
+        backgroundColor: colors.cardLight,
     },
     glass: {
-        backgroundColor: 'rgba(0, 0, 0, 0.35)',
-    },
-    dark: {
-        backgroundColor: colors.inkLight,
+        backgroundColor: 'rgba(0, 0, 0, 0.4)',
     },
     pressed: {
         opacity: 0.7,

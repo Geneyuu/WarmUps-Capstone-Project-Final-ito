@@ -1,6 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import { FlatList, Image, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
@@ -25,7 +24,7 @@ export default function CategoryScreen() {
         <>
             <View style={styles.hero}>
                 <Image source={category.image} style={styles.fill} />
-                <LinearGradient colors={['rgba(18, 18, 20, 0.3)', 'transparent', 'rgba(18, 18, 20, 0.85)']} style={StyleSheet.absoluteFill} />
+                <LinearGradient colors={['rgba(0, 0, 0, 0.4)', 'transparent', 'rgba(0, 0, 0, 0.9)']} style={StyleSheet.absoluteFill} />
                 <View style={[styles.backButton, { top: insets.top + 8 }]}>
                     <IconButton icon="chevron-back" label="Go back" variant="glass" onPress={() => router.back()} />
                 </View>
@@ -45,7 +44,6 @@ export default function CategoryScreen() {
 
     return (
         <View style={styles.screen}>
-            <StatusBar style="light" />
             <FlatList
                 data={categoryExercises}
                 keyExtractor={(item) => item.id}
@@ -69,6 +67,8 @@ const styles = StyleSheet.create({
     // Fills the parent. Width and height are set so it also works on the web.
     fill: {
         position: 'absolute',
+        top: 0,
+        left: 0,
         width: '100%',
         height: '100%',
     },
@@ -81,18 +81,17 @@ const styles = StyleSheet.create({
         padding: 20,
         paddingBottom: 48,
         justifyContent: 'flex-end',
-        backgroundColor: colors.amber,
+        backgroundColor: colors.card,
     },
     backButton: {
         position: 'absolute',
         left: 20,
     },
     title: {
-        fontFamily: fonts.title,
-        fontSize: 48,
-        lineHeight: 50,
-        textTransform: 'uppercase',
-        color: colors.white,
+        ...textStyles.title,
+        fontSize: 44,
+        lineHeight: 48,
+        letterSpacing: -1.5,
     },
     pills: {
         marginTop: 10,

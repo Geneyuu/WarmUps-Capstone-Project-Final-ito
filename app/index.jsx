@@ -35,7 +35,7 @@ export default function IntroScreen() {
     return (
         <SafeAreaView style={styles.screen}>
             <View style={styles.center}>
-                <Image source={require('@/assets/images/logo/applogo_modified.png')} style={styles.logo} />
+                <Image source={require('@/assets/images/logo/logo-white.png')} style={styles.logo} />
                 <Text style={styles.wordmark}>WarmUps</Text>
                 <Text style={styles.tagline}>Basketball warm-up exercises</Text>
 
@@ -55,7 +55,7 @@ export default function IntroScreen() {
 const styles = StyleSheet.create({
     screen: {
         flex: 1,
-        backgroundColor: colors.amber,
+        backgroundColor: colors.background,
     },
     center: {
         flex: 1,
@@ -68,27 +68,27 @@ const styles = StyleSheet.create({
         marginBottom: 20,
     },
     wordmark: {
-        fontFamily: fonts.logo,
-        fontSize: 64,
-        lineHeight: 68,
-        textTransform: 'uppercase',
-        color: colors.ink,
+        fontFamily: fonts.bold,
+        fontSize: 52,
+        lineHeight: 60,
+        letterSpacing: -2,
+        color: colors.white,
     },
     tagline: {
-        ...textStyles.label,
-        color: 'rgba(18, 18, 20, 0.7)',
+        ...textStyles.eyebrow,
+        fontSize: 13,
     },
     track: {
         width: 160,
         height: 6,
         marginTop: 40,
         overflow: 'hidden',
-        backgroundColor: 'rgba(18, 18, 20, 0.15)',
+        backgroundColor: colors.cardLight,
         borderRadius: 3,
     },
     bar: {
         height: '100%',
-        backgroundColor: colors.ink,
+        backgroundColor: colors.white,
         borderRadius: 3,
     },
     footer: {
@@ -102,6 +102,5 @@ const styles = StyleSheet.create({
     },
     school: {
         ...textStyles.caption,
-        color: colors.ink,
     },
 });

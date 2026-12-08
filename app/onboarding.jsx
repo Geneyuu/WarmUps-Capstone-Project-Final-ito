@@ -53,7 +53,7 @@ export default function OnboardingScreen() {
 
                 <View style={styles.buttons}>
                     {isLastSlide ? (
-                        <Button title="Get started" icon="basketball" variant="amber" onPress={finish} style={styles.flex} />
+                        <Button title="Get started" icon="basketball" onPress={finish} style={styles.flex} />
                     ) : (
                         <>
                             <Pressable onPress={finish} accessibilityRole="button" hitSlop={12} style={styles.skip}>
@@ -92,18 +92,17 @@ const styles = StyleSheet.create({
     dot: {
         width: 8,
         height: 8,
-        backgroundColor: colors.border,
+        backgroundColor: colors.cardLight,
         borderRadius: 4,
     },
     dotActive: {
         width: 28,
-        backgroundColor: colors.ink,
+        backgroundColor: colors.white,
     },
     title: {
         ...textStyles.title,
-        fontSize: 38,
+        fontSize: 36,
         lineHeight: 40,
-        textTransform: 'uppercase',
     },
     text: {
         ...textStyles.body,
