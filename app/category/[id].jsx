@@ -30,7 +30,8 @@ export default function CategoryScreen() {
                     <IconButton icon={ChevronLeft} label="Go back" variant="glass" onPress={() => router.back()} />
                 </View>
                 <View style={styles.heroText}>
-                    <Text style={styles.title}>{category.title}</Text>
+                    {/* One word per line, so every category title looks the same on every phone */}
+                    <Text style={styles.title}>{category.title.replace(' ', '\n')}</Text>
                     <View style={styles.pills}>
                         <Text style={styles.pill}>{categoryExercises.length} exercises</Text>
                         <Text style={styles.pill}>about {getTotalMinutes(categoryExercises, intensity)} min</Text>
