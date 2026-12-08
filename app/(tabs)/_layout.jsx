@@ -1,4 +1,5 @@
 import { BlurView } from 'expo-blur';
+import * as Haptics from 'expo-haptics';
 import { Tabs, useRouter } from 'expo-router';
 import { House, Search, Settings } from 'lucide-react-native';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
@@ -25,6 +26,7 @@ export default function TabsLayout() {
 
 // Our own tab bar: a floating glass pill with the three tabs, and a round start button on the right.
 // Both are 64 tall and sit on the same line, and every tab gets the same width.
+// The phone gives a small tap (haptic) when you switch tabs, and a stronger one on the start button.
 function TabBar({ state, navigateToTab }) {
     const router = useRouter();
     const insets = useSafeAreaInsets();
@@ -39,19 +41,32 @@ function TabBar({ state, navigateToTab }) {
                     return (
                         <Pressable
                             key={route.key}
-                            onPress={() => navigateToTab(route.key)}
+                            onPress={() => {
+                                if (!isActive) {
+                                    Haptics.selectionAsync();
+                                    navigateToTab(route.key);
+                                }
+                            }}
                             accessibilityRole="tab"
                             accessibilityLabel={tabs[route.name].label}
                             accessibilityState={{ selected: isActive }}
-                            style={[styles.tab, isActive && styles.tabActive]}
+                            style={({ pressed }) => [styles.tab, isActive && styles.tabActive, pressed && styles.pressed]}
                         >
-                            <Icon size={22} color={isActive ? colors.white : colors.textMuted} />
+                            <Icon size={22} color={isActive ? colors.white : colors.textMuted} strokeWidth={isActive ? 2.5 : 2} />
                         </Pressable>
                     );
                 })}
             </View>
 
-            <Pressable onPress={() => router.push('/start')} accessibilityRole="button" accessibilityLabel="Start warm-up" style={({ pressed }) => [styles.startButton, pressed && styles.pressed]}>
+            <Pressable
+                onPress={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                    router.push('/start');
+                }}
+                accessibilityRole="button"
+                accessibilityLabel="Start warm-up"
+                style={({ pressed }) => [styles.startButton, pressed && styles.pressed]}
+            >
                 <Glass />
                 <Image source={require('@/assets/images/logo/logo-white.png')} style={styles.ball} />
             </Pressable>
@@ -108,7 +123,8 @@ const styles = StyleSheet.create({
         width: 30,
         height: 30,
     },
+    // Shrinks a little while your finger is on it
     pressed: {
-        transform: [{ scale: 0.94 }],
+        transform: [{ scale: 0.92 }],
     },
 });
