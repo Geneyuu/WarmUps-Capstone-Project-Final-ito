@@ -64,7 +64,7 @@ Every color, font and text style is in `constants/theme.js`. Use those instead o
 
 The tab bar is our own small component in `app/(tabs)/_layout.jsx`: a floating glass pill with the three tabs (every tab the same width) and a round start button on the right. The glass is a blur from `expo-blur`. On Android it shows as see-through dark gray instead of a blur. Scrolling screens in the tabs need about `120` bottom padding so the last item is not hidden behind it.
 
-Fonts: Inter for text and Geist Mono for small labels (Open Font License, see the `-OFL.txt` files in `assets/fonts/`). Every text uses one of the `textStyles` in `constants/theme.js`, so the sizes stay the same on every page.
+Fonts: Archivo for text (its wide "Expanded" cut for big titles, numbers and buttons) and Geist Mono for small labels (Open Font License, see the `-OFL.txt` files in `assets/fonts/`). Every text uses one of the `textStyles` in `constants/theme.js`, so the sizes stay the same on every page.
 
 Icons: [Lucide](https://lucide.dev/icons/) thin line icons from `lucide-react-native`.
 

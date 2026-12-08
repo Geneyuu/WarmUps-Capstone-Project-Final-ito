@@ -47,6 +47,6 @@ const styles = StyleSheet.create({
         opacity: 0.4,
     },
     title: {
-        ...textStyles.label,
+        ...textStyles.button,
     },
 });

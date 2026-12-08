@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
     // The only text outside the theme sizes: it must be readable from far away.
     // No lineHeight or letterSpacing here: on iPhone they push the number off center.
     overlayNumber: {
-        fontFamily: fonts.bold,
+        fontFamily: fonts.wide,
         fontSize: 160,
         textAlign: 'center',
         color: colors.white,

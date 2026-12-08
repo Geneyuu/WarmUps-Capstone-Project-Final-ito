@@ -138,8 +138,9 @@ const styles = StyleSheet.create({
         gap: 10,
     },
     stat: {
-        flex: 1,
+        flexGrow: 1, // grows from the size of its text, so a long word like "Beginner" still fits
         paddingVertical: 14,
+        paddingHorizontal: 12,
         alignItems: 'center',
         backgroundColor: colors.card,
         borderRadius: 18,

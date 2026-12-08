@@ -1,14 +1,14 @@
+import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { Play, Zap } from 'lucide-react-native';
-import { useCallback, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Flame, Play, Zap } from 'lucide-react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Animated, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
 
 import Avatar from '@/components/Avatar';
-import Button from '@/components/Button';
 import IntensityModal from '@/components/IntensityModal';
 import ProfileModal from '@/components/ProfileModal';
 import { categories } from '@/constants/categories';
@@ -16,6 +16,16 @@ import { exerciseAssets } from '@/constants/exerciseAssets';
 import { intensityLevels } from '@/constants/intensity';
 import { colors, fonts, textStyles } from '@/constants/theme';
 import { getCategoryExercises, getTimes, getTotalMinutes } from '@/utils/exercises';
+
+// Short lines for the home card. They take turns every few seconds.
+// Keep each line short: in the wide font about 9 letters already fill a phone screen.
+const headlines = [
+    ['Lace up.', 'Warm up.'],
+    ['Stretch.', 'Ball out.'],
+    ['Game day.', 'Be ready.'],
+    ['Tip-off', 'soon.'],
+    ['Ready?', 'Game on.'],
+];
 
 function getGreeting() {
     const hour = new Date().getHours();
@@ -58,7 +68,15 @@ export default function HomeScreen() {
                     {getGreeting()}, <Text style={styles.name}>{profile.name || 'Player'}!</Text>
                 </Text>
 
-                <HeroCard exercise={featured[0]} exerciseCount={exercises.length} minutes={getTotalMinutes(exercises, intensity)} onStart={() => router.push('/start')} />
+                <HeroCard
+                    exercise={featured[0]}
+                    exerciseCount={exercises.length}
+                    minutes={getTotalMinutes(exercises, intensity)}
+                    onStart={() => {
+                        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                        router.push('/start');
+                    }}
+                />
 
                 {/* Categories */}
                 <Text style={styles.sectionTitle}>Categories</Text>
@@ -88,7 +106,8 @@ export default function HomeScreen() {
     );
 }
 
-// Card with a looping exercise video and the start button
+// The big card under the greeting: a looping exercise video, today's numbers and a big play button.
+// The whole card is the start button.
 function HeroCard({ exercise, exerciseCount, minutes, onStart }) {
     const player = useVideoPlayer(exerciseAssets[exercise.id].video, (newPlayer) => {
         newPlayer.loop = true;
@@ -103,19 +122,80 @@ function HeroCard({ exercise, exerciseCount, minutes, onStart }) {
         }, [player]),
     );
 
+    // A ring that keeps growing and fading around the play button
+    const [pulse] = useState(() => new Animated.Value(0));
+    useEffect(() => {
+        const animation = Animated.loop(Animated.timing(pulse, { toValue: 1, duration: 1800, useNativeDriver: true }));
+        animation.start();
+        return () => animation.stop();
+    }, [pulse]);
+    const ringOpacity = pulse.interpolate({ inputRange: [0, 1], outputRange: [0.4, 0] });
+    const ringScale = pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.5] });
+
     return (
-        <View style={styles.hero}>
+        <Pressable onPress={onStart} accessibilityRole="button" accessibilityLabel="Start warm-up" style={({ pressed }) => [styles.hero, pressed && styles.pressed]}>
             <VideoView player={player} style={styles.fill} contentFit="cover" nativeControls={false} />
-            <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.95)']} style={StyleSheet.absoluteFill} />
+            {/* Dark at the top for the tag, clear in the middle, dark at the bottom for the text */}
+            <LinearGradient colors={['rgba(0, 0, 0, 0.5)', 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.95)']} locations={[0, 0.3, 0.72]} style={StyleSheet.absoluteFill} />
+
+            <View style={styles.heroTag}>
+                <Flame size={14} color={colors.white} />
+                <Text style={styles.heroTagText}>Today&apos;s warm-up</Text>
+            </View>
 
             <View style={styles.heroContent}>
-                <Text style={styles.heroEyebrow}>Today&apos;s warm-up</Text>
-                <Text style={styles.heroTitle}>Ready to hit the court?</Text>
-                <Text style={styles.heroMeta}>
-                    {exerciseCount} exercises · about {minutes} min
-                </Text>
-                <Button title="Start warm-up" icon={Play} onPress={onStart} style={styles.heroButton} />
+                <Headline />
+
+                <View style={styles.heroBottom}>
+                    <View style={styles.heroStats}>
+                        <HeroStat value={exerciseCount} label="Exercises" />
+                        <View style={styles.heroDivider} />
+                        <HeroStat value={minutes} label="Minutes" />
+                    </View>
+
+                    <View style={styles.playButton}>
+                        <Animated.View style={[styles.playRing, { opacity: ringOpacity, transform: [{ scale: ringScale }] }]} />
+                        <Play size={26} color={colors.black} fill={colors.black} style={styles.playIcon} />
+                    </View>
+                </View>
             </View>
+        </Pressable>
+    );
+}
+
+// Two short lines that change every few seconds: the old one sinks and fades, the new one rises in
+function Headline() {
+    const [index, setIndex] = useState(0);
+    const [shown] = useState(() => new Animated.Value(1)); // 1 = visible, 0 = hidden
+    const moveDown = shown.interpolate({ inputRange: [0, 1], outputRange: [16, 0] });
+
+    // Only change while the Home tab is on screen
+    useFocusEffect(
+        useCallback(() => {
+            const timer = setInterval(() => {
+                Animated.timing(shown, { toValue: 0, duration: 250, useNativeDriver: true }).start(() => {
+                    setIndex((current) => (current + 1) % headlines.length);
+                    Animated.timing(shown, { toValue: 1, duration: 400, useNativeDriver: true }).start();
+                });
+            }, 3500);
+            return () => clearInterval(timer);
+        }, [shown]),
+    );
+
+    return (
+        <Animated.View style={{ opacity: shown, transform: [{ translateY: moveDown }] }}>
+            <Text style={styles.heroTitle}>{headlines[index][0]}</Text>
+            <Text style={[styles.heroTitle, styles.heroTitleMuted]}>{headlines[index][1]}</Text>
+        </Animated.View>
+    );
+}
+
+// A big number with a small label under it, like a scoreboard
+function HeroStat({ value, label }) {
+    return (
+        <View>
+            <Text style={textStyles.number}>{value}</Text>
+            <Text style={styles.heroStatLabel}>{label}</Text>
         </View>
     );
 }
@@ -197,7 +277,7 @@ const styles = StyleSheet.create({
         fontFamily: fonts.bold,
     },
     hero: {
-        height: 320,
+        height: 460,
         overflow: 'hidden',
         justifyContent: 'flex-end',
         backgroundColor: colors.card,
@@ -205,24 +285,71 @@ const styles = StyleSheet.create({
         borderColor: colors.border,
         borderRadius: 28,
     },
+    heroTag: {
+        position: 'absolute',
+        top: 16,
+        left: 16,
+        height: 32,
+        paddingHorizontal: 12,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        backgroundColor: 'rgba(0, 0, 0, 0.45)',
+        borderWidth: 1,
+        borderColor: 'rgba(255, 255, 255, 0.15)',
+        borderRadius: 16,
+    },
+    heroTagText: {
+        ...textStyles.eyebrow,
+        color: colors.white,
+    },
     heroContent: {
         padding: 20,
     },
-    heroEyebrow: {
-        ...textStyles.eyebrow,
-        color: colors.whiteMuted,
-    },
     heroTitle: {
-        ...textStyles.title,
-        marginTop: 6,
+        ...textStyles.display,
     },
-    heroMeta: {
-        ...textStyles.caption,
-        marginTop: 6,
-        color: colors.whiteMuted,
+    heroTitleMuted: {
+        color: colors.textMuted,
     },
-    heroButton: {
-        marginTop: 16,
+    heroBottom: {
+        marginTop: 24,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    heroStats: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 16,
+    },
+    heroStatLabel: {
+        ...textStyles.eyebrow,
+        marginTop: 2,
+    },
+    heroDivider: {
+        width: 1,
+        height: 32,
+        backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    },
+    playButton: {
+        width: 64,
+        height: 64,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.white,
+        borderRadius: 32,
+    },
+    // Same size as the play button, behind the icon. It grows and fades again and again.
+    playRing: {
+        position: 'absolute',
+        width: 64,
+        height: 64,
+        backgroundColor: colors.white,
+        borderRadius: 32,
+    },
+    playIcon: {
+        marginLeft: 3, // the play triangle looks centered with a small nudge
     },
     sectionRow: {
         flexDirection: 'row',
