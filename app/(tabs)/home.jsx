@@ -125,8 +125,10 @@ function CategoryCard({ category, count, onPress }) {
         <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [styles.categoryCard, pressed && styles.pressed]}>
             <Image source={category.image} style={styles.fill} />
             <LinearGradient colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.85)']} style={StyleSheet.absoluteFill} />
-            <Text style={styles.categoryTitle}>{category.title}</Text>
-            <Text style={styles.categoryCount}>{count} exercises</Text>
+            <View style={styles.categoryText}>
+                <Text style={styles.categoryTitle}>{category.title}</Text>
+                <Text style={styles.categoryCount}>{count} exercises</Text>
+            </View>
         </Pressable>
     );
 }
@@ -145,6 +147,7 @@ function FeaturedCard({ exercise, seconds, onPress }) {
 
 const styles = StyleSheet.create({
     // Fills the parent. Width and height are set so it also works on the web.
+    // The parent must have no padding: on phones, 100% leaves the padding out and the picture comes out too small.
     fill: {
         position: 'absolute',
         top: 0,
@@ -252,13 +255,15 @@ const styles = StyleSheet.create({
         width: '47%',
         flexGrow: 1,
         height: 160,
-        padding: 14,
         overflow: 'hidden',
         justifyContent: 'flex-end',
         backgroundColor: colors.card,
         borderWidth: 1,
         borderColor: colors.border,
         borderRadius: 22,
+    },
+    categoryText: {
+        padding: 14,
     },
     categoryTitle: {
         ...textStyles.heading,

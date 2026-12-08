@@ -28,10 +28,12 @@ export default function CategoryScreen() {
                 <View style={[styles.backButton, { top: insets.top + 8 }]}>
                     <IconButton icon="chevron-back" label="Go back" variant="glass" onPress={() => router.back()} />
                 </View>
-                <Text style={styles.title}>{category.title}</Text>
-                <View style={styles.pills}>
-                    <Text style={styles.pill}>{categoryExercises.length} exercises</Text>
-                    <Text style={styles.pill}>about {getTotalMinutes(categoryExercises, intensity)} min</Text>
+                <View style={styles.heroText}>
+                    <Text style={styles.title}>{category.title}</Text>
+                    <View style={styles.pills}>
+                        <Text style={styles.pill}>{categoryExercises.length} exercises</Text>
+                        <Text style={styles.pill}>about {getTotalMinutes(categoryExercises, intensity)} min</Text>
+                    </View>
                 </View>
             </View>
 
@@ -65,6 +67,7 @@ export default function CategoryScreen() {
 
 const styles = StyleSheet.create({
     // Fills the parent. Width and height are set so it also works on the web.
+    // The parent must have no padding: on phones, 100% leaves the padding out and the picture comes out too small.
     fill: {
         position: 'absolute',
         top: 0,
@@ -78,10 +81,12 @@ const styles = StyleSheet.create({
     },
     hero: {
         height: 340,
-        padding: 20,
-        paddingBottom: 48,
         justifyContent: 'flex-end',
         backgroundColor: colors.card,
+    },
+    heroText: {
+        padding: 20,
+        paddingBottom: 48,
     },
     backButton: {
         position: 'absolute',

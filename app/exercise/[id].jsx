@@ -93,6 +93,7 @@ function Stat({ value, label }) {
 
 const styles = StyleSheet.create({
     // Fills the parent. Width and height are set so it also works on the web.
+    // The parent must have no padding: on phones, 100% leaves the padding out and the picture comes out too small.
     fill: {
         position: 'absolute',
         top: 0,

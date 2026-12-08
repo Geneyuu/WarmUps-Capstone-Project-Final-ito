@@ -20,7 +20,7 @@ function tabIcon(name) {
 // Frosted glass behind the tabs and the start button.
 // On Android it shows as see-through dark gray instead of a blur.
 function Glass() {
-    return <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />;
+    return <BlurView intensity={80} tint="dark" style={StyleSheet.absoluteFill} />;
 }
 
 // A floating glass pill with the tabs, and a round start button on the right
@@ -68,8 +68,9 @@ const styles = StyleSheet.create({
     },
     tabBar: {
         position: 'absolute',
-        left: 16,
-        right: 96, // room for the start button
+        // start and end, not left and right: the tab bar library sets start and end itself, and on phones they win over left and right
+        start: 16,
+        end: 96, // room for the start button
         height: 64,
         paddingBottom: 0,
         overflow: 'hidden', // keeps the glass inside the round corners
