@@ -1,140 +1,101 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { Tabs, useRouter } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
-import StartModal from '@/components/StartModal';
+import { cardShadow, colors, fonts } from '@/constants/theme';
 
-function renderTabIcon(props, activeIcon, inactiveIcon) {
-    const { focused, color } = props;
+// Icon for a tab: filled with a soft highlight when active, outline when not
+function tabIcon(name) {
+    return function TabIcon({ focused, color }) {
+        return (
+            <View style={[styles.iconPill, focused && styles.iconPillActive]}>
+                <Ionicons name={focused ? name : `${name}-outline`} size={22} color={color} />
+            </View>
+        );
+    };
+}
+
+export default function TabsLayout() {
+    const router = useRouter();
+    const insets = useSafeAreaInsets();
 
     return (
-        <View style={{ width: '100%', alignItems: 'center' }}>
-            {focused && (
-                <View
-                    style={{
-                        position: 'absolute',
-                        top: -10,
-                        width: 40,
-                        height: 3,
-                        backgroundColor: '#000',
-                    }}
-                />
-            )}
-            <Ionicons name={focused ? activeIcon : inactiveIcon} color={color} size={wp(6)} />
+        <View style={styles.screen}>
+            <Tabs
+                screenOptions={{
+                    headerShown: false,
+                    tabBarActiveTintColor: colors.ink,
+                    tabBarInactiveTintColor: colors.textMuted,
+                    tabBarLabelStyle: styles.label,
+                    tabBarStyle: [styles.tabBar, { height: 68 + insets.bottom, paddingBottom: insets.bottom }],
+                    sceneStyle: { backgroundColor: colors.background },
+                }}
+            >
+                <Tabs.Screen name="home" options={{ title: 'Home', tabBarIcon: tabIcon('home') }} />
+                <Tabs.Screen name="search" options={{ title: 'Search', tabBarIcon: tabIcon('search'), tabBarItemStyle: styles.leftOfButton }} />
+                <Tabs.Screen name="about" options={{ title: 'About us', tabBarIcon: tabIcon('people'), tabBarItemStyle: styles.rightOfButton }} />
+                <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: tabIcon('settings') }} />
+            </Tabs>
+
+            {/* Big start button in the middle of the tab bar */}
+            <Pressable
+                onPress={() => router.push('/start')}
+                accessibilityRole="button"
+                accessibilityLabel="Start warm-up"
+                style={({ pressed }) => [styles.startButton, { bottom: insets.bottom + 30 }, pressed && styles.pressed]}
+            >
+                <Ionicons name="basketball" size={36} color={colors.amber} />
+            </Pressable>
         </View>
     );
 }
 
-export default function TabsLayout() {
-    const [isModalVisible, setIsModalVisible] = useState(false);
-
-    const toggleModal = () => {
-        setIsModalVisible((prev) => !prev);
-    };
-
-    return (
-        <>
-            {/* STATUS BAR */}
-            <StatusBar style="dark" backgroundColor="white" />
-
-            {/*  START MODAL */}
-            <StartModal isModalVisible={isModalVisible} toggleModal={toggleModal} />
-
-            {/* TABS */}
-            <Tabs
-                screenOptions={{
-                    headerShown: false,
-                    tabBarActiveTintColor: '#000',
-                    tabBarInactiveTintColor: '#000',
-
-                    tabBarAllowFontScaling: false,
-                    tabBarLabelStyle: {
-                        fontFamily: 'Norwester',
-                        fontSize: wp(3.1),
-                    },
-
-                    tabBarStyle: {
-                        height: 100,
-                        paddingBottom: 0,
-                        paddingTop: 0,
-                        backgroundColor: '#f2f2f2',
-                    },
-
-                    tabBarButton: (props) => <TouchableOpacity {...props} activeOpacity={0.5} />,
-
-                    unmountOnBlur: false,
-                    lazy: true,
-                    detachInactiveScreens: false,
-                }}
-            >
-                {/* HOME */}
-                <Tabs.Screen
-                    name="Home"
-                    options={{
-                        title: 'Home',
-                        tabBarIcon: (props) => renderTabIcon(props, 'home', 'home-outline'),
-                    }}
-                />
-
-                {/* SEARCH */}
-                <Tabs.Screen
-                    name="Search"
-                    options={{
-                        title: 'Search',
-                        tabBarItemStyle: { marginRight: 30 },
-                        tabBarIcon: (props) => renderTabIcon(props, 'search', 'search-outline'),
-                    }}
-                />
-
-                {/* ABOUT */}
-                <Tabs.Screen
-                    name="About"
-                    options={{
-                        title: 'About-Us',
-                        tabBarItemStyle: { marginLeft: 30 },
-                        tabBarIcon: (props) => renderTabIcon(props, 'person', 'person-outline'),
-                    }}
-                />
-
-                {/* SETTINGS */}
-                <Tabs.Screen
-                    name="Settings"
-                    options={{
-                        title: 'Settings',
-                        tabBarIcon: (props) => renderTabIcon(props, 'settings', 'settings-outline'),
-                    }}
-                />
-            </Tabs>
-
-            {/*  CENTER BASKETBALL BUTTON */}
-            <View
-                pointerEvents="box-none"
-                style={{
-                    position: 'absolute',
-                    bottom: 0,
-                    alignSelf: 'center',
-                }}
-            >
-                <View
-                    style={{
-                        width: 55,
-                        height: 115,
-                        borderTopLeftRadius: 33,
-                        borderTopRightRadius: 33,
-                        backgroundColor: 'black',
-                        justifyContent: 'flex-start',
-                        alignItems: 'center',
-                        elevation: 5,
-                    }}
-                >
-                    <TouchableOpacity activeOpacity={0.7} onPress={() => setIsModalVisible(true)}>
-                        <Ionicons name="basketball-sharp" size={55} color="white" />
-                    </TouchableOpacity>
-                </View>
-            </View>
-        </>
-    );
-}
+const styles = StyleSheet.create({
+    screen: {
+        flex: 1,
+    },
+    tabBar: {
+        paddingTop: 8,
+        backgroundColor: colors.card,
+        borderTopWidth: 0,
+        boxShadow: cardShadow,
+    },
+    label: {
+        marginTop: 4,
+        fontFamily: fonts.semibold,
+        fontSize: 11,
+    },
+    iconPill: {
+        width: 52,
+        height: 30,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 15,
+    },
+    iconPillActive: {
+        backgroundColor: colors.amberLight,
+    },
+    leftOfButton: {
+        marginRight: 40,
+    },
+    rightOfButton: {
+        marginLeft: 40,
+    },
+    startButton: {
+        position: 'absolute',
+        alignSelf: 'center',
+        width: 68,
+        height: 68,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.ink,
+        borderWidth: 4,
+        borderColor: colors.background,
+        borderRadius: 34,
+        boxShadow: '0 6px 16px rgba(18, 18, 20, 0.25)',
+    },
+    pressed: {
+        transform: [{ scale: 0.94 }],
+    },
+});

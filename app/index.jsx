@@ -1,194 +1,107 @@
 import { useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useEffect, useState } from 'react';
-import { Image, StyleSheet, Text, TextInput, View } from 'react-native';
-import * as Progress from 'react-native-progress';
-import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
+import { Animated, Image, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useDispatch, useSelector } from 'react-redux';
-import useExerciseData from '@/hooks/useExerciseData';
-import { useLoadFonts } from '@/hooks/useLoadFonts';
-import { checkOnboardingStatus } from '@/store/thunks/onBoarding';
+import { useDispatch } from 'react-redux';
 
-// Disable font scaling globally
-Text.defaultProps = Text.defaultProps || {};
-Text.defaultProps.allowFontScaling = false;
+import { colors, fonts, textStyles } from '@/constants/theme';
+import { loadSavedData } from '@/store/loadSavedData';
 
-TextInput.defaultProps = TextInput.defaultProps || {};
-TextInput.defaultProps.allowFontScaling = false;
+const INTRO_TIME = 1500; // milliseconds
 
-const Index = () => {
+// Intro screen: shows the logo while the saved data loads, then opens the app.
+export default function IntroScreen() {
     const router = useRouter();
     const dispatch = useDispatch();
-    const { hasSeenOnboarding } = useSelector((state) => state.onboarding);
-    const fontsLoaded = useLoadFonts();
+    const [progress] = useState(() => new Animated.Value(0));
 
-    useExerciseData();
-
-    const [progress, setProgress] = useState(0);
-
-    // Check onboarding status
     useEffect(() => {
-        dispatch(checkOnboardingStatus());
-    }, []);
+        // Wake up the text-to-speech engine early so the first spoken words are not delayed
+        Speech.speak(' ', { volume: 0 });
 
-    // TTS warmup
-    useEffect(() => {
-        const warmUpTTS = async () => {
-            try {
-                const voices = await Speech.getAvailableVoicesAsync();
+        Animated.timing(progress, { toValue: 1, duration: INTRO_TIME, useNativeDriver: false }).start();
 
-                const preferredVoice = voices.find((v) => v.language === 'en-US') || voices.find((v) => v.language?.startsWith('en')) || voices[0];
-
-                if (preferredVoice) {
-                    Speech.speak(' ', {
-                        voice: preferredVoice.identifier,
-                        volume: 0,
-                    });
-                }
-            } catch (e) {
-                console.log('TTS warmup error:', e);
-            }
-        };
-
-        warmUpTTS();
-    }, []);
-
-    // Progress animation (ALWAYS run)
-    useEffect(() => {
-        const duration = 4000;
-        const intervalTime = 100;
-        const increment = intervalTime / duration;
-
-        const interval = setInterval(() => {
-            setProgress((prev) => {
-                const next = prev + increment;
-                return next >= 1 ? 1 : next;
-            });
-        }, intervalTime);
-
-        return () => clearInterval(interval);
-    }, []);
-
-    // Navigate AFTER splash finishes
-    useEffect(() => {
-        if (progress >= 1) {
-            const timeout = setTimeout(() => {
-                if (hasSeenOnboarding) {
-                    router.replace('/Home/HomeIndex');
-                } else {
-                    router.replace('/Onboarding');
-                }
-            }, 500);
-
-            return () => clearTimeout(timeout);
+        async function start() {
+            const waitForIntro = new Promise((resolve) => setTimeout(resolve, INTRO_TIME));
+            const [hasSeenOnboarding] = await Promise.all([dispatch(loadSavedData()), waitForIntro]);
+            router.replace(hasSeenOnboarding ? '/home' : '/onboarding');
         }
-    }, [progress, hasSeenOnboarding]);
+        start();
+    }, [dispatch, router, progress]);
 
-    if (!fontsLoaded) return null;
+    const barWidth = progress.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] });
 
     return (
-        <SafeAreaView style={styles.container}>
-            <View style={styles.centerContent}>
-                <View style={styles.logoGroup}>
-                    <Image source={require('@/assets/images/logo/applogo_modified.png')} resizeMode="contain" style={styles.mainLogo} />
+        <SafeAreaView style={styles.screen}>
+            <View style={styles.center}>
+                <Image source={require('@/assets/images/logo/applogo_modified.png')} style={styles.logo} />
+                <Text style={styles.wordmark}>WarmUps</Text>
+                <Text style={styles.tagline}>Basketball warm-up exercises</Text>
 
-                    <Text style={styles.titleText}>BASKETBALL WARMUPS</Text>
-
-                    <View style={styles.progressWrapper}>
-                        <Progress.Bar progress={progress} width={wp(45)} height={23} color="black" unfilledColor="#e5e5e5" borderWidth={2} borderRadius={1} />
-
-                        <View style={styles.progressOverlay}>
-                            <Text style={styles.progressText}>Loading: {Math.round(progress * 100)}%</Text>
-                        </View>
-                    </View>
+                <View style={styles.track}>
+                    <Animated.View style={[styles.bar, { width: barWidth }]} />
                 </View>
             </View>
 
             <View style={styles.footer}>
-                <Image source={require('@/assets/images/logo/cvsulogo.png')} resizeMode="contain" style={styles.footerLogo} />
-
-                <Text style={styles.footerText}>Cavite State University</Text>
+                <Image source={require('@/assets/images/logo/cvsulogo.png')} style={styles.schoolLogo} />
+                <Text style={styles.school}>Cavite State University</Text>
             </View>
         </SafeAreaView>
     );
-};
-
-export default Index;
+}
 
 const styles = StyleSheet.create({
-    container: {
+    screen: {
         flex: 1,
-        backgroundColor: 'white',
+        backgroundColor: colors.amber,
     },
-
-    centerContent: {
+    center: {
         flex: 1,
+        alignItems: 'center',
         justifyContent: 'center',
-        alignItems: 'center',
     },
-
-    logoGroup: {
-        alignItems: 'center',
-        gap: 20,
+    logo: {
+        width: 112,
+        height: 112,
+        marginBottom: 20,
     },
-
-    mainLogo: {
-        width: wp(40),
-        height: wp(40),
+    wordmark: {
+        fontFamily: fonts.logo,
+        fontSize: 64,
+        lineHeight: 68,
+        textTransform: 'uppercase',
+        color: colors.ink,
     },
-
-    titleText: {
-        width: wp(70),
-        textAlign: 'center',
-        fontSize: wp(9),
-        lineHeight: wp(9),
-        letterSpacing: -1,
-        fontFamily: 'Norwester',
-        color: 'black',
-        textShadowColor: 'rgba(0,0,0,0.12)',
-        textShadowOffset: { width: 2, height: 4 },
-        textShadowRadius: 1,
+    tagline: {
+        ...textStyles.label,
+        color: 'rgba(18, 18, 20, 0.7)',
     },
-
-    progressWrapper: {
-        marginTop: 50,
-        position: 'relative',
-        justifyContent: 'center',
-        alignItems: 'center',
+    track: {
+        width: 160,
+        height: 6,
+        marginTop: 40,
+        overflow: 'hidden',
+        backgroundColor: 'rgba(18, 18, 20, 0.15)',
+        borderRadius: 3,
     },
-
-    progressOverlay: {
-        position: 'absolute',
-        width: '100%',
+    bar: {
         height: '100%',
-        justifyContent: 'center',
-        alignItems: 'center',
+        backgroundColor: colors.ink,
+        borderRadius: 3,
     },
-
-    progressText: {
-        fontSize: wp(4),
-        fontFamily: 'Norwester',
-        color: 'white',
-        textShadowColor: 'rgba(0,0,0,1)',
-        textShadowOffset: { width: 2, height: 1 },
-        textShadowRadius: 1,
-    },
-
     footer: {
+        paddingBottom: 16,
         alignItems: 'center',
-        paddingBottom: 20,
         gap: 6,
     },
-
-    footerLogo: {
-        width: wp(20),
-        height: wp(15),
+    schoolLogo: {
+        width: 48,
+        height: 42,
     },
-
-    footerText: {
-        fontSize: wp(3.2),
-        fontFamily: 'Norwester',
-        color: '#6b7280',
+    school: {
+        ...textStyles.caption,
+        color: colors.ink,
     },
 });

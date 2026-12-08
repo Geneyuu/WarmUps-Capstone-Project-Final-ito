@@ -1,4 +1,6 @@
-export const EXERCISE_ASSETS = {
+// Video and picture of each exercise, by exercise id.
+// Kept apart from constants/exercises.js because that list is saved to the phone and these files cannot be saved.
+export const exerciseAssets = {
     'head-turns': {
         video: require('@/assets/videos/head-turns.mp4'),
         image: require('@/assets/images/exercises/Head Turn.jpg'),

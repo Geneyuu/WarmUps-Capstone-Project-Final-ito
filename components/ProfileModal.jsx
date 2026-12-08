@@ -1,209 +1,128 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
-import { useEffect, useState } from 'react';
-import { Image, Modal, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
+import { useState } from 'react';
+import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import { saveProfile } from '@/store/thunks/saveProfile';
-import { saveProfileImage } from '@/store/thunks/saveProfileImage';
 
-const ProfileModal = ({ visible, onClose }) => {
+import Avatar from '@/components/Avatar';
+import Button from '@/components/Button';
+import { colors, fonts, textStyles } from '@/constants/theme';
+import { saveProfile } from '@/store/profileSlice';
+
+const MAX_NAME_LENGTH = 15;
+
+// Lets the user change their name and photo.
+// The parent only renders it while it is open, so it always starts from the saved profile.
+export default function ProfileModal({ onClose }) {
     const dispatch = useDispatch();
+    const profile = useSelector((state) => state.profile);
+    const [name, setName] = useState(profile.name);
+    const [image, setImage] = useState(profile.image);
 
-    const userName = useSelector((state) => state.profileData.userName);
-    const [tempName, setTempName] = useState(userName);
-    const profileImage = useSelector((state) => state.profileData.profileImage);
-
-    const [tempImage, setTempImage] = useState(profileImage);
-
-    const isTooLong = tempName.length > 15;
-
-    const pickImage = async () => {
-        const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-        if (!permission.granted) return;
-
+    async function pickImage() {
         const result = await ImagePicker.launchImageLibraryAsync({
-            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            mediaTypes: ['images'],
             allowsEditing: true,
             aspect: [1, 1],
-            quality: 1,
+            quality: 0.5, // smaller file, still sharp for a profile picture
         });
 
         if (!result.canceled) {
-            const uri = result.assets[0].uri;
-
-            // Check file size
-            try {
-                const fileInfo = await fetch(uri);
-                const blob = await fileInfo.blob();
-                const sizeInMB = blob.size / (1024 * 1024);
-
-                const MAX_FILE_SIZE_MB = 5;
-
-                if (sizeInMB > MAX_FILE_SIZE_MB) {
-                    alert(`Image is too big! Please choose an image under ${MAX_FILE_SIZE_MB} MB.`);
-                    return; // don't set the image
-                }
-
-                setTempImage(uri); // only set if size is ok
-            } catch (error) {
-                console.log('Error checking image size:', error);
-                alert('Something went wrong. Try again.');
-            }
+            setImage(result.assets[0].uri);
         }
-    };
+    }
 
-    useEffect(() => {
-        if (visible) {
-            setTempName(userName);
-            setTempImage(profileImage);
-        }
-    }, [visible, userName, profileImage]);
-
-    const handleSave = () => {
-        if (isTooLong) return;
-
-        dispatch(saveProfile(tempName));
-
-        if (tempImage) {
-            dispatch(saveProfileImage(tempImage));
-        }
-
+    function handleSave() {
+        dispatch(saveProfile({ name: name.trim(), image }));
         onClose();
-    };
+    }
 
     return (
-        <Modal visible={visible} transparent animationType="fade" statusBarTranslucent>
-            {/* BACKDROP */}
-            <View className="flex-1 items-center justify-center bg-black/40 pb-28">
-                {/* CARD */}
-                <View className="relative items-center rounded-2xl bg-white" style={styles.card}>
-                    {/* CLOSE */}
-                    <TouchableOpacity className="absolute right-3 top-3 z-10" onPress={onClose}>
-                        <Text style={styles.norwesterText}>✕</Text>
-                    </TouchableOpacity>
+        <Modal visible transparent animationType="fade" statusBarTranslucent onRequestClose={onClose}>
+            <KeyboardAvoidingView behavior="padding" style={styles.backdrop}>
+                <View style={styles.card}>
+                    <Text style={[textStyles.title, styles.center]}>Your profile</Text>
 
-                    {/* PROFILE IMAGE */}
-                    <View className="relative mb-3">
-                        <TouchableOpacity onPress={pickImage}>
-                            <Image source={tempImage ? { uri: tempImage } : require('@/assets/images/logo/person-image.png')} style={styles.profileImage} />
+                    <Pressable onPress={pickImage} accessibilityRole="button" accessibilityLabel="Change photo" style={styles.avatar}>
+                        <Avatar name={name} image={image} size={104} />
+                        <View style={styles.cameraBadge}>
+                            <Ionicons name="camera" size={18} color={colors.white} />
+                        </View>
+                    </Pressable>
 
-                            {/* TRANSPARENT OVERLAY */}
-                            <View style={styles.imageOverlay}>
-                                <Ionicons name="camera-outline" size={24} color="#fff" />
-                                <Text style={styles.overlayText}>Change Photo</Text>
-                            </View>
-                        </TouchableOpacity>
+                    <View style={styles.labelRow}>
+                        <Text style={textStyles.eyebrow}>Nickname</Text>
+                        <Text style={textStyles.caption}>
+                            {name.length}/{MAX_NAME_LENGTH}
+                        </Text>
                     </View>
+                    <TextInput value={name} onChangeText={setName} maxLength={MAX_NAME_LENGTH} placeholder="Enter your nickname" placeholderTextColor={colors.textMuted} style={styles.input} />
 
-                    {/* ROLE BADGE */}
-                    <View className="mb-3 rounded-full bg-amber-500 px-4 py-1.5">
-                        <Text style={styles.roleText}>Set your Nickname</Text>
+                    <View style={styles.buttons}>
+                        <Button title="Cancel" variant="light" onPress={onClose} style={styles.flex} />
+                        <Button title="Save" onPress={handleSave} disabled={name.trim() === ''} style={styles.flex} />
                     </View>
-
-                    {/* NAME INPUT */}
-                    <TextInput value={tempName} onChangeText={setTempName} placeholder="Enter your name" placeholderTextColor="#999" style={styles.nameInput} />
-
-                    {/* ERROR TEXT */}
-                    {isTooLong && <Text style={styles.errorText}>Maximum of 15 characters only</Text>}
-
-                    {/* SAVE BUTTON */}
-                    <TouchableOpacity style={[styles.saveBtn, isTooLong && styles.saveBtnDisabled]} activeOpacity={0.8} onPress={handleSave} disabled={isTooLong}>
-                        <Text style={[styles.saveText, isTooLong && styles.saveTextDisabled]}>Save Profile</Text>
-                    </TouchableOpacity>
                 </View>
-            </View>
+            </KeyboardAvoidingView>
         </Modal>
     );
-};
-
-export default ProfileModal;
+}
 
 const styles = StyleSheet.create({
-    card: {
-        width: wp(80),
-        paddingVertical: hp(3),
-    },
-
-    profileImage: {
-        width: wp(25),
-        height: wp(25),
-        borderRadius: wp(12.5),
-    },
-
-    norwesterText: {
-        fontFamily: 'Norwester',
-        fontSize: 18,
-        color: '#374151',
-    },
-
-    roleText: {
-        fontFamily: 'Karla-SemiBold',
-        fontSize: 12,
-        color: '#fff',
-        letterSpacing: -0.5,
-    },
-
-    nameInput: {
-        width: wp(70),
-        marginBottom: 4,
-        fontFamily: 'Norwester',
-        fontSize: 20,
-        textAlign: 'center',
-        color: '#000',
-    },
-
-    errorText: {
-        fontFamily: 'Norwester',
-        color: 'red',
-        fontSize: 12,
-        marginBottom: 8,
-    },
-
-    saveBtn: {
-        width: '85%',
-        paddingVertical: hp(1.6),
-        marginTop: hp(1),
-        backgroundColor: '#E5E7EB',
-        borderRadius: 12,
-        alignItems: 'center',
-    },
-
-    saveBtnDisabled: {
-        backgroundColor: '#D1D5DB',
-    },
-
-    saveText: {
-        fontFamily: 'Karla-SemiBold',
-        fontSize: wp(4.5),
-        color: '#374151',
-        letterSpacing: -0.6,
-    },
-
-    saveTextDisabled: {
-        color: '#9CA3AF',
-    },
-
-    // IMAGE OVERLAY
-    imageOverlay: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        backgroundColor: 'rgba(0,0,0,0.4)',
-        borderRadius: wp(12.5),
+    backdrop: {
+        flex: 1,
+        padding: 20,
         justifyContent: 'center',
-        alignItems: 'center',
-        flexDirection: 'column',
+        backgroundColor: 'rgba(0, 0, 0, 0.55)',
     },
-
-    overlayText: {
-        color: '#fff',
-        fontFamily: 'Karla-Regular',
-        fontSize: 10,
-        marginTop: 4,
-        letterSpacing: -0.3,
+    card: {
+        padding: 24,
+        backgroundColor: colors.background,
+        borderRadius: 28,
+    },
+    center: {
+        textAlign: 'center',
+    },
+    avatar: {
+        marginTop: 20,
+        marginBottom: 24,
+        alignSelf: 'center',
+    },
+    cameraBadge: {
+        position: 'absolute',
+        right: 0,
+        bottom: 0,
+        width: 36,
+        height: 36,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.ink,
+        borderWidth: 3,
+        borderColor: colors.background,
+        borderRadius: 18,
+    },
+    labelRow: {
+        marginBottom: 8,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+    },
+    input: {
+        height: 54,
+        paddingHorizontal: 16,
+        backgroundColor: colors.card,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 16,
+        fontFamily: fonts.semibold,
+        fontSize: 17,
+        color: colors.text,
+    },
+    buttons: {
+        marginTop: 24,
+        flexDirection: 'row',
+        gap: 12,
+    },
+    flex: {
+        flex: 1,
     },
 });
-//test
