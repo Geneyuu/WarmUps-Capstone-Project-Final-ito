@@ -1,50 +1,66 @@
-# Welcome to your Expo app 👋
+# WarmUps
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A basketball warm-up app made with Expo (React Native). It has video demos of 18 warm-up exercises, a timed workout with a voice coach, and timers that change with your level (Beginner, Casual or Regular).
 
-## Get started
+Capstone project, Cavite State University.
 
-1. Install dependencies
+## Run it on your phone
 
-   ```bash
-   npm install
-   ```
+1. Install **Expo Go** from the App Store or Play Store. Use the latest version: this project uses **Expo SDK 58**.
+2. Install the packages:
 
-2. Start the app
+    ```bash
+    npm install
+    ```
 
-   ```bash
-   npx expo start
-   ```
+3. Start the app:
 
-In the output, you'll find options to open the app in a
+    ```bash
+    npx expo start
+    ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+4. Scan the QR code. iPhone: use the Camera app. Android: use the Expo Go app. Your phone and computer must be on the same Wi-Fi.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+If Expo Go shows an error after you pull changes or switch branches, stop the server with `Ctrl + C` and start it again with a clean cache:
 
 ```bash
-npm run reset-project
+npx expo start -c
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Scripts
 
-## Learn more
+| Command          | What it does                                      |
+| ---------------- | ------------------------------------------------- |
+| `npm start`      | Starts the app for Expo Go                        |
+| `npm run web`    | Opens the app in the browser                      |
+| `npm run lint`   | Checks the code for mistakes                      |
+| `npm run format` | Formats the code with Prettier (4 spaces, quotes) |
 
-To learn more about developing your project with Expo, look at the following resources:
+## Folders
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+app/                 Screens. Every file here is a route (Expo Router).
+  index.jsx          Intro screen, loads the saved data
+  onboarding.jsx     First-time welcome slides
+  (tabs)/            The tabs: home, search, about, settings
+  category/[id].jsx  Exercises of one category
+  exercise/[id].jsx  Video and steps of one exercise
+  start.jsx          Choose the recommended or a custom order
+  workout.jsx        The timed workout
+components/          Pieces used by more than one screen (buttons, modals, rows)
+  workout/           Pieces of the workout screen (timer ring, rest, finish)
+constants/           Fixed data: exercises, categories, levels and the theme
+store/               Redux: exercise timers, level and profile
+utils/               Small helpers: saving to the phone, exercise times
+assets/              Fonts, images, videos and sounds
+```
 
-## Join the community
+## Design
 
-Join our community of developers creating universal apps.
+Every color, font and text style is in `constants/theme.js`. Use those instead of typing a color in a screen. Styles are written with `StyleSheet.create` (no Tailwind).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Fonts: Barlow and Barlow Condensed (Open Font License, see `assets/fonts/OFL.txt`).
+
+## Working together
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start: it explains the branches and commit messages.
