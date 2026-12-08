@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
-import StartModal from '../components/StartModal';
+import StartModal from '@/components/StartModal';
 
 function renderTabIcon(props, activeIcon, inactiveIcon) {
     const { focused, color } = props;

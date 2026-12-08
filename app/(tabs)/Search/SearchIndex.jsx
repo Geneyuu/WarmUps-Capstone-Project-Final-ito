@@ -2,8 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Dimensions, FlatList, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { EXERCISE_ASSETS } from '../../constants/exerciseAssets';
-import { exercises } from '../../constants/exerciseData';
+import { EXERCISE_ASSETS } from '@/constants/exerciseAssets';
+import { exercises } from '@/constants/exerciseData';
 
 const { width, height } = Dimensions.get('window');
 

@@ -6,9 +6,9 @@ import * as Progress from 'react-native-progress';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
-import useExerciseData from '../hooks/useExerciseData';
-import { useLoadFonts } from '../hooks/useLoadFonts';
-import { checkOnboardingStatus } from './store/thunks/onBoarding';
+import useExerciseData from '@/hooks/useExerciseData';
+import { useLoadFonts } from '@/hooks/useLoadFonts';
+import { checkOnboardingStatus } from '@/store/thunks/onBoarding';
 
 // Disable font scaling globally
 Text.defaultProps = Text.defaultProps || {};
@@ -91,7 +91,7 @@ const Index = () => {
         <SafeAreaView style={styles.container}>
             <View style={styles.centerContent}>
                 <View style={styles.logoGroup}>
-                    <Image source={require('../assets/images/logo/applogo_modified.png')} resizeMode="contain" style={styles.mainLogo} />
+                    <Image source={require('@/assets/images/logo/applogo_modified.png')} resizeMode="contain" style={styles.mainLogo} />
 
                     <Text style={styles.titleText}>BASKETBALL WARMUPS</Text>
 
@@ -106,7 +106,7 @@ const Index = () => {
             </View>
 
             <View style={styles.footer}>
-                <Image source={require('../assets/images/logo/cvsulogo.png')} resizeMode="contain" style={styles.footerLogo} />
+                <Image source={require('@/assets/images/logo/cvsulogo.png')} resizeMode="contain" style={styles.footerLogo} />
 
                 <Text style={styles.footerText}>Cavite State University</Text>
             </View>

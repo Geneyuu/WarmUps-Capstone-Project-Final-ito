@@ -7,8 +7,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Platform, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
 import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
-import useSounds from '../../hooks/useSounds';
-import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
+import useSounds from '@/hooks/useSounds';
+import { EXERCISE_ASSETS } from '@/constants/exerciseAssets';
 import RestScreen from './RestScreen';
 
 const ExerciseScreen = () => {
@@ -410,7 +410,7 @@ const ExerciseScreen = () => {
 
             {/* Exercise Name */}
             <View style={styles.mainContent}>
-                <View className="flex-row justify-between items-center mr-4">
+                <View className="mr-4 flex-row items-center justify-between">
                     <Text style={styles.exerciseName}>{currentExercise.name}</Text>
 
                     <TouchableOpacity onPress={handleSpeech}>
@@ -443,7 +443,7 @@ const ExerciseScreen = () => {
                     {/* PLAY / PAUSE */}
                     <TouchableOpacity style={[styles.controlButton, isPlaying ? styles.playing : styles.paused]} onPress={handlePlay}>
                         <Ionicons name={isPlaying ? 'pause' : 'play'} size={wp(5)} color="white" />
-                        <Text className="font-norwester text-white text-xl" style={styles.playButtonText}>
+                        <Text className="font-norwester text-xl text-white" style={styles.playButtonText}>
                             {isPlaying ? 'PAUSE' : 'PLAY'}
                         </Text>
                     </TouchableOpacity>
@@ -451,7 +451,7 @@ const ExerciseScreen = () => {
                     {/* RESET */}
                     <TouchableOpacity style={styles.resetControlButton} onPress={handleResetWorkout}>
                         <Ionicons name="refresh" size={wp(5)} color="white" />
-                        <Text style={styles.resetButton} className="font-norwester text-white text-xl">
+                        <Text style={styles.resetButton} className="font-norwester text-xl text-white">
                             Reset
                         </Text>
                     </TouchableOpacity>

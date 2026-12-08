@@ -6,25 +6,25 @@ import AppIntroSlider from 'react-native-app-intro-slider';
 import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch } from 'react-redux';
-import { completeOnboarding } from './store/thunks/onBoarding';
+import { completeOnboarding } from '@/store/thunks/onBoarding';
 const slides = [
     {
         key: 'one',
         title: 'Tailored WarmUps for Basketball',
         text: 'Get basketball-specific warm-up routines that prepare your muscles and reduce injury risks on the court.',
-        image: require('../assets/images/exercises/KneeHugs.jpg'),
+        image: require('@/assets/images/exercises/KneeHugs.jpg'),
     },
     {
         key: 'two',
         title: 'Step-by-Step Exercise Videos',
         text: 'Each exercise comes with a video demo to guide your movements step-by-step.',
-        image: require('../assets/images/exercises/JumpingJacks.jpg'),
+        image: require('@/assets/images/exercises/JumpingJacks.jpg'),
     },
     {
         key: 'three',
         title: 'Customize Your Routine',
         text: 'Adjust intensity, rest time, and timers — all based on your preference.',
-        image: require('../assets/images/exercises/Defensive Slides.jpg'),
+        image: require('@/assets/images/exercises/Defensive Slides.jpg'),
     },
 ];
 

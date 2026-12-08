@@ -3,8 +3,14 @@ const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 
 module.exports = defineConfig([
-  expoConfig,
-  {
-    ignores: ['dist/*'],
-  },
+    expoConfig,
+    {
+        ignores: ['dist/*'],
+    },
+    {
+        // Lets ESLint understand the "@/..." imports set up in tsconfig.json
+        settings: {
+            'import/resolver': { typescript: true },
+        },
+    },
 ]);

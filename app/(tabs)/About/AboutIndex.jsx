@@ -37,9 +37,7 @@ const AboutIndex = () => {
 
             <View style={styles.section}>
                 <Text style={styles.label}>Copyright</Text>
-                <Text style={styles.info}>
-                    © 2025 Cavite State University. All rights reserved.
-                </Text>
+                <Text style={styles.info}>© 2025 Cavite State University. All rights reserved.</Text>
             </View>
         </View>
     );

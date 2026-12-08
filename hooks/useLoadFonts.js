@@ -11,10 +11,10 @@ export const useLoadFonts = () => {
     const splashHidden = useRef(false);
 
     const [loaded, error] = useFonts({
-        Norwester: require('../assets/fonts/norwester.ttf'),
-        'Oswald-Bold': require('../assets/fonts/Oswald-Bold.ttf'),
-        'Karla-Regular': require('../assets/fonts/Karla-Regular.ttf'),
-        'Karla-SemiBold': require('../assets/fonts/Karla-SemiBold.ttf'),
+        Norwester: require('@/assets/fonts/norwester.ttf'),
+        'Oswald-Bold': require('@/assets/fonts/Oswald-Bold.ttf'),
+        'Karla-Regular': require('@/assets/fonts/Karla-Regular.ttf'),
+        'Karla-SemiBold': require('@/assets/fonts/Karla-SemiBold.ttf'),
     });
 
     useEffect(() => {

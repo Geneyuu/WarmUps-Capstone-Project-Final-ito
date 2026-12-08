@@ -7,8 +7,8 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { heightPercentageToDP as hp, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 
-import { EXERCISE_ASSETS } from '../constants/exerciseAssets';
-import { exercises } from '../constants/exerciseData';
+import { EXERCISE_ASSETS } from '@/constants/exerciseAssets';
+import { exercises } from '@/constants/exerciseData';
 
 export default function ExerciseDetails() {
     const { id } = useLocalSearchParams();
