@@ -1,7 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
+import { Play, Zap } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -46,7 +46,7 @@ export default function HomeScreen() {
                     <Text style={textStyles.caption}>{today}</Text>
                     <View style={styles.headerRight}>
                         <Pressable onPress={() => router.push('/settings')} accessibilityRole="button" accessibilityLabel="Change level" style={styles.levelChip}>
-                            <Ionicons name="flash-outline" size={14} color={colors.white} />
+                            <Zap size={14} color={colors.white} />
                             <Text style={styles.levelText}>{level.label}</Text>
                         </Pressable>
                         <Pressable onPress={() => setIsProfileOpen(true)} accessibilityRole="button" accessibilityLabel="Edit profile">
@@ -114,7 +114,7 @@ function HeroCard({ exercise, exerciseCount, minutes, onStart }) {
                 <Text style={styles.heroMeta}>
                     {exerciseCount} exercises · about {minutes} min
                 </Text>
-                <Button title="Start warm-up" icon="play" onPress={onStart} style={styles.heroButton} />
+                <Button title="Start warm-up" icon={Play} onPress={onStart} style={styles.heroButton} />
             </View>
         </View>
     );
@@ -185,18 +185,13 @@ const styles = StyleSheet.create({
         borderRadius: 18,
     },
     levelText: {
-        fontFamily: fonts.semibold,
-        fontSize: 13,
-        color: colors.text,
+        ...textStyles.small,
     },
     greeting: {
+        ...textStyles.title,
         marginTop: 8,
         marginBottom: 20,
         fontFamily: fonts.regular,
-        fontSize: 28,
-        lineHeight: 34,
-        letterSpacing: -0.8,
-        color: colors.text,
     },
     name: {
         fontFamily: fonts.bold,
@@ -220,8 +215,6 @@ const styles = StyleSheet.create({
     heroTitle: {
         ...textStyles.title,
         marginTop: 6,
-        fontSize: 30,
-        lineHeight: 34,
     },
     heroMeta: {
         ...textStyles.caption,
@@ -242,8 +235,7 @@ const styles = StyleSheet.create({
         marginBottom: 12,
     },
     seeAll: {
-        fontFamily: fonts.semibold,
-        fontSize: 14,
+        ...textStyles.small,
         color: colors.textMuted,
     },
     grid: {
@@ -267,8 +259,6 @@ const styles = StyleSheet.create({
     },
     categoryTitle: {
         ...textStyles.heading,
-        fontSize: 18,
-        lineHeight: 22,
     },
     categoryCount: {
         ...textStyles.caption,

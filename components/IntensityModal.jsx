@@ -1,6 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Modal, StyleSheet, Text, View } from 'react-native';
+import { Image, Modal, StyleSheet, Text, View } from 'react-native';
 import { useDispatch } from 'react-redux';
 
 import Button from '@/components/Button';
@@ -19,7 +18,7 @@ export default function IntensityModal({ visible }) {
             <View style={styles.backdrop}>
                 <View style={styles.card}>
                     <View style={styles.icon}>
-                        <Ionicons name="basketball" size={30} color={colors.black} />
+                        <Image source={require('@/assets/images/logo/applogo_modified.png')} style={styles.logo} />
                     </View>
                     <Text style={[textStyles.title, styles.center]}>What is your level?</Text>
                     <Text style={[textStyles.caption, styles.center, styles.subtitle]}>We use it to set the timers and video speed of every exercise.</Text>
@@ -59,6 +58,10 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         backgroundColor: colors.white,
         borderRadius: 30,
+    },
+    logo: {
+        width: 32,
+        height: 32,
     },
     center: {
         textAlign: 'center',

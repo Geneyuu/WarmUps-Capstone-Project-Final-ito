@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { ChevronRight } from 'lucide-react-native';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { exerciseAssets } from '@/constants/exerciseAssets';
@@ -13,7 +13,7 @@ export default function ExerciseRow({ exercise, subtitle, onPress }) {
                 <Text style={textStyles.label}>{exercise.name}</Text>
                 <Text style={textStyles.caption}>{subtitle}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+            <ChevronRight size={20} color={colors.textMuted} />
         </Pressable>
     );
 }

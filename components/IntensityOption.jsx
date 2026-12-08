@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Check } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, textStyles } from '@/constants/theme';
@@ -12,7 +12,7 @@ export default function IntensityOption({ level, isSelected, onPress }) {
             accessibilityState={{ checked: isSelected }}
             style={({ pressed }) => [styles.option, isSelected && styles.optionSelected, pressed && styles.pressed]}
         >
-            <View style={[styles.check, isSelected && styles.checkSelected]}>{isSelected && <Ionicons name="checkmark" size={14} color={colors.black} />}</View>
+            <View style={[styles.check, isSelected && styles.checkSelected]}>{isSelected && <Check size={14} color={colors.black} strokeWidth={3} />}</View>
             <View style={styles.texts}>
                 <Text style={textStyles.label}>{level.label}</Text>
                 <Text style={textStyles.caption}>{level.description}</Text>

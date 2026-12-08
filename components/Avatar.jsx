@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { User } from 'lucide-react-native';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts } from '@/constants/theme';
@@ -13,7 +13,7 @@ export default function Avatar({ name, image, size }) {
 
     return (
         <View style={[styles.placeholder, circle]}>
-            {name ? <Text style={[styles.initial, { fontSize: size * 0.42 }]}>{name[0].toUpperCase()}</Text> : <Ionicons name="person" size={size / 2} color={colors.black} />}
+            {name ? <Text style={[styles.initial, { fontSize: size * 0.42 }]}>{name[0].toUpperCase()}</Text> : <User size={size / 2} color={colors.black} />}
         </View>
     );
 }

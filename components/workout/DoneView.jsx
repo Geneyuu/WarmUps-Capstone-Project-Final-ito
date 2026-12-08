@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Check, Trophy } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Button from '@/components/Button';
-import { colors, fonts, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 
 // Celebration screen at the end of the workout.
 export default function DoneView({ exerciseCount, minutes, levelLabel, onFinish }) {
@@ -19,7 +19,7 @@ export default function DoneView({ exerciseCount, minutes, levelLabel, onFinish 
         <SafeAreaView style={styles.screen}>
             <View style={styles.center}>
                 <Animated.View style={[styles.trophy, { transform: [{ scale }] }]}>
-                    <Ionicons name="trophy" size={56} color={colors.black} />
+                    <Trophy size={52} color={colors.black} />
                 </Animated.View>
                 <Text style={styles.title}>Warm-up complete!</Text>
                 <Text style={styles.subtitle}>Your body is ready. Time to hit the court.</Text>
@@ -31,7 +31,7 @@ export default function DoneView({ exerciseCount, minutes, levelLabel, onFinish 
                 </View>
             </View>
 
-            <Button title="Finish" icon="checkmark" onPress={onFinish} />
+            <Button title="Finish" icon={Check} onPress={onFinish} />
         </SafeAreaView>
     );
 }
@@ -90,11 +90,7 @@ const styles = StyleSheet.create({
         borderRadius: 18,
     },
     statValue: {
-        fontFamily: fonts.bold,
-        fontSize: 24,
-        lineHeight: 30,
-        letterSpacing: -0.5,
-        color: colors.white,
+        ...textStyles.number,
     },
     statLabel: {
         ...textStyles.caption,

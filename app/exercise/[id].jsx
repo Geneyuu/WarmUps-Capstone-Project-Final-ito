@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useVideoPlayer, VideoView } from 'expo-video';
+import { ChevronLeft, Square, Volume2 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,7 +13,7 @@ import IconButton from '@/components/IconButton';
 import { categories } from '@/constants/categories';
 import { exerciseAssets } from '@/constants/exerciseAssets';
 import { intensityLevels } from '@/constants/intensity';
-import { colors, fonts, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 import { getTimes } from '@/utils/exercises';
 
 export default function ExerciseDetailScreen() {
@@ -58,7 +59,7 @@ export default function ExerciseDetailScreen() {
                     <VideoView player={player} style={styles.fill} contentFit="cover" nativeControls={false} />
                     <LinearGradient colors={['rgba(0, 0, 0, 0.5)', 'transparent']} style={styles.topShade} />
                     <View style={[styles.backButton, { top: insets.top + 8 }]}>
-                        <IconButton icon="chevron-back" label="Go back" variant="glass" onPress={() => router.back()} />
+                        <IconButton icon={ChevronLeft} label="Go back" variant="glass" onPress={() => router.back()} />
                     </View>
                 </View>
 
@@ -75,7 +76,7 @@ export default function ExerciseDetailScreen() {
                     <Text style={styles.sectionTitle}>How to do it</Text>
                     <Text style={styles.description}>{exercise.description}</Text>
 
-                    <Button title={isReading ? 'Stop reading' : 'Read aloud'} icon={isReading ? 'stop' : 'volume-high'} variant="secondary" onPress={toggleReading} style={styles.readButton} />
+                    <Button title={isReading ? 'Stop reading' : 'Read aloud'} icon={isReading ? Square : Volume2} variant="secondary" onPress={toggleReading} style={styles.readButton} />
                 </View>
             </ScrollView>
         </View>
@@ -130,9 +131,6 @@ const styles = StyleSheet.create({
     title: {
         ...textStyles.title,
         marginTop: 4,
-        fontSize: 36,
-        lineHeight: 40,
-        letterSpacing: -1.2,
     },
     stats: {
         marginTop: 20,
@@ -147,11 +145,7 @@ const styles = StyleSheet.create({
         borderRadius: 18,
     },
     statValue: {
-        fontFamily: fonts.bold,
-        fontSize: 22,
-        lineHeight: 28,
-        letterSpacing: -0.5,
-        color: colors.text,
+        ...textStyles.number,
     },
     sectionTitle: {
         ...textStyles.heading,

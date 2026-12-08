@@ -1,12 +1,12 @@
-import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
+import { ChevronLeft, Mail } from 'lucide-react-native';
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Avatar from '@/components/Avatar';
 import IconButton from '@/components/IconButton';
-import { colors, fonts, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 
 const developers = [
     { name: 'Christian Bajao', email: 'christian.bajao@cvsu.edu.ph' },
@@ -21,7 +21,7 @@ export default function AboutScreen() {
     return (
         <SafeAreaView edges={['top']} style={styles.screen}>
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-                <IconButton icon="chevron-back" label="Go back" onPress={() => router.back()} />
+                <IconButton icon={ChevronLeft} label="Go back" onPress={() => router.back()} />
                 <Text style={[textStyles.title, styles.title]}>About us</Text>
 
                 <View style={styles.brandCard}>
@@ -53,7 +53,7 @@ export default function AboutScreen() {
                                 <Text style={textStyles.label}>{developer.name}</Text>
                                 <Text style={textStyles.caption}>{developer.email}</Text>
                             </View>
-                            <Ionicons name="mail-outline" size={20} color={colors.textMuted} />
+                            <Mail size={20} color={colors.textMuted} />
                         </Pressable>
                     ))}
                 </View>
@@ -97,15 +97,11 @@ const styles = StyleSheet.create({
         height: 56,
     },
     wordmark: {
-        fontFamily: fonts.bold,
-        fontSize: 26,
-        lineHeight: 30,
-        letterSpacing: -1,
+        ...textStyles.title,
         color: colors.black,
     },
     brandText: {
-        fontFamily: fonts.medium,
-        fontSize: 13,
+        ...textStyles.caption,
         color: colors.black,
     },
     version: {
@@ -115,8 +111,7 @@ const styles = StyleSheet.create({
         borderRadius: 10,
     },
     versionText: {
-        fontFamily: fonts.bold,
-        fontSize: 12,
+        ...textStyles.small,
         color: colors.white,
     },
     sectionTitle: {

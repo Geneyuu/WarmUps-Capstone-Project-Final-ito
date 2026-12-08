@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useAudioPlayer } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -6,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useVideoPlayer, VideoView } from 'expo-video';
+import { Pause, Play, RotateCcw, Square, Volume2, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Alert, Animated, BackHandler, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -204,7 +204,7 @@ export default function WorkoutScreen() {
                         ))}
                     </View>
                     <View style={styles.headerRow}>
-                        <IconButton icon="close" label="Leave workout" variant="glass" onPress={handleExit} />
+                        <IconButton icon={X} label="Leave workout" variant="glass" onPress={handleExit} />
                         <Text style={styles.counter}>
                             {index + 1} / {exercises.length}
                         </Text>
@@ -233,16 +233,16 @@ export default function WorkoutScreen() {
                     label="seconds left"
                 />
                 <View style={styles.controls}>
-                    <IconButton icon="refresh" label="Restart workout" size={56} onPress={handleRestart} />
+                    <IconButton icon={RotateCcw} label="Restart workout" size={56} onPress={handleRestart} />
                     <Pressable
                         onPress={handlePlayPress}
                         accessibilityRole="button"
                         accessibilityLabel={isPlaying ? 'Pause' : 'Play'}
                         style={({ pressed }) => [styles.playButton, pressed && styles.pressed]}
                     >
-                        <Ionicons name={isPlaying ? 'pause' : 'play'} size={36} color={colors.black} style={!isPlaying && styles.playIcon} />
+                        {isPlaying ? <Pause size={32} color={colors.black} fill={colors.black} /> : <Play size={32} color={colors.black} fill={colors.black} style={styles.playIcon} />}
                     </Pressable>
-                    <IconButton icon={isReading ? 'stop' : 'volume-high'} label={isReading ? 'Stop reading' : 'Read instructions aloud'} size={56} onPress={toggleReading} />
+                    <IconButton icon={isReading ? Square : Volume2} label={isReading ? 'Stop reading' : 'Read instructions aloud'} size={56} onPress={toggleReading} />
                 </View>
             </View>
 
@@ -344,8 +344,7 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
         backgroundColor: 'rgba(0, 0, 0, 0.35)',
         borderRadius: 14,
-        fontFamily: fonts.mono,
-        fontSize: 13,
+        ...textStyles.eyebrow,
         color: colors.white,
     },
     info: {
@@ -359,8 +358,6 @@ const styles = StyleSheet.create({
     description: {
         ...textStyles.body,
         marginTop: 6,
-        fontSize: 15,
-        lineHeight: 22,
         color: colors.whiteMuted,
     },
     timerArea: {
@@ -394,10 +391,9 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(0, 0, 0, 0.88)',
     },
     overlayLabel: {
-        ...textStyles.eyebrow,
-        fontSize: 16,
-        color: colors.white,
+        ...textStyles.heading,
     },
+    // The only text outside the theme sizes: it must be readable from far away
     overlayNumber: {
         fontFamily: fonts.bold,
         fontSize: 160,

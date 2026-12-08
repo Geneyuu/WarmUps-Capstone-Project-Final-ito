@@ -1,12 +1,11 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { colors } from '@/constants/theme';
 
 // Round button with only an icon (back, close, sound...).
-// `label` is what screen readers say, since there is no text.
+// `icon` is a Lucide icon, for example icon={X}. `label` is what screen readers say, since there is no text.
 // variant: 'dark' (dark gray) or 'glass' (see-through, for on top of videos)
-export default function IconButton({ icon, label, onPress, variant = 'dark', size = 44 }) {
+export default function IconButton({ icon: Icon, label, onPress, variant = 'dark', size = 44 }) {
     return (
         <Pressable
             onPress={onPress}
@@ -15,7 +14,7 @@ export default function IconButton({ icon, label, onPress, variant = 'dark', siz
             hitSlop={8}
             style={({ pressed }) => [styles.button, styles[variant], { width: size, height: size, borderRadius: size / 2 }, pressed && styles.pressed]}
         >
-            <Ionicons name={icon} size={size / 2} color={colors.white} />
+            <Icon size={size * 0.45} color={colors.white} />
         </Pressable>
     );
 }

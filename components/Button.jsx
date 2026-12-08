@@ -1,11 +1,11 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, fonts } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 
 // Big tappable button.
 // variant: 'primary' (white, for the main action) or 'secondary' (dark with a thin border)
-export default function Button({ title, icon, onPress, variant = 'primary', disabled = false, style }) {
+// icon: a Lucide icon, for example icon={Play} after import { Play } from 'lucide-react-native'
+export default function Button({ title, icon: Icon, onPress, variant = 'primary', disabled = false, style }) {
     const textColor = variant === 'primary' ? colors.black : colors.white;
 
     return (
@@ -15,7 +15,7 @@ export default function Button({ title, icon, onPress, variant = 'primary', disa
             accessibilityRole="button"
             style={({ pressed }) => [styles.button, styles[variant], pressed && styles.pressed, disabled && styles.disabled, style]}
         >
-            {icon && <Ionicons name={icon} size={20} color={textColor} />}
+            {Icon && <Icon size={20} color={textColor} />}
             <Text style={[styles.title, { color: textColor }]}>{title}</Text>
         </Pressable>
     );
@@ -47,8 +47,6 @@ const styles = StyleSheet.create({
         opacity: 0.4,
     },
     title: {
-        fontFamily: fonts.semibold,
-        fontSize: 16,
-        letterSpacing: -0.2,
+        ...textStyles.label,
     },
 });

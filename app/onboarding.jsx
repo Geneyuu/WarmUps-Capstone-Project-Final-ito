@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { ArrowRight } from 'lucide-react-native';
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -53,13 +54,13 @@ export default function OnboardingScreen() {
 
                 <View style={styles.buttons}>
                     {isLastSlide ? (
-                        <Button title="Get started" icon="basketball" onPress={finish} style={styles.flex} />
+                        <Button title="Get started" icon={ArrowRight} onPress={finish} style={styles.flex} />
                     ) : (
                         <>
                             <Pressable onPress={finish} accessibilityRole="button" hitSlop={12} style={styles.skip}>
                                 <Text style={styles.skipText}>Skip</Text>
                             </Pressable>
-                            <Button title="Next" icon="arrow-forward" onPress={() => setIndex(index + 1)} style={styles.flex} />
+                            <Button title="Next" icon={ArrowRight} onPress={() => setIndex(index + 1)} style={styles.flex} />
                         </>
                     )}
                 </View>
@@ -101,8 +102,6 @@ const styles = StyleSheet.create({
     },
     title: {
         ...textStyles.title,
-        fontSize: 36,
-        lineHeight: 40,
     },
     text: {
         ...textStyles.body,
