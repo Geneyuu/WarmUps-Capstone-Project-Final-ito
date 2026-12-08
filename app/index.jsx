@@ -5,7 +5,7 @@ import { Animated, Image, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch } from 'react-redux';
 
-import { colors, fonts, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 import { loadSavedData } from '@/store/loadSavedData';
 
 const INTRO_TIME = 1500; // milliseconds
@@ -68,15 +68,11 @@ const styles = StyleSheet.create({
         marginBottom: 20,
     },
     wordmark: {
-        fontFamily: fonts.bold,
-        fontSize: 52,
-        lineHeight: 60,
-        letterSpacing: -2,
-        color: colors.white,
+        ...textStyles.display,
     },
     tagline: {
         ...textStyles.eyebrow,
-        fontSize: 13,
+        marginTop: 4,
     },
     track: {
         width: 160,

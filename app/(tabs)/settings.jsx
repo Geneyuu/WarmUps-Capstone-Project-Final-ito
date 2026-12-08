@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { Info, RotateCcw } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -56,8 +57,8 @@ export default function SettingsScreen() {
                     return <ExerciseRow key={exercise.id} exercise={exercise} subtitle={`${times.duration}s work · ${times.rest}s rest`} onPress={() => setEditingExercise(exercise)} />;
                 })}
 
-                <Button title="Reset all timers" icon="refresh" variant="secondary" onPress={handleReset} style={styles.resetButton} />
-                <Button title="About us" icon="information-circle-outline" variant="secondary" onPress={() => router.push('/about')} style={styles.aboutButton} />
+                <Button title="Reset all timers" icon={RotateCcw} variant="secondary" onPress={handleReset} style={styles.resetButton} />
+                <Button title="About us" icon={Info} variant="secondary" onPress={() => router.push('/about')} style={styles.aboutButton} />
             </ScrollView>
 
             {editingExercise && <EditTimerModal exercise={editingExercise} intensity={intensity} onClose={() => setEditingExercise(null)} />}

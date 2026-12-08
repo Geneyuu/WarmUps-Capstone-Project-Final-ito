@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Minus, Plus } from 'lucide-react-native';
 import { useState } from 'react';
 import { Image, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDispatch } from 'react-redux';
@@ -6,7 +6,7 @@ import { useDispatch } from 'react-redux';
 import Button from '@/components/Button';
 import { exerciseAssets } from '@/constants/exerciseAssets';
 import { exercises as defaultExercises } from '@/constants/exercises';
-import { colors, fonts, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 import { saveExerciseTimes } from '@/store/exercisesSlice';
 import { getTimes } from '@/utils/exercises';
 
@@ -61,14 +61,14 @@ function Stepper({ label, value, min, max, onChange }) {
                     Range: {min}–{max}s
                 </Text>
             </View>
-            <StepButton icon="remove" label={`Decrease ${label}`} disabled={value <= min} onPress={() => onChange(value - 1)} />
+            <StepButton icon={Minus} label={`Decrease ${label}`} disabled={value <= min} onPress={() => onChange(value - 1)} />
             <Text style={styles.value}>{value}s</Text>
-            <StepButton icon="add" label={`Increase ${label}`} disabled={value >= max} onPress={() => onChange(value + 1)} />
+            <StepButton icon={Plus} label={`Increase ${label}`} disabled={value >= max} onPress={() => onChange(value + 1)} />
         </View>
     );
 }
 
-function StepButton({ icon, label, disabled, onPress }) {
+function StepButton({ icon: Icon, label, disabled, onPress }) {
     return (
         <Pressable
             onPress={onPress}
@@ -78,7 +78,7 @@ function StepButton({ icon, label, disabled, onPress }) {
             hitSlop={6}
             style={({ pressed }) => [styles.stepButton, pressed && styles.pressed, disabled && styles.disabled]}
         >
-            <Ionicons name={icon} size={20} color={colors.white} />
+            <Icon size={20} color={colors.white} />
         </Pressable>
     );
 }
@@ -137,10 +137,7 @@ const styles = StyleSheet.create({
     value: {
         minWidth: 48,
         textAlign: 'center',
-        fontFamily: fonts.bold,
-        fontSize: 22,
-        fontVariant: ['tabular-nums'],
-        color: colors.text,
+        ...textStyles.number,
     },
     buttons: {
         marginTop: 14,

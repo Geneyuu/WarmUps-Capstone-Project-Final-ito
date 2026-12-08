@@ -1,12 +1,12 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
+import { Camera } from 'lucide-react-native';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Avatar from '@/components/Avatar';
 import Button from '@/components/Button';
-import { colors, fonts, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 import { saveProfile } from '@/store/profileSlice';
 
 const MAX_NAME_LENGTH = 15;
@@ -46,7 +46,7 @@ export default function ProfileModal({ onClose }) {
                     <Pressable onPress={pickImage} accessibilityRole="button" accessibilityLabel="Change photo" style={styles.avatar}>
                         <Avatar name={name} image={image} size={104} />
                         <View style={styles.cameraBadge}>
-                            <Ionicons name="camera" size={18} color={colors.black} />
+                            <Camera size={16} color={colors.black} />
                         </View>
                     </Pressable>
 
@@ -123,9 +123,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: colors.border,
         borderRadius: 16,
-        fontFamily: fonts.semibold,
-        fontSize: 17,
-        color: colors.text,
+        ...textStyles.label,
     },
     buttons: {
         marginTop: 24,

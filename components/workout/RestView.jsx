@@ -1,7 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
 import { StatusBar } from 'expo-status-bar';
 import { useVideoPlayer, VideoView } from 'expo-video';
+import { FastForward, X } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -31,7 +31,7 @@ export default function RestView({ timeLeft, totalTime, nextExercise, onExit }) 
 
             <View style={styles.topBar}>
                 <Text style={styles.eyebrow}>Rest</Text>
-                <IconButton icon="close" label="Leave workout" onPress={onExit} />
+                <IconButton icon={X} label="Leave workout" onPress={onExit} />
             </View>
 
             <View style={styles.center}>
@@ -69,7 +69,7 @@ function UpNextCard({ exercise }) {
                 <Text style={styles.upNext}>Up next</Text>
                 <Text style={styles.cardTitle}>{exercise.name}</Text>
             </View>
-            <Ionicons name="play-forward" size={22} color={colors.white} />
+            <FastForward size={22} color={colors.white} />
         </View>
     );
 }
@@ -98,7 +98,6 @@ const styles = StyleSheet.create({
     },
     eyebrow: {
         ...textStyles.eyebrow,
-        fontSize: 14,
         color: colors.black,
     },
     center: {

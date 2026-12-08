@@ -1,5 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { CircleX, Search } from 'lucide-react-native';
 import { useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 
 import ExerciseRow from '@/components/ExerciseRow';
 import { categories } from '@/constants/categories';
-import { colors, fonts, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 import { getCategoryExercises } from '@/utils/exercises';
 
 export default function SearchScreen() {
@@ -25,7 +25,7 @@ export default function SearchScreen() {
                 <Text style={textStyles.title}>Search</Text>
 
                 <View style={styles.searchBox}>
-                    <Ionicons name="search" size={20} color={colors.textMuted} />
+                    <Search size={20} color={colors.textMuted} />
                     <TextInput
                         value={query}
                         onChangeText={setQuery}
@@ -37,7 +37,7 @@ export default function SearchScreen() {
                     />
                     {query !== '' && (
                         <Pressable onPress={() => setQuery('')} accessibilityRole="button" accessibilityLabel="Clear search" hitSlop={10}>
-                            <Ionicons name="close-circle" size={20} color={colors.textMuted} />
+                            <CircleX size={20} color={colors.textMuted} />
                         </Pressable>
                     )}
                 </View>
@@ -73,7 +73,7 @@ export default function SearchScreen() {
                 )}
                 ListEmptyComponent={
                     <View style={styles.empty}>
-                        <Ionicons name="search" size={36} color={colors.border} />
+                        <Search size={36} color={colors.textMuted} />
                         <Text style={textStyles.label}>No exercises found</Text>
                         <Text style={textStyles.caption}>Try a different word.</Text>
                     </View>
@@ -107,9 +107,7 @@ const styles = StyleSheet.create({
     input: {
         flex: 1,
         height: '100%',
-        fontFamily: fonts.medium,
-        fontSize: 16,
-        color: colors.text,
+        ...textStyles.body,
     },
     chips: {
         paddingHorizontal: 20,
@@ -130,9 +128,7 @@ const styles = StyleSheet.create({
         borderColor: colors.white,
     },
     chipText: {
-        fontFamily: fonts.semibold,
-        fontSize: 14,
-        color: colors.text,
+        ...textStyles.small,
     },
     chipTextActive: {
         color: colors.black,

@@ -1,5 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { ArrowDownUp, ArrowUp, Circle, CircleDot, Play, Star } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,7 +8,7 @@ import { useSelector } from 'react-redux';
 import Button from '@/components/Button';
 import { categories } from '@/constants/categories';
 import { intensityLevels } from '@/constants/intensity';
-import { colors, fonts, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 import { getTotalMinutes } from '@/utils/exercises';
 
 // Bottom sheet that opens from the basketball button or the "Start warm-up" button.
@@ -47,8 +47,8 @@ export default function StartSheet() {
                     {exercises.length} exercises · about {getTotalMinutes(exercises, intensity)} min · {level.label} level
                 </Text>
 
-                <ModeOption title="Recommended" description="A balanced full-body routine in the best order." icon="star" isSelected={mode === 'recommended'} onPress={() => setMode('recommended')} />
-                <ModeOption title="Custom order" description="Choose which body part you warm up first." icon="swap-vertical" isSelected={mode === 'custom'} onPress={() => setMode('custom')} />
+                <ModeOption title="Recommended" description="A balanced full-body routine in the best order." icon={Star} isSelected={mode === 'recommended'} onPress={() => setMode('recommended')} />
+                <ModeOption title="Custom order" description="Choose which body part you warm up first." icon={ArrowDownUp} isSelected={mode === 'custom'} onPress={() => setMode('custom')} />
 
                 {mode === 'custom' &&
                     order.map((categoryId, position) => (
@@ -63,18 +63,18 @@ export default function StartSheet() {
                                 hitSlop={8}
                                 style={[styles.moveButton, position === 0 && styles.disabled]}
                             >
-                                <Ionicons name="arrow-up" size={18} color={colors.white} />
+                                <ArrowUp size={18} color={colors.white} />
                             </Pressable>
                         </View>
                     ))}
 
-                <Button title="Start warm-up" icon="play" onPress={handleStart} style={styles.startButton} />
+                <Button title="Start warm-up" icon={Play} onPress={handleStart} style={styles.startButton} />
             </View>
         </View>
     );
 }
 
-function ModeOption({ title, description, icon, isSelected, onPress }) {
+function ModeOption({ title, description, icon: Icon, isSelected, onPress }) {
     return (
         <Pressable
             onPress={onPress}
@@ -83,13 +83,13 @@ function ModeOption({ title, description, icon, isSelected, onPress }) {
             style={({ pressed }) => [styles.option, isSelected && styles.optionSelected, pressed && styles.pressed]}
         >
             <View style={[styles.optionIcon, isSelected && styles.optionIconSelected]}>
-                <Ionicons name={icon} size={20} color={isSelected ? colors.black : colors.textMuted} />
+                <Icon size={20} color={isSelected ? colors.black : colors.textMuted} />
             </View>
             <View style={styles.flex}>
                 <Text style={textStyles.label}>{title}</Text>
                 <Text style={textStyles.caption}>{description}</Text>
             </View>
-            <Ionicons name={isSelected ? 'radio-button-on' : 'radio-button-off'} size={22} color={isSelected ? colors.white : colors.textMuted} />
+            {isSelected ? <CircleDot size={22} color={colors.white} /> : <Circle size={22} color={colors.textMuted} />}
         </Pressable>
     );
 }
@@ -169,11 +169,10 @@ const styles = StyleSheet.create({
         height: 26,
         overflow: 'hidden',
         textAlign: 'center',
-        lineHeight: 26,
         backgroundColor: colors.white,
         borderRadius: 13,
-        fontFamily: fonts.bold,
-        fontSize: 13,
+        ...textStyles.small,
+        lineHeight: 26,
         color: colors.black,
     },
     moveButton: {

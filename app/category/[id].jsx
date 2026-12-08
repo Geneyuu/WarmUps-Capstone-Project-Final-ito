@@ -1,5 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { ChevronLeft } from 'lucide-react-native';
 import { FlatList, Image, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
@@ -7,7 +8,7 @@ import { useSelector } from 'react-redux';
 import ExerciseRow from '@/components/ExerciseRow';
 import IconButton from '@/components/IconButton';
 import { categories } from '@/constants/categories';
-import { colors, fonts, textStyles } from '@/constants/theme';
+import { colors, textStyles } from '@/constants/theme';
 import { getCategoryExercises, getTimes, getTotalMinutes } from '@/utils/exercises';
 
 export default function CategoryScreen() {
@@ -24,9 +25,9 @@ export default function CategoryScreen() {
         <>
             <View style={styles.hero}>
                 <Image source={category.image} style={styles.fill} />
-                <LinearGradient colors={['rgba(0, 0, 0, 0.4)', 'transparent', 'rgba(0, 0, 0, 0.9)']} style={StyleSheet.absoluteFill} />
+                <LinearGradient colors={['rgba(0, 0, 0, 0.5)', 'rgba(0, 0, 0, 0.1)', 'rgba(0, 0, 0, 0.95)']} style={StyleSheet.absoluteFill} />
                 <View style={[styles.backButton, { top: insets.top + 8 }]}>
-                    <IconButton icon="chevron-back" label="Go back" variant="glass" onPress={() => router.back()} />
+                    <IconButton icon={ChevronLeft} label="Go back" variant="glass" onPress={() => router.back()} />
                 </View>
                 <View style={styles.heroText}>
                     <Text style={styles.title}>{category.title}</Text>
@@ -93,10 +94,7 @@ const styles = StyleSheet.create({
         left: 20,
     },
     title: {
-        ...textStyles.title,
-        fontSize: 44,
-        lineHeight: 48,
-        letterSpacing: -1.5,
+        ...textStyles.display,
     },
     pills: {
         marginTop: 10,
@@ -107,11 +105,11 @@ const styles = StyleSheet.create({
         paddingHorizontal: 12,
         paddingVertical: 6,
         overflow: 'hidden',
-        backgroundColor: 'rgba(255, 255, 255, 0.2)',
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        borderWidth: 1,
+        borderColor: 'rgba(255, 255, 255, 0.2)',
         borderRadius: 14,
-        fontFamily: fonts.semibold,
-        fontSize: 13,
-        color: colors.white,
+        ...textStyles.small,
     },
     sheet: {
         marginTop: -28,
